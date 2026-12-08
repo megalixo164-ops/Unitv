@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     {
@@ -62,7 +61,7 @@
       "destination": "/blog/:slug/index.html"
     },
     {
-      "source": "/((?!assets/|favicon|apple-touch-icon|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!assets/|favicon|apple-touch-icon|sitemap\\.xml|robots\\.txt|google6571d875c7e9d637\\.html).*)",
       "destination": "/index.html"
     }
   ]
