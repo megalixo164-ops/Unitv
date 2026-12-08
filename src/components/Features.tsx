@@ -101,9 +101,9 @@ export const Features: React.FC = () => {
                 </span>
               </div>
 
-              <h3 className="text-lg sm:text-2xl font-extrabold text-slate-950 tracking-tight text-balance">
+              <h2 className="text-lg sm:text-2xl font-extrabold text-slate-950 tracking-tight text-balance">
                 Você tem uma TV Samsung, LG ou Sistema Roku?
-              </h3>
+              </h2>
 
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                 Nós também temos aplicativos exclusivos para o seu sistema operacional! Entre em contato agora mesmo para realizar um teste grátis direto na sua TV.
@@ -155,9 +155,11 @@ export const Features: React.FC = () => {
         <div className="animate-marquee-infinite">
           {infiniteFeatures.map((item, idx) => {
             const IconComponent = item.icon;
+            const isClone = idx >= featuresList.length;
             return (
               <div
                 key={idx}
+                aria-hidden={isClone || undefined}
                 className="w-[270px] sm:w-[310px] shrink-0 bg-white border border-slate-200/90 rounded-2xl p-5 hover:border-pink-400 transition-colors group select-none"
               >
                 <div className="flex items-center gap-3 mb-3">
@@ -166,9 +168,15 @@ export const Features: React.FC = () => {
                   >
                     <IconComponent className="w-5 h-5" />
                   </div>
-                  <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug group-hover:text-pink-600 transition-colors">
-                    {item.title}
-                  </h3>
+                  {isClone ? (
+                    <p className="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug group-hover:text-pink-600 transition-colors">
+                      {item.title}
+                    </p>
+                  ) : (
+                    <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug group-hover:text-pink-600 transition-colors">
+                      {item.title}
+                    </h3>
+                  )}
                 </div>
 
                 <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">

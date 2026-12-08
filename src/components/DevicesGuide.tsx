@@ -134,7 +134,7 @@ export const DevicesGuide: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200/90 mb-2.5">
             <img
               src={UNITV_LOGO_SRC}
-              alt="UniTV"
+              alt="Logo do aplicativo UniTV"
               width={18}
               height={18}
               loading="lazy"

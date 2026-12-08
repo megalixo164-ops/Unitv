@@ -146,9 +146,9 @@ const MoviesMarquee = React.memo(() => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3.5 flex items-center justify-between gap-2">
       <div className="flex items-center gap-2">
         <Film className="w-4 h-4 sm:w-5 sm:h-5 text-pink-600 shrink-0" />
-        <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">
+        <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">
           Sucessos de Cinema Já Liberados no UniTV
-        </h3>
+        </h2>
       </div>
       <span className="text-[11px] sm:text-xs font-bold text-purple-700 whitespace-nowrap">
         Dublado & Legendado · 4K
@@ -161,51 +161,61 @@ const MoviesMarquee = React.memo(() => (
       <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-slate-50 to-transparent z-10" />
 
       <div className="animate-marquee-infinite pointer-events-none select-none">
-        {INFINITE_MOVIES.map((movie, idx) => (
-          <div
-            key={`${movie.id}-${idx}`}
-            className=" relative w-[144px] sm:w-[168px] aspect-[2/3] shrink-0 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-sm pointer-events-none select-none"
-          >
-            <picture className="w-full h-full block pointer-events-none">
-              <source
-                srcSet={movie.poster.replace(/\.(jpg|jpeg|png)(\?.*)?$/i, '.webp$2')}
-                type="image/webp"
-              />
-              <img
-                src={movie.poster}
-                alt={movie.title}
-                width={168}
-                height={252}
-                loading="eager"
-                decoding="async"
-                draggable={false}
-                className="w-full h-full object-cover pointer-events-none select-none"
-              />
-            </picture>
+        {INFINITE_MOVIES.map((movie, idx) => {
+          const isClone = idx >= FEATURED_MOVIES_RELEASES.length;
+          return (
+            <div
+              key={`${movie.id}-${idx}`}
+              aria-hidden={isClone || undefined}
+              className=" relative w-[144px] sm:w-[168px] aspect-[2/3] shrink-0 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-sm pointer-events-none select-none"
+            >
+              <picture className="w-full h-full block pointer-events-none">
+                <source
+                  srcSet={movie.poster.replace(/\.(jpg|jpeg|png)(\?.*)?$/i, '.webp$2')}
+                  type="image/webp"
+                />
+                <img
+                  src={movie.poster}
+                  alt={isClone ? '' : `Pôster do filme ${movie.title} (${movie.year})`}
+                  width={168}
+                  height={252}
+                  loading="eager"
+                  decoding="async"
+                  draggable={false}
+                  className="w-full h-full object-cover pointer-events-none select-none"
+                />
+              </picture>
 
-            {/* Subtle contrast scrim at bottom for poster title & rating */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-between p-2 sm:p-2.5 pointer-events-none">
-              <div className="flex items-center justify-between gap-1">
-                <span className="text-[9px] font-semibold text-white/95 bg-black/75 px-1.5 py-0.5 rounded">
-                  {movie.year === '2026' ? '2026 · 4K' : movie.quality}
-                </span>
-                <span className="text-[9px] font-bold text-amber-400 bg-black/75 px-1.5 py-0.5 rounded flex items-center gap-0.5 tabular-nums">
-                  <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
-                  {movie.rating}
-                </span>
-              </div>
+              {/* Subtle contrast scrim at bottom for poster title & rating */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-between p-2 sm:p-2.5 pointer-events-none">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[9px] font-semibold text-white/95 bg-black/75 px-1.5 py-0.5 rounded">
+                    {movie.year === '2026' ? '2026 · 4K' : movie.quality}
+                  </span>
+                  <span className="text-[9px] font-bold text-amber-400 bg-black/75 px-1.5 py-0.5 rounded flex items-center gap-0.5 tabular-nums">
+                    <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+                    {movie.rating}
+                  </span>
+                </div>
 
-              <div>
-                <h4 className="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-2">
-                  {movie.title}
-                </h4>
-                <p className="text-[10px] text-slate-300 font-medium mt-0.5 truncate">
-                  {movie.genre}
-                </p>
+                <div>
+                  {isClone ? (
+                    <p className="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-2">
+                      {movie.title}
+                    </p>
+                  ) : (
+                    <h3 className="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-2">
+                      {movie.title}
+                    </h3>
+                  )}
+                  <p className="text-[10px] text-slate-300 font-medium mt-0.5 truncate">
+                    {movie.genre}
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   </div>
@@ -323,7 +333,7 @@ export const Pricing: React.FC = () => {
           </div>
           <img
             src={UNITV_LOGO_SRC}
-            alt="UniTV"
+            alt={`Logo do aplicativo UniTV — ${plan.name}`}
             width={34}
             height={34}
             loading="lazy"
@@ -418,7 +428,7 @@ export const Pricing: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-white border border-slate-200/90 mb-3">
             <img
               src={UNITV_LOGO_SRC}
-              alt="UniTV"
+              alt="Logo do aplicativo UniTV"
               width={20}
               height={20}
               loading="lazy"
@@ -573,9 +583,9 @@ export const Pricing: React.FC = () => {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-extrabold text-slate-900 text-xs sm:text-sm">
+                <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm">
                   Teste Grátis + Garantia Total
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Comprove a qualidade no seu aparelho antes de pagar qualquer valor.
                 </p>
@@ -587,9 +597,9 @@ export const Pricing: React.FC = () => {
                 <Zap className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-extrabold text-slate-900 text-xs sm:text-sm">
+                <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm">
                   Recarga e Ativação na Hora via Pix
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Pagamento aprovado em segundos e liberação imediata no WhatsApp.
                 </p>
@@ -601,9 +611,9 @@ export const Pricing: React.FC = () => {
                 <Lock className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-extrabold text-slate-900 text-xs sm:text-sm">
+                <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm">
                   Atendimento Humano Dedicado
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Suporte completo passo a passo para instalar no seu aparelho.
                 </p>

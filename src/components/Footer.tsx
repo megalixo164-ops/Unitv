@@ -11,9 +11,31 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigate?: (to: string) => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    target: string
+  ) => {
+    if (
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      e.button !== 0 ||
+      !onNavigate
+    ) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(target);
   };
 
   const currentYear = new Date().getFullYear();
@@ -35,7 +57,7 @@ export const Footer: React.FC = () => {
               <div className="h-9 w-9 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
                 <img
                   src={UNITV_LOGO_SRC}
-                  alt="UniTV"
+                  alt="Logo do aplicativo UniTV"
                   width={28}
                   height={28}
                   loading="lazy"
@@ -73,49 +95,82 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Nav Links */}
-          <div className="flex flex-col items-center">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white mb-3.5">
+          <nav aria-label="Navegação do rodapé" className="flex flex-col items-center">
+            <h2 className="text-xs font-black uppercase tracking-wider text-white mb-3.5">
               Navegação
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#hero" className="hover:text-white transition-colors">
+                <a
+                  href="/"
+                  onClick={(e) => handleLinkClick(e, '/')}
+                  className="hover:text-white transition-colors"
+                >
                   Início
                 </a>
               </li>
               <li>
-                <a href="#planos" className="hover:text-white transition-colors">
+                <a
+                  href="/#planos"
+                  onClick={(e) => handleLinkClick(e, '/#planos')}
+                  className="hover:text-white transition-colors"
+                >
                   Planos UniTV
                 </a>
               </li>
               <li>
-                <a href="#catalogo" className="hover:text-white transition-colors">
+                <a
+                  href="/#catalogo"
+                  onClick={(e) => handleLinkClick(e, '/#catalogo')}
+                  className="hover:text-white transition-colors"
+                >
                   Grade de Canais
                 </a>
               </li>
               <li>
-                <a href="#vantagens" className="hover:text-white transition-colors">
+                <a
+                  href="/#vantagens"
+                  onClick={(e) => handleLinkClick(e, '/#vantagens')}
+                  className="hover:text-white transition-colors"
+                >
                   Diferenciais UniTV
                 </a>
               </li>
               <li>
-                <a href="#aparelhos" className="hover:text-white transition-colors">
+                <a
+                  href="/#aparelhos"
+                  onClick={(e) => handleLinkClick(e, '/#aparelhos')}
+                  className="hover:text-white transition-colors"
+                >
                   Aparelhos Compatíveis
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-white transition-colors">
+                <a
+                  href="/#faq"
+                  onClick={(e) => handleLinkClick(e, '/#faq')}
+                  className="hover:text-white transition-colors"
+                >
                   Perguntas Frequentes
                 </a>
               </li>
+              <li>
+                <a
+                  href="/blog"
+                  onClick={(e) => handleLinkClick(e, '/blog')}
+                  className="hover:text-white transition-colors"
+                >
+                  Blog
+                </a>
+              </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Destaques de Conteúdo */}
           <div className="flex flex-col items-center">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white mb-3.5">
+            <h2 className="text-xs font-black uppercase tracking-wider text-white mb-3.5">
               Incluso no UniTV
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs text-slate-300">
               <li>Premiere & Futebol Ao Vivo 4K</li>
               <li>Champions League & Libertadores</li>
@@ -128,9 +183,9 @@ export const Footer: React.FC = () => {
 
           {/* Pagamento e Selos */}
           <div className="flex flex-col items-center">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white mb-3.5">
+            <h2 className="text-xs font-black uppercase tracking-wider text-white mb-3.5">
               Segurança & Ativação
-            </h4>
+            </h2>
             <div className="space-y-2.5 text-xs flex flex-col items-center">
               <div className="flex items-center justify-center gap-2 text-emerald-400">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />

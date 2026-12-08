@@ -191,7 +191,10 @@ const LIVE_CHANNELS_MARQUEE: LiveTvChannelItem[] = [
   },
 ];
 
-const StreamingBrandLogo: React.FC<{ name: string }> = ({ name }) => {
+const StreamingBrandLogo: React.FC<{ name: string; decorative?: boolean }> = ({
+  name,
+  decorative = false,
+}) => {
   const lower = name.toLowerCase();
 
   let logoSrc = '/assets/logos/netflix.svg';
@@ -215,7 +218,7 @@ const StreamingBrandLogo: React.FC<{ name: string }> = ({ name }) => {
     <div className="w-12 h-11 rounded-xl bg-white border border-slate-200/90 p-1.5 flex items-center justify-center shrink-0 shadow-2xs">
       <img
         src={logoSrc}
-        alt={name}
+        alt={decorative ? '' : `Logo ${name}`}
         width={40}
         height={36}
         loading="eager"
@@ -244,9 +247,9 @@ export const ContentCatalog: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Tv className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 shrink-0" />
-            <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">
+            <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">
               Top 10 Séries Mais Procuradas & Novas Temporadas
-            </h3>
+            </h2>
           </div>
           <span className="text-[11px] sm:text-xs font-bold text-pink-600 whitespace-nowrap">
             Todas as Temporadas · 4K
@@ -259,51 +262,65 @@ export const ContentCatalog: React.FC = () => {
           <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
           <div className="animate-marquee-infinite pointer-events-none select-none">
-            {infiniteSeries.map((serie, idx) => (
-              <div
-                key={`${serie.id}-${idx}`}
-                className="relative w-[144px] sm:w-[168px] aspect-[2/3] shrink-0 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-sm pointer-events-none select-none"
-              >
-                <picture className="w-full h-full block pointer-events-none">
-                  <source
-                    srcSet={serie.poster.replace(/\.(jpg|jpeg|png)$/i, '.webp')}
-                    type="image/webp"
-                  />
-                  <img
-                    src={serie.poster}
-                    alt={serie.title}
-                    width={168}
-                    height={252}
-                    loading="eager"
-                    decoding="async"
-                    draggable={false}
-                    className="w-full h-full object-cover pointer-events-none select-none"
-                  />
-                </picture>
+            {infiniteSeries.map((serie, idx) => {
+              const isClone = idx >= FEATURED_SERIES_RELEASES.length;
+              return (
+                <div
+                  key={`${serie.id}-${idx}`}
+                  aria-hidden={isClone || undefined}
+                  className="relative w-[144px] sm:w-[168px] aspect-[2/3] shrink-0 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-sm pointer-events-none select-none"
+                >
+                  <picture className="w-full h-full block pointer-events-none">
+                    <source
+                      srcSet={serie.poster.replace(/\.(jpg|jpeg|png)$/i, '.webp')}
+                      type="image/webp"
+                    />
+                    <img
+                      src={serie.poster}
+                      alt={
+                        isClone
+                          ? ''
+                          : `Pôster da série ${serie.title} (${serie.seasonBadge})`
+                      }
+                      width={168}
+                      height={252}
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
+                      className="w-full h-full object-cover pointer-events-none select-none"
+                    />
+                  </picture>
 
-                {/* Subtle contrast scrim at bottom for poster title & rating */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex flex-col justify-between p-2 sm:p-2.5 pointer-events-none">
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-[9px] font-semibold text-white/95 bg-black/75 px-1.5 py-0.5 rounded">
-                      {serie.seasonBadge} · 4K
-                    </span>
-                    <span className="text-[9px] font-bold text-amber-400 bg-black/75 px-1.5 py-0.5 rounded flex items-center gap-0.5 tabular-nums">
-                      <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
-                      {serie.rating}
-                    </span>
-                  </div>
+                  {/* Subtle contrast scrim at bottom for poster title & rating */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex flex-col justify-between p-2 sm:p-2.5 pointer-events-none">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[9px] font-semibold text-white/95 bg-black/75 px-1.5 py-0.5 rounded">
+                        {serie.seasonBadge} · 4K
+                      </span>
+                      <span className="text-[9px] font-bold text-amber-400 bg-black/75 px-1.5 py-0.5 rounded flex items-center gap-0.5 tabular-nums">
+                        <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+                        {serie.rating}
+                      </span>
+                    </div>
 
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-2">
-                      {serie.title}
-                    </h4>
-                    <p className="text-[10px] text-slate-300 font-medium mt-0.5 truncate">
-                      {serie.genre}
-                    </p>
+                    <div>
+                      {isClone ? (
+                        <p className="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-2">
+                          {serie.title}
+                        </p>
+                      ) : (
+                        <h3 className="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-2">
+                          {serie.title}
+                        </h3>
+                      )}
+                      <p className="text-[10px] text-slate-300 font-medium mt-0.5 truncate">
+                        {serie.genre}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -341,32 +358,42 @@ export const ContentCatalog: React.FC = () => {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
         <div className="animate-marquee-infinite">
-          {infinitePlatforms.map((platform, index) => (
-            <div
-              key={`${platform.name}-${index}`}
-              className="w-[265px] sm:w-[300px] shrink-0 bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 hover:border-pink-400 transition-colors select-none"
-            >
-              <div className="flex items-center justify-between gap-2.5 mb-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <StreamingBrandLogo name={platform.name} />
-                  <h4 className="text-xs sm:text-sm font-black text-slate-950 truncate">
-                    {platform.name}
-                  </h4>
+          {infinitePlatforms.map((platform, index) => {
+            const isClone = index >= STREAMING_PLATFORMS.length;
+            return (
+              <div
+                key={`${platform.name}-${index}`}
+                aria-hidden={isClone || undefined}
+                className="w-[265px] sm:w-[300px] shrink-0 bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 hover:border-pink-400 transition-colors select-none"
+              >
+                <div className="flex items-center justify-between gap-2.5 mb-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <StreamingBrandLogo name={platform.name} decorative={isClone} />
+                    {isClone ? (
+                      <p className="text-xs sm:text-sm font-black text-slate-950 truncate">
+                        {platform.name}
+                      </p>
+                    ) : (
+                      <h4 className="text-xs sm:text-sm font-black text-slate-950 truncate">
+                        {platform.name}
+                      </h4>
+                    )}
+                  </div>
+
+                  <span className="text-[10px] font-bold text-emerald-600 flex items-center gap-1 shrink-0">
+                    <CheckCircle className="w-3 h-3" /> Incluso
+                  </span>
                 </div>
 
-                <span className="text-[10px] font-bold text-emerald-600 flex items-center gap-1 shrink-0">
-                  <CheckCircle className="w-3 h-3" /> Incluso
-                </span>
+                <p className="text-[11px] sm:text-xs text-slate-600 font-medium line-clamp-1 mb-1.5">
+                  {platform.description}
+                </p>
+                <p className="text-[10px] sm:text-[11px] text-slate-400 font-semibold truncate">
+                  {platform.popularTitles.join(' · ')}
+                </p>
               </div>
-
-              <p className="text-[11px] sm:text-xs text-slate-600 font-medium line-clamp-1 mb-1.5">
-                {platform.description}
-              </p>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 font-semibold truncate">
-                {platform.popularTitles.join(' · ')}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -389,48 +416,58 @@ export const ContentCatalog: React.FC = () => {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
         <div className="animate-marquee-infinite-reverse">
-          {infiniteChannels.map((channel, index) => (
-            <div
-              key={`${channel.id}-${index}`}
-              className="w-[260px] sm:w-[290px] shrink-0 bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 hover:border-orange-400 transition-colors select-none"
-            >
-              <div className="flex items-center justify-between gap-2.5 mb-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div
-                    className={`w-12 h-11 rounded-xl border p-1.5 flex items-center justify-center shrink-0 shadow-2xs ${
-                      channel.bgClass || 'bg-white border-slate-200'
-                    }`}
-                  >
-                    <img
-                      src={channel.logoSrc}
-                      alt={`Logo oficial ${channel.name}`}
-                      width={40}
-                      height={36}
-                      loading="eager"
-                      decoding="async"
-                      className="w-full h-full object-contain pointer-events-none"
-                    />
+          {infiniteChannels.map((channel, index) => {
+            const isClone = index >= LIVE_CHANNELS_MARQUEE.length;
+            return (
+              <div
+                key={`${channel.id}-${index}`}
+                aria-hidden={isClone || undefined}
+                className="w-[260px] sm:w-[290px] shrink-0 bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 hover:border-orange-400 transition-colors select-none"
+              >
+                <div className="flex items-center justify-between gap-2.5 mb-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div
+                      className={`w-12 h-11 rounded-xl border p-1.5 flex items-center justify-center shrink-0 shadow-2xs ${
+                        channel.bgClass || 'bg-white border-slate-200'
+                      }`}
+                    >
+                      <img
+                        src={channel.logoSrc}
+                        alt={isClone ? '' : `Logo do canal ${channel.name}`}
+                        width={40}
+                        height={36}
+                        loading="eager"
+                        decoding="async"
+                        className="w-full h-full object-contain pointer-events-none"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      {isClone ? (
+                        <p className="text-xs sm:text-sm font-black text-slate-950 truncate">
+                          {channel.name}
+                        </p>
+                      ) : (
+                        <h4 className="text-xs sm:text-sm font-black text-slate-950 truncate">
+                          {channel.name}
+                        </h4>
+                      )}
+                      <span className="text-[10px] font-bold text-slate-500 block truncate">
+                        {channel.category}
+                      </span>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <h4 className="text-xs sm:text-sm font-black text-slate-950 truncate">
-                      {channel.name}
-                    </h4>
-                    <span className="text-[10px] font-bold text-slate-500 block truncate">
-                      {channel.category}
-                    </span>
-                  </div>
+
+                  <span className="text-[10px] font-extrabold text-purple-700 shrink-0">
+                    {channel.quality}
+                  </span>
                 </div>
 
-                <span className="text-[10px] font-extrabold text-purple-700 shrink-0">
-                  {channel.quality}
-                </span>
+                <p className="text-[10px] sm:text-[11px] text-slate-500 font-semibold truncate">
+                  {channel.highlights}
+                </p>
               </div>
-
-              <p className="text-[10px] sm:text-[11px] text-slate-500 font-semibold truncate">
-                {channel.highlights}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -441,7 +478,7 @@ export const ContentCatalog: React.FC = () => {
             <div className="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0">
               <img
                 src={UNITV_LOGO_SRC}
-                alt="UniTV"
+                alt="Logo do aplicativo UniTV"
                 width={40}
                 height={40}
                 loading="lazy"

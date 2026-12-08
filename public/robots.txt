@@ -1,0 +1,6 @@
+# robots.txt — Leandro TV+
+# Gerado automaticamente a partir da configuração SEO do projeto.
+User-agent: *
+Allow: /
+
+Sitemap: https://ais-dev-xnurna4w7hdm53725aca4s-527666146817.us-east1.run.app/sitemap.xml

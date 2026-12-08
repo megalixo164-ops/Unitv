@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { FAQ_ITEMS, WHATSAPP_TRIAL_URL } from '../data/mockData';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 
-export const Faq: React.FC = () => {
+interface FaqProps {
+  onNavigate?: (to: string) => void;
+}
+
+export const Faq: React.FC<FaqProps> = ({ onNavigate }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleItem = (idx: number) => {
@@ -41,32 +45,38 @@ export const Faq: React.FC = () => {
                     : 'bg-white border-slate-200 hover:border-slate-300'
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => toggleItem(idx)}
-                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-hidden"
-                  aria-expanded={isOpen}
-                >
-                  <span
-                    className={`text-xs sm:text-base font-extrabold transition-colors ${
-                      isOpen ? 'text-pink-600' : 'text-slate-900'
-                    }`}
+                <h3 className="m-0 font-sans">
+                  <button
+                    type="button"
+                    onClick={() => toggleItem(idx)}
+                    className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-hidden"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${idx}`}
                   >
-                    {item.question}
-                  </span>
-                  <div
-                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-150 ${
-                      isOpen
-                        ? 'bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] text-white rotate-180'
-                        : 'bg-slate-100 text-slate-500'
-                    }`}
-                  >
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
-                </button>
+                    <span
+                      className={`text-xs sm:text-base font-extrabold transition-colors ${
+                        isOpen ? 'text-pink-600' : 'text-slate-900'
+                      }`}
+                    >
+                      {item.question}
+                    </span>
+                    <div
+                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-150 ${
+                        isOpen
+                          ? 'bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] text-white rotate-180'
+                          : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      <ChevronDown className="w-4 h-4" />
+                    </div>
+                  </button>
+                </h3>
 
                 {isOpen && (
-                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                  <div
+                    id={`faq-panel-${idx}`}
+                    className="px-4 sm:px-6 pb-4 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium"
+                  >
                     {item.answer}
                   </div>
                 )}
@@ -75,12 +85,37 @@ export const Faq: React.FC = () => {
           })}
         </div>
 
+        {/* Discreet link to editorial blog guides */}
+        <p className="mt-6 text-center text-xs sm:text-sm text-slate-500">
+          Quer ler guias completos sobre compatibilidade e uso de aplicativos IPTV?{' '}
+          <a
+            href="/blog"
+            onClick={(e) => {
+              if (
+                onNavigate &&
+                !e.metaKey &&
+                !e.ctrlKey &&
+                !e.shiftKey &&
+                !e.altKey &&
+                e.button === 0
+              ) {
+                e.preventDefault();
+                onNavigate('/blog');
+              }
+            }}
+            className="font-bold text-slate-800 hover:text-pink-600 underline underline-offset-4 decoration-slate-300 hover:decoration-pink-500 transition-colors"
+          >
+            Acesse o Blog Leandro TV+
+          </a>
+          .
+        </p>
+
         {/* Help Card */}
-        <div className="mt-10 bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div className="mt-8 bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-5">
           <div>
-            <h4 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1">
+            <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1">
               Quer solicitar seu teste grátis ou tirar uma dúvida?
-            </h4>
+            </h3>
             <p className="text-xs sm:text-sm text-slate-500">
               Chame agora no WhatsApp (47) 99273-3349 que liberamos na hora para você.
             </p>

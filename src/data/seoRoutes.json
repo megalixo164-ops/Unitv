@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/",
+    "status": "published",
+    "noindex": false,
+    "redirectTo": null,
+    "lastmod": "2026-12-08",
+    "changefreq": "weekly",
+    "priority": "1.0"
+  },
+  {
+    "path": "/blog",
+    "status": "published",
+    "noindex": false,
+    "redirectTo": null,
+    "lastmod": "auto",
+    "changefreq": "weekly",
+    "priority": "0.8"
+  }
+]

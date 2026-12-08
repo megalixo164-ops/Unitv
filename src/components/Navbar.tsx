@@ -2,16 +2,46 @@ import React, { useState } from 'react';
 import { WHATSAPP_TRIAL_URL, UNITV_LOGO_SRC } from '../data/mockData';
 import { Menu, X, MessageCircle, Sparkles } from 'lucide-react';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  currentPath?: string;
+  onNavigate?: (to: string) => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({
+  currentPath = '/',
+  onNavigate,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isHome = currentPath === '/';
+  const isBlog = currentPath === '/blog' || currentPath.startsWith('/blog/');
 
   const navLinks = [
-    { label: 'Início', href: '#hero' },
-    { label: 'Planos UniTV', href: '#planos' },
-    { label: 'Canais & Filmes', href: '#catalogo' },
-    { label: 'Aparelhos', href: '#aparelhos' },
-    { label: 'Dúvidas', href: '#faq' },
+    { label: 'Início', href: isHome ? '#hero' : '/', target: '/' },
+    { label: 'Planos UniTV', href: isHome ? '#planos' : '/#planos', target: '/#planos' },
+    { label: 'Canais & Filmes', href: isHome ? '#catalogo' : '/#catalogo', target: '/#catalogo' },
+    { label: 'Aparelhos', href: isHome ? '#aparelhos' : '/#aparelhos', target: '/#aparelhos' },
+    { label: 'Dúvidas', href: isHome ? '#faq' : '/#faq', target: '/#faq' },
+    { label: 'Blog', href: '/blog', target: '/blog', isBlogLink: true },
   ];
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    target: string
+  ) => {
+    if (
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      e.button !== 0 ||
+      !onNavigate
+    ) {
+      return;
+    }
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigate(target);
+  };
 
   return (
     <header
@@ -24,7 +54,8 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-6">
         {/* Zone 1: Brand Text Only (LeandroTV) */}
         <a
-          href="#hero"
+          href={isHome ? '#hero' : '/'}
+          onClick={(e) => handleLinkClick(e, '/')}
           className="flex items-center shrink-0 focus:outline-hidden select-none"
           aria-label="LeandroTV Início"
         >
@@ -38,20 +69,29 @@ export const Navbar: React.FC = () => {
           </span>
         </a>
 
-        {/* Zone 2: 5 Concise Single-Line Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-slate-700 hover:text-pink-600 text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline underline-offset-8 decoration-2 decoration-pink-500"
-            >
-              {link.label}
-            </a>
-          ))}
+        {/* Zone 2: Concise Single-Line Navigation Links */}
+        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-6 xl:gap-8">
+          {navLinks.map((link) => {
+            const isActive = Boolean(link.isBlogLink && isBlog);
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(e) => handleLinkClick(e, link.target)}
+                className={`text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline underline-offset-8 decoration-2 decoration-pink-500 ${
+                  isActive
+                    ? 'text-pink-600 underline'
+                    : 'text-slate-700 hover:text-pink-600'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: 1 Primary Action Button (Direct WhatsApp 3-Day Trial) */}
+        {/* Zone 3: 1 Primary Action Button (Direct WhatsApp Trial) */}
         <div className="hidden sm:flex items-center shrink-0">
           <a
             id="nav-free-trial-btn"
@@ -78,9 +118,11 @@ export const Navbar: React.FC = () => {
 
           <button
             id="mobile-menu-toggle"
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-slate-100 focus:outline-hidden"
-            aria-label="Abrir Menu"
+            aria-label={mobileMenuOpen ? 'Fechar Menu' : 'Abrir Menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -97,7 +139,7 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-2.5 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200/80">
             <img
               src={UNITV_LOGO_SRC}
-              alt="UniTV"
+              alt="Logo do aplicativo UniTV"
               width={28}
               height={28}
               loading="lazy"
@@ -110,18 +152,26 @@ export const Navbar: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex flex-col space-y-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 text-slate-800 hover:bg-pink-50 hover:text-pink-600 font-semibold rounded-xl text-sm transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+          <nav aria-label="Menu móvel" className="flex flex-col space-y-1">
+            {navLinks.map((link) => {
+              const isActive = Boolean(link.isBlogLink && isBlog);
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, link.target)}
+                  className={`px-3 py-2.5 font-semibold rounded-xl text-sm transition-colors ${
+                    isActive
+                      ? 'bg-pink-50 text-pink-600'
+                      : 'text-slate-800 hover:bg-pink-50 hover:text-pink-600'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
 
           <div className="pt-3 border-t border-slate-100">
             <a
@@ -141,3 +191,4 @@ export const Navbar: React.FC = () => {
     </header>
   );
 };
+

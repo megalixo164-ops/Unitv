@@ -380,9 +380,9 @@ export const Testimonials: React.FC = () => {
 
                       <div className="min-w-0">
                         <div className="flex items-center gap-1">
-                          <h4 className="font-extrabold text-slate-950 text-xs sm:text-sm truncate">
+                          <h3 className="font-extrabold text-slate-950 text-xs sm:text-sm truncate">
                             {card.name}
-                          </h4>
+                          </h3>
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                         </div>
                         <span className="text-[10px] sm:text-[11px] text-slate-500 font-medium block truncate">
