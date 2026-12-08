@@ -9,18 +9,20 @@ import { Pricing } from './components/Pricing';
 import { ContentCatalog } from './components/ContentCatalog';
 import { Features } from './components/Features';
 import { DevicesGuide } from './components/DevicesGuide';
-import { Testimonials } from './components/Testimonials';
 import { Faq } from './components/Faq';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { WHATSAPP_TRIAL_URL, UNITV_LOGO_SRC } from './data/mockData';
-import { getBlogPostBySlug } from './data/blogPosts';
 import { SITE_CONFIG } from './config/site';
 import { buildHomeJsonLd, useSeo } from './utils/seo';
 import { MessageCircle } from 'lucide-react';
 
+// Code-split motion/react (Testimonials) and blog data/views out of the critical Home entry bundle
+const Testimonials = lazy(() =>
+  import('./components/Testimonials').then((m) => ({ default: m.Testimonials }))
+);
 const BlogListPage = lazy(() => import('./components/BlogListPage'));
-const BlogPostPage = lazy(() => import('./components/BlogPostPage'));
+const BlogPostRoute = lazy(() => import('./components/BlogPostPage'));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
 
 function normalizePathname(rawPath: string): string {
@@ -74,9 +76,19 @@ const HomeLandingView: React.FC<{ onNavigate: (to: string) => void }> = ({
         <DevicesGuide />
       </ScrollReveal>
 
-      {/* Customer Testimonials and Social Proof Rating */}
+      {/* Customer Testimonials and Social Proof Rating (lazy-loaded with zero-CLS placeholder) */}
       <ScrollReveal>
-        <Testimonials />
+        <Suspense
+          fallback={
+            <section
+              id="depoimentos"
+              aria-hidden="true"
+              className="py-10 sm:py-14 bg-slate-50 border-b border-slate-200 min-h-[520px]"
+            />
+          }
+        >
+          <Testimonials />
+        </Suspense>
       </ScrollReveal>
 
       {/* High-Impact Pre-Footer Conversion Banner */}
@@ -190,12 +202,12 @@ export default function App() {
     content = <BlogListPage onNavigate={navigate} />;
   } else if (pathname.startsWith('/blog/')) {
     const slug = decodeURIComponent(pathname.slice('/blog/'.length));
-    const hasNestedSlash = slug.includes('/');
-    const post = !hasNestedSlash ? getBlogPostBySlug(slug) : undefined;
-    content = post ? (
-      <BlogPostPage post={post} onNavigate={navigate} />
-    ) : (
-      <NotFoundPage currentPath={pathname} onNavigate={navigate} />
+    content = (
+      <BlogPostRoute
+        slug={slug}
+        currentPath={pathname}
+        onNavigate={navigate}
+      />
     );
   } else {
     content = <NotFoundPage currentPath={pathname} onNavigate={navigate} />;

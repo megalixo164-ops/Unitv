@@ -1,11 +1,4 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useMotionValueEvent,
-} from 'motion/react';
 import { UNITV_LOGO_SRC, WHATSAPP_TRIAL_URL } from '../data/mockData';
 import { MessageCircle, Download, Tv, Check, ArrowRight } from 'lucide-react';
 
@@ -53,6 +46,9 @@ export const DevicesGuide: React.FC = () => {
   const trackRef = useRef<HTMLDivElement>(null);
   const firstIconRef = useRef<HTMLDivElement>(null);
   const lastIconRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLSpanElement>(null);
+  const railHeightRef = useRef<number>(190);
 
   const [activeStep, setActiveStep] = useState<number>(1);
   const [railBounds, setRailBounds] = useState<{ top: number; height: number }>({
@@ -60,7 +56,7 @@ export const DevicesGuide: React.FC = () => {
     height: 190,
   });
 
-  // Measure exact center of Step 01 icon and Step 03 (TV) icon so the line stops dead at the TV icon
+  // Batch layout reads inside rAF with equality guard (zero forced reflow during initial commit)
   const updateRailBounds = useCallback(() => {
     const trackEl = trackRef.current;
     const firstEl = firstIconRef.current;
@@ -71,57 +67,96 @@ export const DevicesGuide: React.FC = () => {
     const firstRect = firstEl.getBoundingClientRect();
     const lastRect = lastEl.getBoundingClientRect();
 
-    const startY = firstRect.top - trackRect.top + firstRect.height / 2;
-    const endY = lastRect.top - trackRect.top + lastRect.height / 2;
+    const startY = Math.max(
+      0,
+      Math.round(firstRect.top - trackRect.top + firstRect.height / 2)
+    );
+    const endY = Math.round(lastRect.top - trackRect.top + lastRect.height / 2);
+    const height = Math.max(40, endY - startY);
 
-    setRailBounds({
-      top: Math.max(0, Math.round(startY)),
-      height: Math.max(40, Math.round(endY - startY)),
-    });
+    railHeightRef.current = height;
+    setRailBounds((prev) =>
+      prev.top === startY && prev.height === height
+        ? prev
+        : { top: startY, height }
+    );
   }, []);
 
   useEffect(() => {
-    updateRailBounds();
-    const observer = new ResizeObserver(updateRailBounds);
+    let measureRaf = 0;
+    let scrollRaf = 0;
+    let isVisible = false;
+
+    const scheduleMeasure = () => {
+      if (measureRaf) return;
+      measureRaf = window.requestAnimationFrame(() => {
+        measureRaf = 0;
+        updateRailBounds();
+      });
+    };
+
+    const updateProgress = () => {
+      scrollRaf = 0;
+      const trackEl = trackRef.current;
+      if (!trackEl) return;
+
+      const rect = trackEl.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const start = vh * 0.8;
+      const end = vh * 0.58 - rect.height;
+      const span = start - end;
+      const raw = span > 0 ? (start - rect.top) / span : 0;
+      const clamped = Math.min(1, Math.max(0, raw));
+
+      if (fillRef.current) {
+        fillRef.current.style.transform = `scaleY(${clamped})`;
+      }
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate(-50%, ${clamped * railHeightRef.current}px)`;
+      }
+
+      const nextStep = clamped >= 0.88 ? 3 : clamped >= 0.42 ? 2 : 1;
+      setActiveStep((prev) => (prev === nextStep ? prev : nextStep));
+    };
+
+    const scheduleScroll = () => {
+      if (!isVisible || scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(updateProgress);
+    };
+
+    // Only measure & animate when section approaches the viewport
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible) {
+          scheduleMeasure();
+          if (!scrollRaf) {
+            scrollRaf = window.requestAnimationFrame(updateProgress);
+          }
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+
+    const ro = new ResizeObserver(scheduleMeasure);
     if (trackRef.current) {
-      observer.observe(trackRef.current);
+      io.observe(trackRef.current);
+      ro.observe(trackRef.current);
     }
-    window.addEventListener('resize', updateRailBounds);
+
+    window.addEventListener('scroll', scheduleScroll, { passive: true });
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
+
     return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', updateRailBounds);
+      if (measureRaf) window.cancelAnimationFrame(measureRaf);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener('scroll', scheduleScroll);
+      window.removeEventListener('resize', scheduleMeasure);
     };
   }, [updateRailBounds]);
-
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ['start 80%', 'end 58%'],
-  });
-
-  // Overdamped spring so it never overshoots past 100% (the TV icon)
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 38,
-    mass: 0.6,
-    restDelta: 0.001,
-  });
-
-  useMotionValueEvent(smoothProgress, 'change', (v) => {
-    const clamped = Math.min(1, Math.max(0, v));
-    if (clamped >= 0.88) {
-      setActiveStep(3);
-    } else if (clamped >= 0.42) {
-      setActiveStep(2);
-    } else {
-      setActiveStep(1);
-    }
-  });
-
-  // Strictly clamp between 0% and 100% so the line never descends past the TV icon
-  const lineHeight = useTransform(smoothProgress, (v) => {
-    const pct = Math.min(100, Math.max(0, v * 100));
-    return `${pct}%`;
-  });
 
   return (
     <section
@@ -166,14 +201,18 @@ export const DevicesGuide: React.FC = () => {
             }}
             className="absolute left-5 sm:left-6.5 -translate-x-1/2 w-1.5 rounded-full bg-slate-100"
           >
-            {/* Scroll-Animated Forming Gradient Path */}
-            <motion.div
-              style={{ height: lineHeight }}
-              className="relative w-full rounded-full bg-gradient-to-b from-[#FF8A00] via-[#FF1E56] to-[#7928CA] shadow-[0_0_10px_rgba(255,30,86,0.35)]"
-            >
-              {/* Glowing Traveler Dot anchored at the exact bottom tip of the line */}
-              <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-[#FF1E56] shadow-[0_0_10px_rgba(255,30,86,0.75)]" />
-            </motion.div>
+            {/* Pure GPU-Composited Scroll-Animated Gradient Path (scaleY, no layout thrash) */}
+            <div
+              ref={fillRef}
+              style={{ transform: 'scaleY(0)' }}
+              className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#FF8A00] via-[#FF1E56] to-[#7928CA] shadow-[0_0_10px_rgba(255,30,86,0.35)] will-change-transform transition-transform duration-150 ease-out"
+            />
+            {/* Glowing Traveler Dot anchored at the exact tip of the line */}
+            <span
+              ref={dotRef}
+              style={{ transform: 'translate(-50%, 0px)' }}
+              className="pointer-events-none absolute -top-1.5 left-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-[#FF1E56] shadow-[0_0_10px_rgba(255,30,86,0.75)] will-change-transform transition-transform duration-150 ease-out"
+            />
           </div>
 
           {/* 3 Compact Connected Steps */}
@@ -197,7 +236,7 @@ export const DevicesGuide: React.FC = () => {
                     className={`absolute -left-12 sm:-left-16 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center transition-all duration-300 ${
                       isReached
                         ? `bg-gradient-to-br ${step.activeBg} text-white shadow-md scale-100`
-                        : 'bg-slate-100 border border-slate-200 text-slate-400 scale-95'
+                        : 'bg-slate-100 border border-slate-200 text-slate-500 scale-95'
                     }`}
                   >
                     <IconComponent className="w-4.5 h-4.5 sm:w-5 sm:h-5" />

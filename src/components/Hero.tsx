@@ -64,15 +64,15 @@ export const Hero: React.FC = () => {
             <div className="relative aspect-video w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/90 shadow-md">
               <picture className="w-full h-full block">
                 <source
-                  srcSet="/assets/aistudio/hero-tv-640.webp 640w, /assets/aistudio/hero-tv-1024.webp 1024w"
-                  sizes="(max-width: 672px) 92vw, 672px"
+                  srcSet="/assets/aistudio/hero-tv-480.webp?v=2 480w, /assets/aistudio/hero-tv-672.webp?v=2 672w, /assets/aistudio/hero-tv-1024.webp?v=2 1023w"
+                  sizes="(max-width: 672px) calc(100vw - 32px), 662px"
                   type="image/webp"
                 />
                 <img
-                  src="/assets/aistudio/hero-tv-fallback.jpg"
+                  src="/assets/aistudio/hero-tv-fallback.jpg?v=2"
                   alt="Aplicativo Oficial UniTV rodando na Smart TV em 4K"
-                  width={1024}
-                  height={576}
+                  width={672}
+                  height={378}
                   fetchPriority="high"
                   decoding="async"
                   className="w-full h-full object-cover select-none pointer-events-none"

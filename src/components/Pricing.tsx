@@ -180,6 +180,7 @@ const MoviesMarquee = React.memo(() => (
                   width={168}
                   height={252}
                   loading="eager"
+                  fetchPriority="low"
                   decoding="async"
                   draggable={false}
                   className="w-full h-full object-cover pointer-events-none select-none"
@@ -273,13 +274,17 @@ export const Pricing: React.FC = () => {
     );
     if (!cards.length) return;
 
-    // Center "Mais Vendido" (index 1) on initial mobile mount without animation
+    // Center "Mais Vendido" (index 1) inside rAF to avoid forced synchronous reflow on mount
+    let rafId = 0;
     if (window.innerWidth < 1024 && cards[1]) {
       const target = cards[1];
-      container.scrollLeft = Math.max(
-        0,
-        target.offsetLeft - (container.clientWidth - target.clientWidth) / 2
-      );
+      rafId = window.requestAnimationFrame(() => {
+        const left = Math.max(
+          0,
+          target.offsetLeft - (container.clientWidth - target.clientWidth) / 2
+        );
+        container.scrollLeft = left;
+      });
     }
 
     const observer = new IntersectionObserver(
@@ -301,7 +306,10 @@ export const Pricing: React.FC = () => {
     );
 
     cards.forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
 
   const renderPlanCardContent = (plan: Plan, isHighlight: boolean) => (

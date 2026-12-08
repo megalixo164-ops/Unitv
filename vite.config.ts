@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'node:fs';
 import path from 'path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import {
@@ -10,6 +11,30 @@ import {
   renderGscMetaTag,
   resolveSiteUrl,
 } from './scripts/generate-seo.mjs';
+
+/**
+ * Inlines the small compiled Tailwind stylesheet (~12 KiB gzipped) into dist/index.html
+ * so the browser renders immediately without waiting on a render-blocking CSS round-trip.
+ */
+function inlineBuiltStylesheet(distDir: string) {
+  const indexPath = path.join(distDir, 'index.html');
+  if (!fs.existsSync(indexPath)) return;
+
+  let html = fs.readFileSync(indexPath, 'utf8');
+  const cssLinkRe =
+    /<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*\/?>/gi;
+
+  html = html.replace(cssLinkRe, (fullMatch, relHref: string) => {
+    const cssFile = path.join(distDir, relHref.replace(/^\/+/, ''));
+    if (!fs.existsSync(cssFile)) return fullMatch;
+    const cssContent = fs.readFileSync(cssFile, 'utf8');
+    // Escape accidental </style sequences safely
+    const safeCss = cssContent.replace(/<\/style/gi, '<\\/style');
+    return `<style data-inlined-css="${relHref}">${safeCss}</style>`;
+  });
+
+  fs.writeFileSync(indexPath, html, 'utf8');
+}
 
 function dynamicSeoPlugin(env: Record<string, string>): Plugin {
   const configuredSiteUrl = resolveSiteUrl(
@@ -84,6 +109,8 @@ function dynamicSeoPlugin(env: Record<string, string>): Plugin {
     },
 
     closeBundle() {
+      // Inline compiled CSS before generateSeoArtifacts clones dist/index.html into /blog and /404
+      inlineBuiltStylesheet(path.resolve(__dirname, 'dist'));
       generateSeoArtifacts({
         includeDist: true,
         siteUrl: configuredSiteUrl,

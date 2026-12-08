@@ -84,7 +84,7 @@ const FEATURED_SERIES_RELEASES: SeriesReleaseItem[] = [
     genre: 'Ação · Netflix',
     rating: '9.4',
     quality: '4K UHD',
-    poster: '/assets/series/cobra-kai-6.jpg',
+    poster: '/assets/series/cobra-kai-6.jpg?v=2',
   },
   {
     id: 'aneis-de-poder-2',
@@ -272,7 +272,7 @@ export const ContentCatalog: React.FC = () => {
                 >
                   <picture className="w-full h-full block pointer-events-none">
                     <source
-                      srcSet={serie.poster.replace(/\.(jpg|jpeg|png)$/i, '.webp')}
+                      srcSet={serie.poster.replace(/\.(jpg|jpeg|png)(\?.*)?$/i, '.webp$2')}
                       type="image/webp"
                     />
                     <img
@@ -285,6 +285,7 @@ export const ContentCatalog: React.FC = () => {
                       width={168}
                       height={252}
                       loading="eager"
+                      fetchPriority="low"
                       decoding="async"
                       draggable={false}
                       className="w-full h-full object-cover pointer-events-none select-none"

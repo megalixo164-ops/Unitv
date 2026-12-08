@@ -2,9 +2,11 @@ import React, { useEffect } from 'react';
 import {
   BlogPost,
   formatBlogDatePtBr,
+  getBlogPostBySlug,
   getRelatedBlogPosts,
 } from '../data/blogPosts';
 import { buildBlogPostJsonLd, useSeo } from '../utils/seo';
+import { NotFoundPage } from './NotFoundPage';
 import { WHATSAPP_TRIAL_URL } from '../data/mockData';
 import {
   ArrowLeft,
@@ -407,4 +409,17 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
   );
 };
 
-export default BlogPostPage;
+export const BlogPostRoute: React.FC<{
+  slug: string;
+  currentPath: string;
+  onNavigate: (to: string) => void;
+}> = ({ slug, currentPath, onNavigate }) => {
+  const hasNestedSlash = slug.includes('/');
+  const post = !hasNestedSlash ? getBlogPostBySlug(slug) : undefined;
+  if (!post) {
+    return <NotFoundPage currentPath={currentPath} onNavigate={onNavigate} />;
+  }
+  return <BlogPostPage post={post} onNavigate={onNavigate} />;
+};
+
+export default BlogPostRoute;
