@@ -55,7 +55,7 @@ export const Faq: React.FC<FaqProps> = ({ onNavigate }) => {
                   >
                     <span
                       className={`text-xs sm:text-base font-extrabold transition-colors ${
-                        isOpen ? 'text-pink-600' : 'text-slate-900'
+                        isOpen ? 'text-pink-700' : 'text-slate-900'
                       }`}
                     >
                       {item.question}
@@ -116,7 +116,7 @@ export const Faq: React.FC<FaqProps> = ({ onNavigate }) => {
             <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1">
               Quer solicitar seu teste grátis ou tirar uma dúvida?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500">
+            <p className="text-xs sm:text-sm text-slate-600">
               Chame agora no WhatsApp (47) 99273-3349 que liberamos na hora para você.
             </p>
           </div>
@@ -125,7 +125,7 @@ export const Faq: React.FC<FaqProps> = ({ onNavigate }) => {
             href={WHATSAPP_TRIAL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto justify-center whitespace-nowrap shrink-0 px-6 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm text-white bg-emerald-600 hover:bg-emerald-500 shadow-xs flex items-center gap-2 transition-colors"
+            className="w-full sm:w-auto justify-center whitespace-nowrap shrink-0 px-6 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs flex items-center gap-2 transition-colors"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>Solicitar Teste Grátis</span>

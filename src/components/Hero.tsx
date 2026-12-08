@@ -44,7 +44,7 @@ export const Hero: React.FC = () => {
               <span className="text-slate-400 mx-1 sm:mx-1.5" aria-hidden="true">
                 ·
               </span>
-              <span className="font-bold text-pink-600">
+              <span className="font-bold text-pink-700">
                 Solicitar Teste Grátis
               </span>
             </p>

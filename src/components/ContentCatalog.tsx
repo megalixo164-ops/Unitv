@@ -251,7 +251,7 @@ export const ContentCatalog: React.FC = () => {
               Top 10 Séries Mais Procuradas & Novas Temporadas
             </h2>
           </div>
-          <span className="text-[11px] sm:text-xs font-bold text-pink-600 whitespace-nowrap">
+          <span className="text-[11px] sm:text-xs font-bold text-pink-700 whitespace-nowrap">
             Todas as Temporadas · 4K
           </span>
         </div>
@@ -380,7 +380,7 @@ export const ContentCatalog: React.FC = () => {
                     )}
                   </div>
 
-                  <span className="text-[10px] font-bold text-emerald-600 flex items-center gap-1 shrink-0">
+                  <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-1 shrink-0">
                     <CheckCircle className="w-3 h-3" /> Incluso
                   </span>
                 </div>
@@ -388,7 +388,7 @@ export const ContentCatalog: React.FC = () => {
                 <p className="text-[11px] sm:text-xs text-slate-600 font-medium line-clamp-1 mb-1.5">
                   {platform.description}
                 </p>
-                <p className="text-[10px] sm:text-[11px] text-slate-400 font-semibold truncate">
+                <p className="text-[10px] sm:text-[11px] text-slate-600 font-semibold truncate">
                   {platform.popularTitles.join(' · ')}
                 </p>
               </div>
@@ -404,7 +404,7 @@ export const ContentCatalog: React.FC = () => {
             <Tv className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500 shrink-0" />
             <span>Canais Ao Vivo em 4K & Full HD Inclusos</span>
           </h3>
-          <span className="text-xs font-bold text-emerald-600">
+          <span className="text-xs font-bold text-emerald-700">
             Esportes · Canais Abertos · Documentários
           </span>
         </div>
@@ -451,7 +451,7 @@ export const ContentCatalog: React.FC = () => {
                           {channel.name}
                         </h4>
                       )}
-                      <span className="text-[10px] font-bold text-slate-500 block truncate">
+                      <span className="text-[10px] font-bold text-slate-600 block truncate">
                         {channel.category}
                       </span>
                     </div>
@@ -462,7 +462,7 @@ export const ContentCatalog: React.FC = () => {
                   </span>
                 </div>
 
-                <p className="text-[10px] sm:text-[11px] text-slate-500 font-semibold truncate">
+                <p className="text-[10px] sm:text-[11px] text-slate-600 font-semibold truncate">
                   {channel.highlights}
                 </p>
               </div>

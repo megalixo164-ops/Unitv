@@ -221,22 +221,22 @@ export const DevicesGuide: React.FC = () => {
                     className={`rounded-2xl p-3.5 sm:p-4 border transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
                       isReached
                         ? `bg-white ${step.activeBorder} shadow-sm`
-                        : 'bg-slate-50/70 border-slate-200/80 opacity-75'
+                        : 'bg-slate-50 border-slate-200/90'
                     }`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span
                           className={`text-[11px] font-black uppercase tracking-wider ${
-                            isReached ? 'text-pink-600' : 'text-slate-400'
+                            isReached ? 'text-pink-700' : 'text-slate-600'
                           }`}
                         >
                           Passo {step.number}
                         </span>
-                        <span className="text-slate-300" aria-hidden="true">
+                        <span className="text-slate-400" aria-hidden="true">
                           ·
                         </span>
-                        <span className="text-[11px] font-bold text-slate-500">
+                        <span className="text-[11px] font-bold text-slate-600">
                           {step.timeTag}
                         </span>
                       </div>

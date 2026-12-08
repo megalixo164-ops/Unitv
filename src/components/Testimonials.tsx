@@ -159,37 +159,37 @@ export const Testimonials: React.FC = () => {
           {/* Compact Single-Row Centered 4-Stat Bar */}
           <div className="bg-white border border-slate-200/90 rounded-2xl py-2.5 sm:py-3.5 px-1 sm:px-3 grid grid-cols-4 divide-x divide-slate-200/80 shadow-2xs tabular-nums">
             <div className="px-1.5 sm:px-3 flex flex-col items-center justify-center text-center">
-              <span className="text-base sm:text-2xl font-black text-orange-500 leading-tight">
+              <span className="text-base sm:text-2xl font-black text-orange-700 leading-tight">
                 4.9/5
               </span>
-              <span className="text-[10px] sm:text-xs text-slate-500 font-semibold leading-tight mt-0.5">
+              <span className="text-[10px] sm:text-xs text-slate-600 font-semibold leading-tight mt-0.5">
                 Satisfação
               </span>
             </div>
 
             <div className="px-1.5 sm:px-3 flex flex-col items-center justify-center text-center">
-              <span className="text-base sm:text-2xl font-black text-pink-600 leading-tight">
+              <span className="text-base sm:text-2xl font-black text-pink-700 leading-tight">
                 +12.000
               </span>
-              <span className="text-[10px] sm:text-xs text-slate-500 font-semibold leading-tight mt-0.5">
+              <span className="text-[10px] sm:text-xs text-slate-600 font-semibold leading-tight mt-0.5">
                 Assinantes
               </span>
             </div>
 
             <div className="px-1.5 sm:px-3 flex flex-col items-center justify-center text-center">
-              <span className="text-base sm:text-2xl font-black text-purple-600 leading-tight">
+              <span className="text-base sm:text-2xl font-black text-purple-700 leading-tight">
                 99.8%
               </span>
-              <span className="text-[10px] sm:text-xs text-slate-500 font-semibold leading-tight mt-0.5">
+              <span className="text-[10px] sm:text-xs text-slate-600 font-semibold leading-tight mt-0.5">
                 Estabilidade
               </span>
             </div>
 
             <div className="px-1.5 sm:px-3 flex flex-col items-center justify-center text-center">
-              <span className="text-base sm:text-2xl font-black text-sky-600 leading-tight whitespace-nowrap">
+              <span className="text-base sm:text-2xl font-black text-sky-700 leading-tight whitespace-nowrap">
                 &lt; 5 min
               </span>
-              <span className="text-[10px] sm:text-xs text-slate-500 font-semibold leading-tight mt-0.5">
+              <span className="text-[10px] sm:text-xs text-slate-600 font-semibold leading-tight mt-0.5">
                 Ativação
               </span>
             </div>
@@ -335,7 +335,7 @@ export const Testimonials: React.FC = () => {
                             className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400"
                           />
                         ))}
-                        <span className="text-[11px] text-slate-400 ml-1 font-semibold">
+                        <span className="text-[11px] text-slate-600 ml-1 font-semibold">
                           {card.date}
                         </span>
                       </div>
@@ -397,7 +397,7 @@ export const Testimonials: React.FC = () => {
                         e.stopPropagation();
                         goToNextCard(-1);
                       }}
-                      className="text-[11px] font-extrabold text-pink-600 hover:text-pink-700 px-2.5 py-1 rounded-lg bg-pink-50 shrink-0 cursor-pointer"
+                      className="text-[11px] font-extrabold text-pink-700 hover:text-pink-800 px-2.5 py-1 rounded-lg bg-pink-50 shrink-0 cursor-pointer"
                     >
                       Próximo →
                     </button>

@@ -345,7 +345,7 @@ export const Pricing: React.FC = () => {
         {/* Price Block */}
         <div className="my-5 pb-5 border-b border-slate-100">
           {plan.originalPrice && (
-            <span className="text-xs text-slate-400 line-through font-medium block tabular-nums">
+            <span className="text-xs text-slate-600 line-through font-medium block tabular-nums">
               De R$ {plan.originalPrice.toFixed(2).replace('.', ',')}
             </span>
           )}

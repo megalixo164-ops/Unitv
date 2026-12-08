@@ -81,8 +81,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={(e) => handleLinkClick(e, link.target)}
                 className={`text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline underline-offset-8 decoration-2 decoration-pink-500 ${
                   isActive
-                    ? 'text-pink-600 underline'
-                    : 'text-slate-700 hover:text-pink-600'
+                    ? 'text-pink-700 underline'
+                    : 'text-slate-700 hover:text-pink-700'
                 }`}
               >
                 {link.label}
@@ -163,8 +163,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={(e) => handleLinkClick(e, link.target)}
                   className={`px-3 py-2.5 font-semibold rounded-xl text-sm transition-colors ${
                     isActive
-                      ? 'bg-pink-50 text-pink-600'
-                      : 'text-slate-800 hover:bg-pink-50 hover:text-pink-600'
+                      ? 'bg-pink-50 text-pink-700'
+                      : 'text-slate-800 hover:bg-pink-50 hover:text-pink-700'
                   }`}
                 >
                   {link.label}
