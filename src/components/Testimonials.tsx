@@ -140,7 +140,7 @@ export const Testimonials: React.FC = () => {
   return (
     <section
       id="depoimentos"
-      className="py-10 sm:py-14 bg-slate-50 border-b border-slate-200 overflow-hidden"
+      className="py-10 sm:py-14 bg-slate-50 border-b border-slate-200 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Compact & Centered Section Header + Unified 4-Stat Strip */}
@@ -158,8 +158,8 @@ export const Testimonials: React.FC = () => {
 
           {/* Compact Single-Row Centered 4-Stat Bar */}
           <div className="bg-white border border-slate-200/90 rounded-2xl py-2.5 sm:py-3.5 px-1 sm:px-3 grid grid-cols-4 divide-x divide-slate-200/80 shadow-2xs tabular-nums">
-            <div className="px-1.5 sm:px-3 flex flex-col items-center justify-center text-center">
-              <span className="text-base sm:text-2xl font-black text-orange-700 leading-tight">
+            <div className="px-1 sm:px-3 flex flex-col items-center justify-center text-center min-w-0">
+              <span className="text-sm min-[400px]:text-base sm:text-2xl font-black text-orange-700 leading-tight">
                 4.9/5
               </span>
               <span className="text-[10px] sm:text-xs text-slate-600 font-semibold leading-tight mt-0.5">
@@ -167,8 +167,8 @@ export const Testimonials: React.FC = () => {
               </span>
             </div>
 
-            <div className="px-1.5 sm:px-3 flex flex-col items-center justify-center text-center">
-              <span className="text-base sm:text-2xl font-black text-pink-700 leading-tight">
+            <div className="px-1 sm:px-3 flex flex-col items-center justify-center text-center min-w-0">
+              <span className="text-sm min-[400px]:text-base sm:text-2xl font-black text-pink-700 leading-tight">
                 +12.000
               </span>
               <span className="text-[10px] sm:text-xs text-slate-600 font-semibold leading-tight mt-0.5">
@@ -176,8 +176,8 @@ export const Testimonials: React.FC = () => {
               </span>
             </div>
 
-            <div className="px-1.5 sm:px-3 flex flex-col items-center justify-center text-center">
-              <span className="text-base sm:text-2xl font-black text-purple-700 leading-tight">
+            <div className="px-1 sm:px-3 flex flex-col items-center justify-center text-center min-w-0">
+              <span className="text-sm min-[400px]:text-base sm:text-2xl font-black text-purple-700 leading-tight">
                 99.8%
               </span>
               <span className="text-[10px] sm:text-xs text-slate-600 font-semibold leading-tight mt-0.5">
@@ -185,8 +185,8 @@ export const Testimonials: React.FC = () => {
               </span>
             </div>
 
-            <div className="px-1.5 sm:px-3 flex flex-col items-center justify-center text-center">
-              <span className="text-base sm:text-2xl font-black text-sky-700 leading-tight whitespace-nowrap">
+            <div className="px-1 sm:px-3 flex flex-col items-center justify-center text-center min-w-0">
+              <span className="text-sm min-[400px]:text-base sm:text-2xl font-black text-sky-700 leading-tight whitespace-nowrap">
                 &lt; 5 min
               </span>
               <span className="text-[10px] sm:text-xs text-slate-600 font-semibold leading-tight mt-0.5">

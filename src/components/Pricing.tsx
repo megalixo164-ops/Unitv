@@ -143,8 +143,8 @@ const INFINITE_MOVIES = [
  */
 const MoviesMarquee = React.memo(() => (
   <div className="mb-10 sm:mb-14">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3.5 flex items-center justify-between gap-2">
-      <div className="flex items-center gap-2">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="flex items-center gap-2 min-w-0">
         <Film className="w-4 h-4 sm:w-5 sm:h-5 text-pink-600 shrink-0" />
         <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">
           Sucessos de Cinema Já Liberados no UniTV
@@ -155,7 +155,7 @@ const MoviesMarquee = React.memo(() => (
       </span>
     </div>
 
-    <div className="relative w-full py-1">
+    <div className="relative w-full max-w-full overflow-x-clip py-1">
       {/* Soft fade masks on edges */}
       <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-slate-50 to-transparent z-10" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-slate-50 to-transparent z-10" />
@@ -424,7 +424,7 @@ export const Pricing: React.FC = () => {
   return (
     <section
       id="planos"
-      className="py-12 sm:py-20 bg-slate-50 border-b border-slate-200 overflow-hidden"
+      className="py-12 sm:py-20 bg-slate-50 border-b border-slate-200 overflow-x-clip"
     >
       {/* 11 FILMES LANÇAMENTOS ATUALIZADOS RODANDO NA PARTE DE CIMA (MEMOIZADO) */}
       <MoviesMarquee />
@@ -522,7 +522,7 @@ export const Pricing: React.FC = () => {
           </div>
 
           {/* Mobile Carousel Bottom Controls (Arrows + Progress Dots) */}
-          <div className="flex items-center justify-center gap-3 mt-0.5 mb-4">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 mt-0.5 mb-4 max-w-full">
             <button
               type="button"
               onClick={handlePrev}

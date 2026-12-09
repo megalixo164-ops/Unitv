@@ -161,7 +161,7 @@ export const DevicesGuide: React.FC = () => {
   return (
     <section
       id="aparelhos"
-      className="py-10 sm:py-14 bg-white border-b border-slate-200 overflow-hidden"
+      className="py-10 sm:py-14 bg-white border-b border-slate-200 overflow-x-clip"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Compact Section Header */}
@@ -293,7 +293,7 @@ export const DevicesGuide: React.FC = () => {
                         href={WHATSAPP_TRIAL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 shadow-sm active:scale-98 transition-all whitespace-nowrap"
+                        className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 shadow-sm active:scale-98 transition-all text-center sm:whitespace-nowrap"
                       >
                         <span>Solicitar Teste Grátis</span>
                         <ArrowRight className="w-3.5 h-3.5" />

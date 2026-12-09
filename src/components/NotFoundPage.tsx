@@ -39,7 +39,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   };
 
   return (
-    <section className="py-20 sm:py-28 bg-white">
+    <section className="py-20 sm:py-28 bg-white w-full min-w-0 overflow-x-clip">
       <div className="max-w-xl mx-auto px-4 sm:px-6 text-center">
         <p className="text-xs font-extrabold uppercase tracking-widest bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] bg-clip-text text-transparent mb-3">
           Erro 404

@@ -12,7 +12,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative bg-white pt-4 pb-10 sm:pt-8 sm:pb-14 overflow-hidden border-b border-slate-200/80"
+      className="relative bg-white pt-4 pb-10 sm:pt-8 sm:pb-14 overflow-x-clip border-b border-slate-200/80"
     >
       {/* Lightweight background gradient for ultra-fast mobile rendering */}
       <div className="absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-pink-50/40 via-orange-50/15 to-transparent -z-10 pointer-events-none" />
@@ -25,7 +25,7 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* Compact & Elegant UniTV Partner Highlight Strip (Centered Single-Line) */}
-          <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-slate-50 border border-slate-200/90 mb-4 sm:mb-5 mx-auto max-w-full">
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-2xl bg-slate-50 border border-slate-200/90 mb-4 sm:mb-5 mx-auto max-w-full">
             <picture className="shrink-0 flex items-center">
               <source srcSet="/assets/aistudio/unitv-logo.webp" type="image/webp" />
               <img
@@ -37,7 +37,7 @@ export const Hero: React.FC = () => {
                 className="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0"
               />
             </picture>
-            <p className="text-[11px] sm:text-sm leading-none text-center whitespace-nowrap">
+            <p className="text-[11px] sm:text-sm leading-tight sm:leading-none text-center sm:whitespace-nowrap min-w-0">
               <span className="font-extrabold text-slate-900">
                 Aplicativo Oficial <span className="text-[#1E40AF]">UniTV</span>
               </span>
@@ -95,7 +95,7 @@ export const Hero: React.FC = () => {
               href={WHATSAPP_TRIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 sm:py-4 rounded-2xl text-xs sm:text-base font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#7928CA] hover:opacity-95 shadow-md active:scale-98 transition-transform duration-150 whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 sm:py-4 rounded-2xl text-xs sm:text-base font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#7928CA] hover:opacity-95 shadow-md active:scale-98 transition-transform duration-150 text-center sm:whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0" />
               <span>SOLICITAR TESTE GRÁTIS</span>
@@ -105,7 +105,7 @@ export const Hero: React.FC = () => {
             <a
               id="hero-plans-cta-button"
               href="#planos"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:py-4 rounded-2xl text-xs sm:text-base font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300/80 transition-colors duration-150 whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:py-4 rounded-2xl text-xs sm:text-base font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300/80 transition-colors duration-150 text-center sm:whitespace-nowrap"
             >
               <span>Ver Planos UniTV</span>
             </a>

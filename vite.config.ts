@@ -24,14 +24,20 @@ function inlineBuiltStylesheet(distDir: string) {
   const cssLinkRe =
     /<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*\/?>/gi;
 
+  const inlinedStyles: string[] = [];
   html = html.replace(cssLinkRe, (fullMatch, relHref: string) => {
     const cssFile = path.join(distDir, relHref.replace(/^\/+/, ''));
     if (!fs.existsSync(cssFile)) return fullMatch;
     const cssContent = fs.readFileSync(cssFile, 'utf8');
     // Escape accidental </style sequences safely
     const safeCss = cssContent.replace(/<\/style/gi, '<\\/style');
-    return `<style data-inlined-css="${relHref}">${safeCss}</style>`;
+    inlinedStyles.push(`<style data-inlined-css="${relHref}">${safeCss}</style>`);
+    return '';
   });
+
+  if (inlinedStyles.length > 0) {
+    html = html.replace('</head>', `${inlinedStyles.join('\n')}\n  </head>`);
+  }
 
   fs.writeFileSync(indexPath, html, 'utf8');
 }
@@ -124,6 +130,9 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss(), dynamicSeoPlugin(env)],
+    build: {
+      cssTarget: ['chrome95', 'safari15.4', 'firefox102'],
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

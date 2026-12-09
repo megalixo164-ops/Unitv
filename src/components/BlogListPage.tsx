@@ -49,13 +49,13 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="bg-white">
+    <div className="bg-white w-full min-w-0 overflow-x-clip">
       {/* Header / Editorial Intro */}
       <section className="border-b border-slate-200/80 bg-slate-50/70 pt-8 pb-10 sm:pt-12 sm:pb-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Trilha de navegação"
-            className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-6"
+            className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-600 mb-6 min-w-0"
           >
             <a
               href="/"
@@ -64,18 +64,18 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
             >
               Início
             </a>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
             <span className="text-slate-900" aria-current="page">
               Blog
             </span>
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-3xl">
+            <div className="max-w-3xl min-w-0">
               <p className="text-xs font-extrabold uppercase tracking-widest bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] bg-clip-text text-transparent mb-2.5">
                 Guias e Orientações
               </p>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12] mb-4 text-balance">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12] mb-4 text-balance break-words">
                 Blog Leandro TV+
               </h1>
               <p className="text-sm sm:text-lg text-slate-600 leading-relaxed">
@@ -83,12 +83,12 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
               </p>
             </div>
 
-            <div className="shrink-0">
+            <div className="shrink-0 w-full sm:w-auto">
               <a
                 href={WHATSAPP_TRIAL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all sm:whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Chamar no WhatsApp</span>
@@ -106,7 +106,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
               <a
                 href={`/blog/${featuredPost.slug}`}
                 onClick={(e) => handleLinkClick(e, `/blog/${featuredPost.slug}`)}
-                className="lg:col-span-7 block overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs group"
+                className="lg:col-span-7 min-w-0 block overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs group"
               >
                 <picture className="w-full block">
                   <source
@@ -126,8 +126,8 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                 </picture>
               </a>
 
-              <div className="lg:col-span-5 flex flex-col justify-center">
-                <p className="text-xs font-semibold text-slate-600 mb-3">
+              <div className="lg:col-span-5 min-w-0 flex flex-col justify-center">
+                <p className="text-xs font-semibold text-slate-600 mb-3 flex flex-wrap items-center gap-y-1">
                   <span className="font-bold text-pink-700">
                     {featuredPost.category}
                   </span>
@@ -143,7 +143,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                   <span>{featuredPost.readingTimeMinutes} min de leitura</span>
                 </p>
 
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug mb-3 text-balance">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug mb-3 text-balance break-words">
                   <a
                     href={`/blog/${featuredPost.slug}`}
                     onClick={(e) => handleLinkClick(e, `/blog/${featuredPost.slug}`)}
@@ -153,7 +153,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                   </a>
                 </h2>
 
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-5 break-words">
                   {featuredPost.excerpt}
                 </p>
 
@@ -164,7 +164,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                     className="inline-flex items-center gap-1.5 text-sm font-extrabold text-slate-900 hover:text-pink-600 transition-colors"
                   >
                     <span>Ler artigo completo</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
 
                   <a
@@ -186,7 +186,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
               {otherPosts.map((post) => (
                 <article
                   key={post.slug}
-                  className="flex flex-col border-b border-slate-200/70 pb-8 md:border-b-0 md:pb-0"
+                  className="flex flex-col min-w-0 border-b border-slate-200/70 pb-8 md:border-b-0 md:pb-0"
                 >
                   <a
                     href={`/blog/${post.slug}`}
@@ -268,7 +268,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
 
           {/* Bottom WhatsApp Support & Free Trial Banner */}
           <div className="mt-14 rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
-            <div className="max-w-xl">
+            <div className="max-w-xl min-w-0">
               <h2 className="text-lg sm:text-xl font-extrabold text-slate-950 mb-1.5">
                 Quer solicitar seu teste grátis ou tirar uma dúvida agora?
               </h2>
@@ -281,7 +281,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
               href={WHATSAPP_TRIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all shrink-0 whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all shrink-0 text-center sm:whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Solicitar Teste Grátis</span>

@@ -43,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer
       id="main-footer"
-      className="bg-slate-950 text-slate-400 border-t border-slate-900 pt-14 pb-10 relative overflow-hidden"
+      className="bg-slate-950 text-slate-400 border-t border-slate-900 pt-14 pb-10 relative overflow-x-clip"
     >
       {/* Top rainbow accent bar */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#00A8FF]" />
@@ -51,9 +51,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 pb-10 border-b border-slate-800/80 text-center">
           {/* Brand Info (2 cols on lg) - Fully Centered */}
-          <div className="lg:col-span-2 flex flex-col items-center text-center space-y-4">
-            <div className="flex items-center justify-center gap-3">
-              <Logo variant="dark" size="sm" layout="horizontal" showSubtitle={true} />
+          <div className="lg:col-span-2 flex flex-col items-center text-center space-y-4 min-w-0">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-full">
+              <Logo variant="dark" size="sm" layout="horizontal" showSubtitle={true} className="max-w-full" />
               <div className="h-9 w-9 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
                 <img
                   src={UNITV_LOGO_SRC}

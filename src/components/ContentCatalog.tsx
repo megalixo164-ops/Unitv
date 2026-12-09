@@ -238,14 +238,14 @@ export const ContentCatalog: React.FC = () => {
   return (
     <section
       id="catalogo"
-      className="py-12 sm:py-16 bg-white border-b border-slate-200 overflow-hidden"
+      className="py-12 sm:py-16 bg-white border-b border-slate-200 overflow-x-clip"
     >
       {/* ===================================================================
           10 SÉRIES LANÇAMENTOS E ATUALIZADAS MAIS PROCURADAS RODANDO NO TOPO
       =================================================================== */}
       <div className="mb-10 sm:mb-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             <Tv className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 shrink-0" />
             <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">
               Top 10 Séries Mais Procuradas & Novas Temporadas
@@ -256,7 +256,7 @@ export const ContentCatalog: React.FC = () => {
           </span>
         </div>
 
-        <div className="relative w-full py-1">
+        <div className="relative w-full max-w-full overflow-x-clip py-1">
           {/* Soft fade masks on edges */}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-white to-transparent z-10" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
@@ -354,7 +354,7 @@ export const ContentCatalog: React.FC = () => {
       </div>
 
       {/* 1. Infinite Horizontal Marquee Track: Official Streaming Platforms */}
-      <div className="relative w-full py-2 mb-7 sm:mb-9">
+      <div className="relative w-full max-w-full overflow-x-clip py-2 mb-7 sm:mb-9">
         <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-white to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
@@ -412,7 +412,7 @@ export const ContentCatalog: React.FC = () => {
       </div>
 
       {/* 2. Infinite Horizontal Marquee Track: Official Live TV Channels */}
-      <div className="relative w-full py-2 mb-8 sm:mb-10">
+      <div className="relative w-full max-w-full overflow-x-clip py-2 mb-8 sm:mb-10">
         <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-white to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
@@ -502,7 +502,7 @@ export const ContentCatalog: React.FC = () => {
             href={WHATSAPP_TRIAL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto justify-center whitespace-nowrap shrink-0 px-6 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 shadow-md active:scale-98 transition-transform flex items-center gap-2"
+            className="w-full sm:w-auto justify-center text-center sm:whitespace-nowrap shrink-0 px-6 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 shadow-md active:scale-98 transition-transform flex items-center gap-2"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>Solicitar Teste Grátis</span>

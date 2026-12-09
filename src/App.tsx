@@ -93,9 +93,9 @@ const HomeLandingView: React.FC<{ onNavigate: (to: string) => void }> = ({
 
       {/* High-Impact Pre-Footer Conversion Banner */}
       <ScrollReveal>
-        <section className="py-12 sm:py-16 bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#7928CA] text-white">
+        <section className="py-12 sm:py-16 bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#7928CA] text-white overflow-x-clip">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-white/95 text-slate-900 text-xs font-extrabold mb-4">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-xl bg-white/95 text-slate-900 text-xs font-extrabold mb-4 max-w-full">
               <img
                 src={UNITV_LOGO_SRC}
                 alt="Logo do aplicativo UniTV"
@@ -104,7 +104,7 @@ const HomeLandingView: React.FC<{ onNavigate: (to: string) => void }> = ({
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-4.5 h-4.5 object-contain"
+                className="w-4.5 h-4.5 object-contain shrink-0"
               />
               <span>APP OFICIAL UNITV · SOLICITAR TESTE GRÁTIS</span>
             </div>
@@ -122,7 +122,7 @@ const HomeLandingView: React.FC<{ onNavigate: (to: string) => void }> = ({
                 href={WHATSAPP_TRIAL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-sm sm:text-base text-slate-950 bg-white hover:bg-slate-100 shadow-lg active:scale-98 transition-transform flex items-center justify-center gap-2.5 whitespace-nowrap"
+                className="w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-sm sm:text-base text-slate-950 bg-white hover:bg-slate-100 shadow-lg active:scale-98 transition-transform flex items-center justify-center gap-2.5 text-center sm:whitespace-nowrap"
               >
                 <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0" />
                 <span>SOLICITAR TESTE GRÁTIS</span>
@@ -190,7 +190,10 @@ export default function App() {
         }, 40);
       });
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({
+        top: 0,
+        behavior: currentNormalized !== targetPath ? 'auto' : 'smooth',
+      });
     }
   }, []);
 
@@ -214,7 +217,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col antialiased selection:bg-pink-600 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen w-full max-w-full bg-white text-slate-900 flex flex-col antialiased selection:bg-pink-600 selection:text-white overflow-x-clip">
       {/* Top Scroll Progress Bar */}
       <ScrollProgressBar />
 
@@ -222,7 +225,7 @@ export default function App() {
       <Navbar currentPath={pathname} onNavigate={navigate} />
 
       {/* Main Content Area */}
-      <main className="flex-1">
+      <main className="flex-1 w-full min-w-0">
         {pathname === '/' ? (
           content
         ) : (

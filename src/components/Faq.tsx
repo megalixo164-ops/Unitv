@@ -14,7 +14,7 @@ export const Faq: React.FC<FaqProps> = ({ onNavigate }) => {
   };
 
   return (
-    <section id="faq" className="py-14 sm:py-20 bg-white border-b border-slate-200">
+    <section id="faq" className="py-14 sm:py-20 bg-white border-b border-slate-200 overflow-x-clip">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
@@ -49,12 +49,12 @@ export const Faq: React.FC<FaqProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => toggleItem(idx)}
-                    className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-hidden"
+                    className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-4 min-w-0 cursor-pointer focus:outline-hidden"
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${idx}`}
                   >
                     <span
-                      className={`text-xs sm:text-base font-extrabold transition-colors ${
+                      className={`text-xs sm:text-base font-extrabold min-w-0 flex-1 transition-colors ${
                         isOpen ? 'text-pink-700' : 'text-slate-900'
                       }`}
                     >

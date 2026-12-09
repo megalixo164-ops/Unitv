@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { WHATSAPP_TRIAL_URL, UNITV_LOGO_SRC } from '../data/mockData';
 import { Menu, X, MessageCircle, Sparkles } from 'lucide-react';
 
@@ -12,6 +12,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [currentPath]);
+
   const isHome = currentPath === '/';
   const isBlog = currentPath === '/blog' || currentPath.startsWith('/blog/');
 
@@ -51,12 +56,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Top vibrant brand gradient accent line */}
       <div className="h-1 w-full bg-gradient-to-r from-[#FF9900] via-[#FF1E56] via-55% to-[#00A8FF]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-6">
         {/* Zone 1: Brand Text Only (LeandroTV) */}
         <a
           href={isHome ? '#hero' : '/'}
           onClick={(e) => handleLinkClick(e, '/')}
-          className="flex items-center shrink-0 focus:outline-hidden select-none"
+          className="flex items-center shrink-0 min-w-0 focus:outline-hidden select-none"
           aria-label="LeandroTV Início"
         >
           <span className="text-xl sm:text-2xl font-black tracking-tight leading-none whitespace-nowrap">

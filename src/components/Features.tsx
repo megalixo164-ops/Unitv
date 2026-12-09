@@ -79,7 +79,7 @@ export const Features: React.FC = () => {
   return (
     <section
       id="vantagens"
-      className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200 overflow-hidden"
+      className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Dedicated Banner for Samsung, LG & Roku Smart TVs */}
@@ -122,7 +122,7 @@ export const Features: React.FC = () => {
                 href={WHATSAPP_CLOSED_OS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 shadow-md shadow-pink-500/15 active:scale-98 transition-transform whitespace-nowrap"
+                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 shadow-md shadow-pink-500/15 active:scale-98 transition-transform text-center sm:whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                 <span>Solicitar Teste para Minha TV</span>
@@ -147,7 +147,7 @@ export const Features: React.FC = () => {
       </div>
 
       {/* Infinite Horizontal Conveyor Belt (Modo Esteira) */}
-      <div className="relative w-full py-2">
+      <div className="relative w-full max-w-full overflow-x-clip py-2">
         {/* Soft fade masks on left and right edges */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-slate-50 to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-slate-50 to-transparent z-10" />
