@@ -522,37 +522,48 @@ export const Pricing: React.FC = () => {
           </div>
 
           {/* Mobile Carousel Bottom Controls (Arrows + Progress Dots) */}
-          <div className="flex items-center justify-center gap-4 mt-0.5 mb-4">
+          <div className="flex items-center justify-center gap-3 mt-0.5 mb-4">
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Plano anterior"
-              className="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-700 active:scale-90 transition-transform flex items-center justify-center shadow-2xs"
+              className="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-700 active:scale-90 transition-transform flex items-center justify-center shadow-2xs shrink-0 cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-2">
-              {PLANS_1_SCREEN.map((plan, idx) => (
-                <button
-                  key={plan.id}
-                  type="button"
-                  onClick={() => scrollToCard(idx)}
-                  aria-label={`Ir para ${plan.name}`}
-                  className={`h-2.5 rounded-full transition-all duration-200 ${
-                    activeIndex === idx
-                      ? 'w-8 bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA]'
-                      : 'w-2.5 bg-slate-300'
-                  }`}
-                />
-              ))}
+            <div className="flex items-center gap-1">
+              {PLANS_1_SCREEN.map((plan, idx) => {
+                const isCurrent = activeIndex === idx;
+                return (
+                  <button
+                    key={plan.id}
+                    type="button"
+                    onClick={() => scrollToCard(idx)}
+                    aria-label={`Ir para ${plan.name}`}
+                    aria-current={isCurrent ? 'true' : undefined}
+                    className={`inline-flex items-center justify-center h-9 rounded-full shrink-0 cursor-pointer transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-pink-600 ${
+                      isCurrent ? 'w-10' : 'w-7'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-2.5 rounded-full transition-all duration-200 ${
+                        isCurrent
+                          ? 'w-8 bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA]'
+                          : 'w-2.5 bg-slate-300'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
 
             <button
               type="button"
               onClick={handleNext}
               aria-label="Próximo plano"
-              className="w-9 h-9 rounded-full bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] text-white active:scale-90 transition-transform flex items-center justify-center shadow-2xs"
+              className="w-9 h-9 rounded-full bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] text-white active:scale-90 transition-transform flex items-center justify-center shadow-2xs shrink-0 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

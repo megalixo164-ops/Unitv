@@ -408,17 +408,17 @@ export const Testimonials: React.FC = () => {
           </div>
 
           {/* Navigation Controls & 10-Card Progress Dots */}
-          <div className="flex items-center justify-center gap-3 sm:gap-4 mt-1">
+          <div className="flex items-center justify-center gap-1 min-[400px]:gap-2 sm:gap-3 mt-1">
             <button
               type="button"
               onClick={goToPrevCard}
               aria-label="Depoimento anterior"
-              className="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-pink-400 active:scale-90 transition-all flex items-center justify-center shadow-2xs cursor-pointer shrink-0"
+              className="w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-pink-400 active:scale-90 transition-all flex items-center justify-center shadow-2xs cursor-pointer shrink-0"
             >
               <ChevronLeft className="w-4.5 h-4.5" />
             </button>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-center">
               {TESTIMONIALS.map((item, idx) => {
                 const isCurrent = idx === activeIndex;
                 return (
@@ -432,12 +432,18 @@ export const Testimonials: React.FC = () => {
                       setActiveIndex(idx);
                     }}
                     aria-label={`Ir para depoimento ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      isCurrent
-                        ? 'w-6 bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA]'
-                        : 'w-1.5 bg-slate-300 hover:bg-slate-400'
-                    }`}
-                  />
+                    aria-current={isCurrent ? 'true' : undefined}
+                    className="group inline-flex items-center justify-center w-[25px] min-[400px]:w-[27px] sm:w-7 h-9 rounded-full cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-pink-600"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-2 rounded-full transition-all duration-300 ${
+                        isCurrent
+                          ? 'w-4.5 min-[400px]:w-5 sm:w-6 bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA]'
+                          : 'w-1.5 bg-slate-300 group-hover:bg-slate-400'
+                      }`}
+                    />
+                  </button>
                 );
               })}
             </div>
@@ -446,7 +452,7 @@ export const Testimonials: React.FC = () => {
               type="button"
               onClick={() => goToNextCard(-1)}
               aria-label="Próximo depoimento"
-              className="w-9 h-9 rounded-full bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] text-white active:scale-90 transition-transform flex items-center justify-center shadow-2xs cursor-pointer shrink-0"
+              className="w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 rounded-full bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] text-white active:scale-90 transition-transform flex items-center justify-center shadow-2xs cursor-pointer shrink-0"
             >
               <ChevronRight className="w-4.5 h-4.5" />
             </button>
