@@ -114,7 +114,7 @@ export const Hero: React.FC = () => {
           {/* Compact Single-Line Rating & Trust Bar */}
           <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-slate-600 font-medium">
             <div className="flex items-center gap-1">
-              <div className="flex" aria-label="Avaliação 4.9 de 5 estrelas">
+              <div className="flex" aria-hidden="true">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                 ))}
