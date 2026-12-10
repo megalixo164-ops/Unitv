@@ -19,6 +19,7 @@ export interface BlogSection {
   bullets?: string[];
   subsections?: BlogSubsection[];
   note?: string;
+  ctaLabel?: string;
   links?: BlogInlineLink[];
 }
 

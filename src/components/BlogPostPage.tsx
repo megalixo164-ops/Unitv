@@ -257,6 +257,20 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
                 </aside>
               )}
 
+              {section.ctaLabel && (
+                <div className="pt-1">
+                  <a
+                    href={WHATSAPP_TRIAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all text-center sm:whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{section.ctaLabel}</span>
+                  </a>
+                </div>
+              )}
+
               {section.links && section.links.length > 0 && (
                 <div className="pt-1 space-y-1.5 text-sm">
                   {section.links.map((link) => (
