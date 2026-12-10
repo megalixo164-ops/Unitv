@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://ais-dev-xnurna4w7hdm53725aca4s-527666146817.us-east1.run.app/blog</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -39,6 +39,12 @@
   <url>
     <loc>https://ais-dev-xnurna4w7hdm53725aca4s-527666146817.us-east1.run.app/blog/dicas-experiencia-streaming</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-xnurna4w7hdm53725aca4s-527666146817.us-east1.run.app/blog/como-instalar-iptv</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
