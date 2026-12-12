@@ -4,9 +4,13 @@ import { ChevronDown, MessageCircle } from 'lucide-react';
 
 interface FaqProps {
   onNavigate?: (to: string) => void;
+  whatsappUrl?: string;
 }
 
-export const Faq: React.FC<FaqProps> = ({ onNavigate }) => {
+export const Faq: React.FC<FaqProps> = ({
+  onNavigate,
+  whatsappUrl = WHATSAPP_TRIAL_URL,
+}) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleItem = (idx: number) => {
@@ -122,7 +126,7 @@ export const Faq: React.FC<FaqProps> = ({ onNavigate }) => {
           </div>
 
           <a
-            href={WHATSAPP_TRIAL_URL}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto justify-center whitespace-nowrap shrink-0 px-6 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs flex items-center gap-2 transition-colors"

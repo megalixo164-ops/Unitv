@@ -229,7 +229,13 @@ const StreamingBrandLogo: React.FC<{ name: string; decorative?: boolean }> = ({
   );
 };
 
-export const ContentCatalog: React.FC = () => {
+interface ContentCatalogProps {
+  whatsappUrl?: string;
+}
+
+export const ContentCatalog: React.FC<ContentCatalogProps> = ({
+  whatsappUrl = WHATSAPP_TRIAL_URL,
+}) => {
   // Duplicate arrays for seamless infinite loop
   const infiniteSeries = [...FEATURED_SERIES_RELEASES, ...FEATURED_SERIES_RELEASES];
   const infinitePlatforms = [...STREAMING_PLATFORMS, ...STREAMING_PLATFORMS];
@@ -499,7 +505,7 @@ export const ContentCatalog: React.FC = () => {
           </div>
 
           <a
-            href={WHATSAPP_TRIAL_URL}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto justify-center text-center sm:whitespace-nowrap shrink-0 px-6 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 shadow-md active:scale-98 transition-transform flex items-center gap-2"

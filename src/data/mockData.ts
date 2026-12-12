@@ -7,6 +7,20 @@ export const WHATSAPP_CLOSED_OS_MESSAGE = 'Olá tenho uma tv com sistema operaci
 export const WHATSAPP_CLOSED_OS_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_CLOSED_OS_MESSAGE)}`;
 export const UNITV_LOGO_SRC = '/assets/aistudio/unitv-logo.webp';
 
+export const WHATSAPP_BLOG_MESSAGE =
+  'Olá, vim do blog do LeandroTV e gostaria de solicitar meu teste grátis';
+export const WHATSAPP_BLOG_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  WHATSAPP_BLOG_MESSAGE
+)}`;
+
+export function buildBlogWhatsappMessage(_subject?: string): string {
+  return WHATSAPP_BLOG_MESSAGE;
+}
+
+export function buildBlogWhatsappUrl(_subject?: string): string {
+  return WHATSAPP_BLOG_URL;
+}
+
 export const PLANS_1_SCREEN: Plan[] = [
   {
     id: 'mensal-1',

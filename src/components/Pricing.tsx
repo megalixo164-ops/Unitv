@@ -222,7 +222,13 @@ const MoviesMarquee = React.memo(() => (
   </div>
 ));
 
-export const Pricing: React.FC = () => {
+interface PricingProps {
+  whatsappUrl?: string;
+}
+
+export const Pricing: React.FC<PricingProps> = ({
+  whatsappUrl = WHATSAPP_TRIAL_URL,
+}) => {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState<number>(1); // Trimestral (Mais Vendido)
 
@@ -409,7 +415,7 @@ export const Pricing: React.FC = () => {
         </a>
 
         <a
-          href={WHATSAPP_TRIAL_URL}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}

@@ -13,9 +13,13 @@ import {
 
 interface FooterProps {
   onNavigate?: (to: string) => void;
+  whatsappUrl?: string;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNavigate,
+  whatsappUrl = WHATSAPP_TRIAL_URL,
+}) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -73,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5">
               <a
-                href={WHATSAPP_TRIAL_URL}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 transition-opacity flex items-center gap-1.5 whitespace-nowrap"
@@ -83,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </a>
 
               <a
-                href={WHATSAPP_TRIAL_URL}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2.5 rounded-xl text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/50 hover:bg-emerald-900/60 transition-colors flex items-center gap-1.5 whitespace-nowrap"

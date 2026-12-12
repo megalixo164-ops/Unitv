@@ -8,7 +8,13 @@ import {
   MessageCircle,
 } from 'lucide-react';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  whatsappUrl?: string;
+}
+
+export const Hero: React.FC<HeroProps> = ({
+  whatsappUrl = WHATSAPP_TRIAL_URL,
+}) => {
   return (
     <section
       id="hero"
@@ -92,7 +98,7 @@ export const Hero: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-6">
             <a
               id="hero-trial-cta-button"
-              href={WHATSAPP_TRIAL_URL}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 sm:py-4 rounded-2xl text-xs sm:text-base font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#7928CA] hover:opacity-95 shadow-md active:scale-98 transition-transform duration-150 text-center sm:whitespace-nowrap"

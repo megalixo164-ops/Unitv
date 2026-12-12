@@ -2,12 +2,18 @@ import React from 'react';
 import { WHATSAPP_TRIAL_URL } from '../data/mockData';
 import { MessageCircle } from 'lucide-react';
 
-export const WhatsAppButton: React.FC = () => {
+interface WhatsAppButtonProps {
+  whatsappUrl?: string;
+}
+
+export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
+  whatsappUrl = WHATSAPP_TRIAL_URL,
+}) => {
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 select-none">
       <a
         id="floating-whatsapp-btn"
-        href={WHATSAPP_TRIAL_URL}
+        href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         title="Solicitar Teste Grátis no WhatsApp"

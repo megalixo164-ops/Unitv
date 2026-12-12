@@ -12,7 +12,11 @@ import { DevicesGuide } from './components/DevicesGuide';
 import { Faq } from './components/Faq';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { WHATSAPP_TRIAL_URL, UNITV_LOGO_SRC } from './data/mockData';
+import {
+  WHATSAPP_TRIAL_URL,
+  UNITV_LOGO_SRC,
+  buildBlogWhatsappUrl,
+} from './data/mockData';
 import { SITE_CONFIG } from './config/site';
 import { buildHomeJsonLd, useSeo } from './utils/seo';
 import { MessageCircle } from 'lucide-react';
@@ -38,9 +42,10 @@ function normalizePathname(rawPath: string): string {
   return cleaned;
 }
 
-const HomeLandingView: React.FC<{ onNavigate: (to: string) => void }> = ({
-  onNavigate,
-}) => {
+const HomeLandingView: React.FC<{
+  onNavigate: (to: string) => void;
+  whatsappUrl: string;
+}> = ({ onNavigate, whatsappUrl }) => {
   useSeo({
     title: SITE_CONFIG.defaultTitle,
     description: SITE_CONFIG.defaultDescription,
@@ -54,16 +59,16 @@ const HomeLandingView: React.FC<{ onNavigate: (to: string) => void }> = ({
   return (
     <>
       {/* Hero Section with Official Logo, Compact UniTV Badge & Direct Trial WhatsApp CTA */}
-      <Hero />
+      <Hero whatsappUrl={whatsappUrl} />
 
       {/* Pricing Plans (UniTV Mensal, Trimestral, Semestral, Anual) */}
       <ScrollReveal>
-        <Pricing />
+        <Pricing whatsappUrl={whatsappUrl} />
       </ScrollReveal>
 
       {/* Streaming Platforms Catalog Included in UniTV */}
       <ScrollReveal>
-        <ContentCatalog />
+        <ContentCatalog whatsappUrl={whatsappUrl} />
       </ScrollReveal>
 
       {/* Why Choose Leandro TV+ & UniTV */}
@@ -73,7 +78,7 @@ const HomeLandingView: React.FC<{ onNavigate: (to: string) => void }> = ({
 
       {/* Supported Devices and Quick UniTV Installation Guide */}
       <ScrollReveal>
-        <DevicesGuide />
+        <DevicesGuide whatsappUrl={whatsappUrl} />
       </ScrollReveal>
 
       {/* Customer Testimonials and Social Proof Rating (lazy-loaded with zero-CLS placeholder) */}
@@ -119,7 +124,7 @@ const HomeLandingView: React.FC<{ onNavigate: (to: string) => void }> = ({
 
             <div className="flex justify-center">
               <a
-                href={WHATSAPP_TRIAL_URL}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-sm sm:text-base text-slate-950 bg-white hover:bg-slate-100 shadow-lg active:scale-98 transition-transform flex items-center justify-center gap-2.5 text-center sm:whitespace-nowrap"
@@ -134,7 +139,7 @@ const HomeLandingView: React.FC<{ onNavigate: (to: string) => void }> = ({
 
       {/* Frequently Asked Questions (Accordion) */}
       <ScrollReveal>
-        <Faq onNavigate={onNavigate} />
+        <Faq onNavigate={onNavigate} whatsappUrl={whatsappUrl} />
       </ScrollReveal>
     </>
   );
@@ -145,6 +150,7 @@ export default function App() {
     if (typeof window === 'undefined') return '/';
     return normalizePathname(window.location.pathname);
   });
+  const [blogOriginSubject, setBlogOriginSubject] = useState<string | null>(null);
 
   // Canonicalize trailing slashes and /index.html in the address bar without duplicate history entries
   useEffect(() => {
@@ -197,10 +203,25 @@ export default function App() {
     }
   }, []);
 
+  const isBlogPostPath = pathname.startsWith('/blog/');
+  const isBlogListPath = pathname === '/blog';
+  const activeWhatsappUrl = isBlogPostPath
+    ? buildBlogWhatsappUrl(blogOriginSubject ?? undefined)
+    : isBlogListPath
+      ? buildBlogWhatsappUrl()
+      : blogOriginSubject
+        ? buildBlogWhatsappUrl(blogOriginSubject)
+        : WHATSAPP_TRIAL_URL;
+
   // Resolve active route
   let content: React.ReactNode;
   if (pathname === '/') {
-    content = <HomeLandingView onNavigate={navigate} />;
+    content = (
+      <HomeLandingView
+        onNavigate={navigate}
+        whatsappUrl={activeWhatsappUrl}
+      />
+    );
   } else if (pathname === '/blog') {
     content = <BlogListPage onNavigate={navigate} />;
   } else if (pathname.startsWith('/blog/')) {
@@ -210,6 +231,7 @@ export default function App() {
         slug={slug}
         currentPath={pathname}
         onNavigate={navigate}
+        onBlogSubjectChange={setBlogOriginSubject}
       />
     );
   } else {
@@ -222,7 +244,11 @@ export default function App() {
       <ScrollProgressBar />
 
       {/* Sticky Navigation Bar */}
-      <Navbar currentPath={pathname} onNavigate={navigate} />
+      <Navbar
+        currentPath={pathname}
+        onNavigate={navigate}
+        whatsappUrl={activeWhatsappUrl}
+      />
 
       {/* Main Content Area */}
       <main className="flex-1 w-full min-w-0">
@@ -242,10 +268,10 @@ export default function App() {
       </main>
 
       {/* Footer with Payment & Trust Badges */}
-      <Footer onNavigate={navigate} />
+      <Footer onNavigate={navigate} whatsappUrl={activeWhatsappUrl} />
 
       {/* Floating WhatsApp Contact Button */}
-      <WhatsAppButton />
+      <WhatsAppButton whatsappUrl={activeWhatsappUrl} />
     </div>
   );
 }

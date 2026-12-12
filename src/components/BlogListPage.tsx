@@ -3,8 +3,9 @@ import {
   formatBlogDatePtBr,
   getPublishedBlogPosts,
 } from '../data/blogPosts';
-import { WHATSAPP_TRIAL_URL } from '../data/mockData';
+import { buildBlogWhatsappUrl } from '../data/mockData';
 import { buildBlogIndexJsonLd, useSeo } from '../utils/seo';
+import { BlogCoverImage } from './BlogCoverImage';
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,6 +20,7 @@ interface BlogListPageProps {
 export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
   const posts = getPublishedBlogPosts();
   const [featuredPost, ...otherPosts] = posts;
+  const blogIndexWhatsappUrl = buildBlogWhatsappUrl();
 
   useSeo({
     title: 'Blog Leandro TV+ | Guias sobre UNITV, IPTV e Compatibilidade',
@@ -85,7 +87,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
 
             <div className="shrink-0 w-full sm:w-auto">
               <a
-                href={WHATSAPP_TRIAL_URL}
+                href={blogIndexWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all sm:whitespace-nowrap"
@@ -106,24 +108,20 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
               <a
                 href={`/blog/${featuredPost.slug}`}
                 onClick={(e) => handleLinkClick(e, `/blog/${featuredPost.slug}`)}
-                className="lg:col-span-7 min-w-0 block overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs group"
+                className="lg:col-span-7 min-w-0 block overflow-hidden rounded-2xl border border-slate-200/90 shadow-2xs group"
               >
-                <picture className="w-full block">
-                  <source
-                    srcSet={`${featuredPost.coverImageWebp480} 480w, ${featuredPost.coverImageWebp960} ${featuredPost.coverImageWidth || 748}w`}
-                    sizes="(max-width: 1024px) 94vw, 660px"
-                    type="image/webp"
-                  />
-                  <img
-                    src={featuredPost.coverImageJpg}
-                    alt={featuredPost.coverImageAlt}
-                    width={featuredPost.coverImageWidth || 748}
-                    height={featuredPost.coverImageHeight || 396}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="w-full h-auto block group-hover:scale-[1.015] transition-transform duration-300"
-                  />
-                </picture>
+                <BlogCoverImage
+                  webp480={featuredPost.coverImageWebp480}
+                  webp960={featuredPost.coverImageWebp960}
+                  fallbackSrc={featuredPost.coverImageJpg}
+                  alt={featuredPost.coverImageAlt}
+                  width={featuredPost.coverImageWidth}
+                  height={featuredPost.coverImageHeight}
+                  sizes="(max-width: 1024px) 94vw, 660px"
+                  variant="featured"
+                  priority="high"
+                  hoverZoom={true}
+                />
               </a>
 
               <div className="lg:col-span-5 min-w-0 flex flex-col justify-center">
@@ -168,7 +166,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                   </a>
 
                   <a
-                    href={WHATSAPP_TRIAL_URL}
+                    href={buildBlogWhatsappUrl(featuredPost.title)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors whitespace-nowrap"
@@ -191,24 +189,19 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                   <a
                     href={`/blog/${post.slug}`}
                     onClick={(e) => handleLinkClick(e, `/blog/${post.slug}`)}
-                    className="flex items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs aspect-[11/5] mb-4 group"
+                    className="block w-full overflow-hidden rounded-2xl border border-slate-200/90 shadow-2xs mb-4 group"
                   >
-                    <picture className="w-full h-full flex items-center justify-center">
-                      <source
-                        srcSet={`${post.coverImageWebp480} 480w, ${post.coverImageWebp960} ${post.coverImageWidth || 752}w`}
-                        sizes="(max-width: 768px) 94vw, 540px"
-                        type="image/webp"
-                      />
-                      <img
-                        src={post.coverImageJpg}
-                        alt={post.coverImageAlt}
-                        width={post.coverImageWidth || 752}
-                        height={post.coverImageHeight || 328}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-300"
-                      />
-                    </picture>
+                    <BlogCoverImage
+                      webp480={post.coverImageWebp480}
+                      webp960={post.coverImageWebp960}
+                      fallbackSrc={post.coverImageJpg}
+                      alt={post.coverImageAlt}
+                      width={post.coverImageWidth}
+                      height={post.coverImageHeight}
+                      sizes="(max-width: 768px) 94vw, 540px"
+                      variant="card"
+                      hoverZoom={true}
+                    />
                   </a>
 
                   <p className="text-xs font-semibold text-slate-500 mb-2">
@@ -252,7 +245,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                     </a>
 
                     <a
-                      href={WHATSAPP_TRIAL_URL}
+                      href={buildBlogWhatsappUrl(post.title)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors whitespace-nowrap"
@@ -278,7 +271,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
             </div>
 
             <a
-              href={WHATSAPP_TRIAL_URL}
+              href={blogIndexWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all shrink-0 text-center sm:whitespace-nowrap"

@@ -7,7 +7,8 @@ import {
 } from '../data/blogPosts';
 import { buildBlogPostJsonLd, useSeo } from '../utils/seo';
 import { NotFoundPage } from './NotFoundPage';
-import { WHATSAPP_TRIAL_URL } from '../data/mockData';
+import { buildBlogWhatsappUrl } from '../data/mockData';
+import { BlogCoverImage } from './BlogCoverImage';
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,19 +19,24 @@ import {
 interface BlogPostPageProps {
   post: BlogPost;
   onNavigate: (to: string) => void;
+  onBlogSubjectChange?: (subject: string) => void;
 }
 
 export const BlogPostPage: React.FC<BlogPostPageProps> = ({
   post,
   onNavigate,
+  onBlogSubjectChange,
 }) => {
   const relatedPosts = getRelatedBlogPosts(post, 3);
+  const blogWhatsappUrl = buildBlogWhatsappUrl(post.title);
 
   useEffect(() => {
     if (post.redirectTo) {
       onNavigate(post.redirectTo);
+      return;
     }
-  }, [post.redirectTo, onNavigate]);
+    onBlogSubjectChange?.(post.title);
+  }, [post.redirectTo, post.title, onNavigate, onBlogSubjectChange]);
 
   useSeo({
     title: post.seoTitle,
@@ -142,25 +148,20 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
           </p>
         </header>
 
-        {/* Cover Image (exact native aspect ratio so zero banner text is cropped) */}
+        {/* Cover Image (clean edge-to-edge fit preserving full banner typography) */}
         <figure className="mb-7 w-full min-w-0">
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs">
-            <picture className="w-full block">
-              <source
-                srcSet={`${post.coverImageWebp480} 480w, ${post.coverImageWebp960} ${post.coverImageWidth || 752}w`}
-                sizes="(max-width: 768px) 94vw, 720px"
-                type="image/webp"
-              />
-              <img
-                src={post.coverImageJpg}
-                alt={post.coverImageAlt}
-                width={post.coverImageWidth || 752}
-                height={post.coverImageHeight || 396}
-                fetchPriority="high"
-                decoding="async"
-                className="w-full h-auto block"
-              />
-            </picture>
+          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-2xs">
+            <BlogCoverImage
+              webp480={post.coverImageWebp480}
+              webp960={post.coverImageWebp960}
+              fallbackSrc={post.coverImageJpg}
+              alt={post.coverImageAlt}
+              width={post.coverImageWidth}
+              height={post.coverImageHeight}
+              sizes="(max-width: 768px) 94vw, 720px"
+              variant="hero"
+              priority="high"
+            />
           </div>
           <figcaption className="mt-2.5 text-xs text-slate-500 break-words">
             {post.coverImageAlt}
@@ -173,7 +174,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
             Precisa de orientação para o seu aparelho ou quer solicitar seu teste grátis?
           </p>
           <a
-            href={WHATSAPP_TRIAL_URL}
+            href={blogWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors shrink-0 whitespace-nowrap"
@@ -260,7 +261,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
               {section.ctaLabel && (
                 <div className="pt-1">
                   <a
-                    href={WHATSAPP_TRIAL_URL}
+                    href={blogWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all text-center sm:whitespace-nowrap"
@@ -310,7 +311,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
             </p>
           </div>
           <a
-            href={WHATSAPP_TRIAL_URL}
+            href={blogWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all shrink-0 text-center sm:whitespace-nowrap"
@@ -349,7 +350,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
                 Continue lendo no blog
               </h2>
               <a
-                href={WHATSAPP_TRIAL_URL}
+                href={blogWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-fit inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors whitespace-nowrap"
@@ -365,24 +366,19 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
                   <a
                     href={`/blog/${related.slug}`}
                     onClick={(e) => handleLinkClick(e, `/blog/${related.slug}`)}
-                    className="flex items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white aspect-[11/5] mb-3.5 group"
+                    className="block w-full overflow-hidden rounded-xl border border-slate-200/90 shadow-2xs mb-3.5 group"
                   >
-                    <picture className="w-full h-full flex items-center justify-center">
-                      <source
-                        srcSet={`${related.coverImageWebp480} 480w, ${related.coverImageWebp960} ${related.coverImageWidth || 752}w`}
-                        sizes="(max-width: 768px) 94vw, 360px"
-                        type="image/webp"
-                      />
-                      <img
-                        src={related.coverImageJpg}
-                        alt={related.coverImageAlt}
-                        width={related.coverImageWidth || 752}
-                        height={related.coverImageHeight || 328}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-300"
-                      />
-                    </picture>
+                    <BlogCoverImage
+                      webp480={related.coverImageWebp480}
+                      webp960={related.coverImageWebp960}
+                      fallbackSrc={related.coverImageJpg}
+                      alt={related.coverImageAlt}
+                      width={related.coverImageWidth}
+                      height={related.coverImageHeight}
+                      sizes="(max-width: 768px) 94vw, 360px"
+                      variant="card"
+                      hoverZoom={true}
+                    />
                   </a>
 
                   <p className="text-xs font-semibold text-slate-600 mb-1.5">
@@ -427,13 +423,20 @@ export const BlogPostRoute: React.FC<{
   slug: string;
   currentPath: string;
   onNavigate: (to: string) => void;
-}> = ({ slug, currentPath, onNavigate }) => {
+  onBlogSubjectChange?: (subject: string) => void;
+}> = ({ slug, currentPath, onNavigate, onBlogSubjectChange }) => {
   const hasNestedSlash = slug.includes('/');
   const post = !hasNestedSlash ? getBlogPostBySlug(slug) : undefined;
   if (!post) {
     return <NotFoundPage currentPath={currentPath} onNavigate={onNavigate} />;
   }
-  return <BlogPostPage post={post} onNavigate={onNavigate} />;
+  return (
+    <BlogPostPage
+      post={post}
+      onNavigate={onNavigate}
+      onBlogSubjectChange={onBlogSubjectChange}
+    />
+  );
 };
 
 export default BlogPostRoute;

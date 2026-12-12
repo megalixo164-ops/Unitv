@@ -5,11 +5,13 @@ import { Menu, X, MessageCircle, Sparkles } from 'lucide-react';
 interface NavbarProps {
   currentPath?: string;
   onNavigate?: (to: string) => void;
+  whatsappUrl?: string;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentPath = '/',
   onNavigate,
+  whatsappUrl = WHATSAPP_TRIAL_URL,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -100,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="hidden sm:flex items-center shrink-0">
           <a
             id="nav-free-trial-btn"
-            href={WHATSAPP_TRIAL_URL}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#7928CA] hover:opacity-95 shadow-sm active:scale-98 transition-all duration-150 whitespace-nowrap shrink-0"
@@ -113,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Mobile Quick Action + Menu Button */}
         <div className="flex sm:hidden items-center gap-2 shrink-0">
           <a
-            href={WHATSAPP_TRIAL_URL}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] shadow-xs whitespace-nowrap"
@@ -181,7 +183,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="pt-3 border-t border-slate-100">
             <a
               id="mobile-nav-trial-btn"
-              href={WHATSAPP_TRIAL_URL}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}

@@ -42,7 +42,13 @@ const INSTALL_STEPS: InstallStep[] = [
   },
 ];
 
-export const DevicesGuide: React.FC = () => {
+interface DevicesGuideProps {
+  whatsappUrl?: string;
+}
+
+export const DevicesGuide: React.FC<DevicesGuideProps> = ({
+  whatsappUrl = WHATSAPP_TRIAL_URL,
+}) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const firstIconRef = useRef<HTMLDivElement>(null);
   const lastIconRef = useRef<HTMLDivElement>(null);
@@ -290,7 +296,7 @@ export const DevicesGuide: React.FC = () => {
 
                     {stepNum === 3 && (
                       <a
-                        href={WHATSAPP_TRIAL_URL}
+                        href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 shadow-sm active:scale-98 transition-all text-center sm:whitespace-nowrap"
