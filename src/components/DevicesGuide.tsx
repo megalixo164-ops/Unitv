@@ -1,6 +1,13 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { UNITV_LOGO_SRC, WHATSAPP_TRIAL_URL } from '../data/mockData';
-import { MessageCircle, Download, Tv, Check, ArrowRight } from 'lucide-react';
+import {
+  MessageCircle,
+  Download,
+  Tv,
+  Check,
+  ArrowRight,
+  Play,
+} from 'lucide-react';
 
 interface InstallStep {
   number: string;
@@ -57,6 +64,7 @@ export const DevicesGuide: React.FC<DevicesGuideProps> = ({
   const railHeightRef = useRef<number>(190);
 
   const [activeStep, setActiveStep] = useState<number>(1);
+  const [isPlayingVideo, setIsPlayingVideo] = useState<boolean>(false);
   const [railBounds, setRailBounds] = useState<{ top: number; height: number }>({
     top: 44,
     height: 190,
@@ -169,9 +177,9 @@ export const DevicesGuide: React.FC<DevicesGuideProps> = ({
       id="aparelhos"
       className="py-10 sm:py-14 bg-white border-b border-slate-200 overflow-x-clip"
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        {/* Compact Section Header */}
-        <div className="text-center mb-7 sm:mb-9">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-11">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200/90 mb-2.5">
             <img
               src={UNITV_LOGO_SRC}
@@ -188,16 +196,18 @@ export const DevicesGuide: React.FC<DevicesGuideProps> = ({
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 tracking-tight mb-1.5 text-balance">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 tracking-tight mb-2 text-balance">
             Como Funciona em 3 Passos Simples
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
-            TV Box, Fire Stick, Smart TV Android ou Celular — tudo pronto em menos de 3 minutos.
+            Veja o aplicativo funcionando na prática e configure em TV Box, Fire Stick, Smart TV ou Celular em menos de 3 minutos.
           </p>
         </div>
 
-        {/* Scroll-Drawing Interactive Path Container */}
-        <div ref={trackRef} className="relative pl-12 sm:pl-16">
+        {/* Balanced 2-Column Responsive Layout: 3 Steps + Vertical 9:16 App Video */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Column: Scroll-Drawing Interactive Path Container */}
+          <div ref={trackRef} className="lg:col-span-7 min-w-0 relative pl-12 sm:pl-16">
           {/* Rail strictly bounded between center of Icon 01 and center of Icon 03 (TV) */}
           <div
             aria-hidden="true"
@@ -309,6 +319,73 @@ export const DevicesGuide: React.FC<DevicesGuideProps> = ({
                 </div>
               );
             })}
+          </div>
+        </div>
+
+          {/* Right Column: Vertical 9:16 YouTube Short App Demonstration */}
+          <div className="lg:col-span-5 min-w-0 flex flex-col items-center">
+            <div className="w-full max-w-[265px] sm:max-w-[295px] aspect-[9/16] rounded-3xl overflow-hidden border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 shadow-lg relative">
+              {isPlayingVideo ? (
+                <iframe
+                  className="w-full h-full border-0 block"
+                  src="https://www.youtube.com/embed/262q5U-sIhg?autoplay=1&rel=0&playsinline=1"
+                  title="Como funciona o aplicativo UniTV na prática"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsPlayingVideo(true)}
+                  aria-label="Assistir vídeo: Como funciona o aplicativo UniTV na prática"
+                  className="w-full h-full relative block group cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-pink-500 text-left"
+                >
+                  <img
+                    src="/assets/aistudio/unitv-app-demo-short.webp"
+                    alt="Demonstração do aplicativo UniTV rodando na Smart TV"
+                    width={480}
+                    height={854}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+
+                  {/* Contrast scrim for crisp button & text legibility */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30 group-hover:from-black/85 transition-colors"
+                  />
+
+                  {/* Centered Play Trigger */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <span className="w-16 h-16 rounded-full bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] text-white shadow-xl flex items-center justify-center group-hover:scale-108 transition-transform duration-200 ring-4 ring-white/25">
+                      <Play className="w-7 h-7 fill-white translate-x-0.5" />
+                    </span>
+                  </span>
+
+                  {/* Clean Bottom Caption (zero pill clutter) */}
+                  <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white block">
+                    <span className="block text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">
+                      Vídeo Demonstração
+                    </span>
+                    <span className="block text-sm font-extrabold leading-snug">
+                      Veja o UniTV por dentro na Smart TV
+                    </span>
+                  </span>
+                </button>
+              )}
+            </div>
+
+            <p className="mt-2.5 text-xs text-slate-600 text-center">
+              {isPlayingVideo
+                ? 'Demonstração oficial do aplicativo UniTV'
+                : 'Toque no vídeo para assistir'}
+            </p>
           </div>
         </div>
       </div>
