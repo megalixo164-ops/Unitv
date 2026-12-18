@@ -1,14 +1,27 @@
-import { Plan, ChannelItem, StreamingPlatform, DeviceGuide, Testimonial, FaqItem } from '../types';
+import tvSamsung55Img from '../assets/images/tv_samsung_55_qled_1797553402736.jpg';
+import tvLg50Img from '../assets/images/tv_lg_50_uhd_1797553404654.jpg';
+import tvTcl43Img from '../assets/images/tv_tcl_43_fhd_1797553405209.jpg';
+import tvPhilips32Img from '../assets/images/tv_philips_32_led_1797553404738.jpg';
+import heroShowroomImg from '../assets/images/hero_used_tv_showroom_1797553402487.jpg';
+import tecnicoBancadaImg from '../assets/images/tv_tecnico_bancada_revisao_1797553404892.jpg';
+
+import {
+  UsedTvProduct,
+  InspectionPoint,
+  Testimonial,
+  FaqItem,
+} from '../types';
 
 export const WHATSAPP_NUMBER = '5547992733349';
-export const WHATSAPP_TRIAL_MESSAGE = 'Olá, gostaria de solicitar a ativação do meu teste gratuito.';
-export const WHATSAPP_TRIAL_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TRIAL_MESSAGE)}`;
-export const WHATSAPP_CLOSED_OS_MESSAGE = 'Olá tenho uma tv com sistema operacional fechado e gostaria de solicitar um teste grátis';
-export const WHATSAPP_CLOSED_OS_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_CLOSED_OS_MESSAGE)}`;
-export const UNITV_LOGO_SRC = '/assets/aistudio/unitv-logo.webp';
+
+export const WHATSAPP_STORE_MESSAGE =
+  'Olá, vim pelo site da Leandro TV e gostaria de ver as TVs usadas e seminovas disponíveis hoje.';
+export const WHATSAPP_STORE_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  WHATSAPP_STORE_MESSAGE
+)}`;
 
 export const WHATSAPP_BLOG_MESSAGE =
-  'Olá, vim do blog do LeandroTV e gostaria de solicitar meu teste grátis';
+  'Olá, vim do blog do LeandroTV e gostaria de consultar as TVs disponíveis';
 export const WHATSAPP_BLOG_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   WHATSAPP_BLOG_MESSAGE
 )}`;
@@ -21,208 +34,244 @@ export function buildBlogWhatsappUrl(_subject?: string): string {
   return WHATSAPP_BLOG_URL;
 }
 
-export const PLANS_1_SCREEN: Plan[] = [
+export function buildTvProductWhatsappUrl(tv: UsedTvProduct): string {
+  const formattedPrice = tv.price.toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  const text = `Olá, vi a *${tv.title}* (${tv.inches}", ${tv.resolution}) por R$ ${formattedPrice} no site da Leandro TV e gostaria de saber se ainda está disponível para teste/compra.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+export const SHOWROOM_HERO_IMAGE = heroShowroomImg;
+export const INSPECTION_BENCH_IMAGE = tecnicoBancadaImg;
+
+export const USED_TV_CATALOG: UsedTvProduct[] = [
   {
-    id: 'mensal-1',
-    name: 'UniTV Mensal',
-    period: 'por mês',
-    price: 29.90,
-    perMonthPrice: 29.90,
-    screens: 1,
-    features: [
-      'Acesso Oficial UniTV (30 Dias)',
-      '+100.000 canais, filmes e séries',
-      'Qualidade 4K, Full HD e HD',
-      'Servidores Anti-Travamento (CDN)',
-      'Guia de Programação (EPG) ao vivo',
-      'Canais Adultos (com bloqueio por senha)',
-      'Compatível com TV Box, Smart TV e Celular',
-      'Suporte rápido via WhatsApp'
-    ]
+    id: 'samsung-q60-55-4k',
+    title: 'Smart TV Samsung QLED 55" 4K UHD',
+    brand: 'Samsung',
+    inches: 55,
+    category: '4k-qled',
+    resolution: '4K UHD',
+    panelType: 'QLED Pontos Quânticos',
+    smartSystem: 'Tizen Smart TV',
+    conditionGrade: 'Seminova · Excelente estado',
+    warranty: '90 dias de garantia',
+    price: 2190.0,
+    referenceNewPrice: 3199.0,
+    availabilityLabel: 'Pronta entrega · 1 unidade',
+    imageSrc: tvSamsung55Img,
+    imageAlt: 'Smart TV Samsung QLED 55 polegadas 4K seminova revisada em pedestal de estúdio',
+    highlights: [
+      'Tela QLED 4K sem riscos, manchas ou dead pixels',
+      'Design ultrafino com 3 portas HDMI e 2 USB',
+      'Wi-Fi Dual Band e Bluetooth integrados testados',
+      'Controle remoto original + pés originais inclusos',
+    ],
+    connectivity: ['3x HDMI 2.0', '2x USB', 'Wi-Fi 5GHz', 'Bluetooth', 'Saída Óptica'],
+    includedItems: [
+      'TV Samsung 55" QLED revisada',
+      'Controle remoto original',
+      'Base / pés originais',
+      'Cabo de força original e termo de garantia',
+    ],
   },
   {
-    id: 'trimestral-1',
-    name: 'UniTV Trimestral',
-    period: 'a cada 3 meses',
-    price: 79.90,
-    originalPrice: 89.70,
-    perMonthPrice: 26.63,
-    popular: true,
-    screens: 1,
-    features: [
-      'Acesso Oficial UniTV (90 Dias)',
-      '+100.000 canais, filmes e séries',
-      'Qualidade 4K, Full HD e HD',
-      'Servidores Anti-Travamento (CDN)',
-      'Guia de Programação (EPG) ao vivo',
-      'Canais Adultos (com bloqueio por senha)',
-      'Economia de R$ 10,00 no período',
-      'Compatível com TV Box, Smart TV e Celular',
-      'Suporte VIP via WhatsApp'
-    ]
+    id: 'lg-up7750-50-4k',
+    title: 'Smart TV LG 50" 4K UHD HDR10',
+    brand: 'LG',
+    inches: 50,
+    category: 'grandes',
+    resolution: '4K UHD',
+    panelType: 'LED Direct 4K',
+    smartSystem: 'webOS Smart TV',
+    conditionGrade: 'Seminova · Impecável',
+    warranty: '90 dias de garantia',
+    price: 1690.0,
+    referenceNewPrice: 2490.0,
+    availabilityLabel: 'Pronta entrega · Testada em bancada',
+    imageSrc: tvLg50Img,
+    imageAlt: 'Smart TV LG 50 polegadas 4K UHD seminova com base central curva',
+    highlights: [
+      'Painel 4K UHD calibrado com brilho uniforme',
+      'Base central estável, ideal para racks menores',
+      'Entradas HDMI ARC para soundbar e videogame',
+      'Sistema rápido e resetado de fábrica pronto para uso',
+    ],
+    connectivity: ['3x HDMI (ARC)', '2x USB', 'Wi-Fi', 'Bluetooth', 'Porta LAN RJ-45'],
+    includedItems: [
+      'TV LG 50" 4K revisada',
+      'Controle remoto Smart Magic / padrão',
+      'Base central montada',
+      'Cabo de energia e certificado de 90 dias',
+    ],
   },
   {
-    id: 'semestral-1',
-    name: 'UniTV Semestral',
-    period: 'a cada 6 meses',
-    price: 159.90,
-    originalPrice: 179.40,
-    perMonthPrice: 26.65,
-    screens: 1,
-    features: [
-      'Acesso Oficial UniTV (180 Dias)',
-      '+100.000 canais, filmes e séries',
-      'Qualidade 4K, Full HD e HD',
-      'Servidores Anti-Travamento (CDN)',
-      'Guia de Programação (EPG) ao vivo',
-      'Canais Adultos (com bloqueio por senha)',
-      'Economia garantida no semestre',
-      'Compatível com TV Box, Smart TV e Celular',
-      'Suporte VIP prioritário 7 dias'
-    ]
+    id: 'tcl-p635-50-google',
+    title: 'Smart TV TCL 50" 4K Google TV HDR',
+    brand: 'TCL',
+    inches: 50,
+    category: '4k-qled',
+    resolution: '4K UHD',
+    panelType: 'LED Micro Dimming',
+    smartSystem: 'Google TV',
+    conditionGrade: 'Seminova · Pouco uso',
+    warranty: '90 dias de garantia',
+    price: 1580.0,
+    referenceNewPrice: 2299.0,
+    availabilityLabel: 'Pronta entrega · 1 unidade',
+    imageSrc: heroShowroomImg,
+    imageAlt: 'Smart TV TCL 50 polegadas 4K instalada acima de rack de madeira em sala',
+    highlights: [
+      'Resolução 4K com suporte a HDR10 e Dolby Audio',
+      'Comando de voz e Chromecast integrado nativo',
+      'Barramento de LEDs revisado com excelente contraste',
+      'Ideal para sala de estar e jogos em console',
+    ],
+    connectivity: ['3x HDMI', '1x USB', 'Wi-Fi Dual Band', 'Bluetooth 5.0', 'P2 Fone'],
+    includedItems: [
+      'TV TCL 50" 4K revisada',
+      'Controle remoto com microfone',
+      'Pés laterais + parafusos originais',
+      'Cabo de força e recibo com garantia',
+    ],
   },
   {
-    id: 'anual-1',
-    name: 'UniTV Anual',
-    period: 'por 1 ano completo',
-    price: 289.90,
-    originalPrice: 358.80,
-    perMonthPrice: 24.15,
-    bestValue: true,
-    screens: 1,
-    features: [
-      'Acesso Oficial UniTV (365 Dias)',
-      '+100.000 canais, filmes e séries',
-      'Qualidade 4K, Full HD e HD',
-      'Servidores Anti-Travamento (CDN VIP)',
-      'Guia de Programação (EPG) ao vivo',
-      'Canais Adultos (com bloqueio por senha)',
-      'Super economia de quase R$ 70,00',
-      'Atualizações automáticas de cinema',
-      'Suporte VIP Dedicado com fila zero'
-    ]
-  }
+    id: 'tcl-s5400-43-fhd',
+    title: 'Smart TV TCL 43" Full HD Borda Fina',
+    brand: 'TCL',
+    inches: 43,
+    category: 'compactas',
+    resolution: 'Full HD',
+    panelType: 'LED Full HD',
+    smartSystem: 'Android TV',
+    conditionGrade: 'Usada revisada · Ótimo estado',
+    warranty: '90 dias de garantia',
+    price: 1120.0,
+    referenceNewPrice: 1690.0,
+    availabilityLabel: 'Pronta entrega · Estoque conferido',
+    imageSrc: tvTcl43Img,
+    imageAlt: 'Smart TV TCL 43 polegadas Full HD usada revisada com borda fina sobre aparador',
+    highlights: [
+      'Tamanho versátil para quartos, salas compactas e escritórios',
+      'Tela limpa sem listras, sombras ou marcas de impacto',
+      'Compatível com suporte de parede VESA 100x100',
+      'Botões físicos, Wi-Fi e entradas HDMI 100% operacionais',
+    ],
+    connectivity: ['2x HDMI', '1x USB', 'Wi-Fi', 'Entrada AV/Antena', 'Saída Óptica'],
+    includedItems: [
+      'TV TCL 43" Full HD revisada',
+      'Controle remoto funcional',
+      'Pés originais instalados',
+      'Garantia escrita de 90 dias',
+    ],
+  },
+  {
+    id: 'philips-32-hd-smart',
+    title: 'Smart TV Philips 32" LED HD Compacta',
+    brand: 'Philips',
+    inches: 32,
+    category: 'compactas',
+    resolution: 'HD 1366x768',
+    panelType: 'LED Direct',
+    smartSystem: 'Smart TV Wi-Fi',
+    conditionGrade: 'Seminova · Conservada',
+    warranty: '90 dias de garantia',
+    price: 790.0,
+    referenceNewPrice: 1190.0,
+    availabilityLabel: 'Pronta entrega · 2 unidades',
+    imageSrc: tvPhilips32Img,
+    imageAlt: 'Smart TV Philips 32 polegadas com controle remoto sobre balcão de madeira clara',
+    highlights: [
+      'Perfeita para quarto, cozinha, recepção ou consultório',
+      'Baixo consumo de energia e som nítido sem chiados',
+      'Acompanha controle remoto e cabo de alimentação',
+      'Testada ao vivo antes da entrega ou retirada',
+    ],
+    connectivity: ['2x HDMI', '2x USB', 'Wi-Fi integrado', 'Conversor Digital', 'LAN'],
+    includedItems: [
+      'TV Philips 32" revisada',
+      'Controle remoto com pilhas novas',
+      'Pés de apoio originais',
+      'Certificado de garantia de 90 dias',
+    ],
+  },
+  {
+    id: 'samsung-crystal-55-uhd',
+    title: 'Smart TV Samsung 55" Crystal UHD 4K',
+    brand: 'Samsung',
+    inches: 55,
+    category: 'grandes',
+    resolution: '4K UHD',
+    panelType: 'Crystal LED VA',
+    smartSystem: 'Tizen Smart TV',
+    conditionGrade: 'Seminova · Revisão completa',
+    warranty: '90 dias de garantia',
+    price: 1890.0,
+    referenceNewPrice: 2690.0,
+    availabilityLabel: 'Pronta entrega · 1 unidade',
+    imageSrc: tvSamsung55Img,
+    imageAlt: 'Smart TV Samsung Crystal UHD 55 polegadas 4K revisada em suporte minimalista',
+    highlights: [
+      'Processador Crystal 4K com upscaling limpo para TV aberta e filmes',
+      'Sem marcas na carcaça, canaletas de cabos preservadas',
+      'Teste térmico de 4 horas contínuas aprovado em bancada',
+      'Pagamento facilitado no Pix ou cartão na retirada/entrega',
+    ],
+    connectivity: ['3x HDMI', '1x USB', 'Wi-Fi', 'Bluetooth', 'Ethernet'],
+    includedItems: [
+      'TV Samsung 55" Crystal 4K revisada',
+      'Controle remoto Samsung',
+      'Base original completa',
+      'Termo de garantia Leandro TV (90 dias)',
+    ],
+  },
 ];
 
-export const CHANNELS_SAMPLE: ChannelItem[] = [
-  { id: '1', name: 'Premiere Clubes', category: 'esportes', quality: '4K', currentProgram: 'Brasileirão Série A - Ao Vivo', logoText: 'PFC', color: 'from-green-600 to-emerald-800' },
-  { id: '2', name: 'SporTV 4K', category: 'esportes', quality: '4K', currentProgram: 'Tá na Área / Debate Esportivo', logoText: 'SPTV', color: 'from-blue-600 to-indigo-800' },
-  { id: '3', name: 'ESPN 1 Brasil', category: 'esportes', quality: 'FHD', currentProgram: 'Premier League: Rodada Inglesa', logoText: 'ESPN', color: 'from-red-600 to-red-800' },
-  { id: '4', name: 'TNT Sports', category: 'esportes', quality: 'FHD', currentProgram: 'UEFA Champions League - Ao Vivo', logoText: 'TNT', color: 'from-amber-600 to-orange-700' },
-  { id: '5', name: 'Combate UFC', category: 'esportes', quality: 'FHD', currentProgram: 'UFC Noite de Lutas - Card Principal', logoText: 'UFC', color: 'from-zinc-800 to-black' },
-  { id: '6', name: 'Telecine Premium', category: 'filmes', quality: '4K', currentProgram: 'Estreia da Semana: Cinema em Casa', logoText: 'TC', color: 'from-red-500 to-rose-700' },
-  { id: '7', name: 'HBO Signature', category: 'filmes', quality: '4K', currentProgram: 'A Casa do Dragão (Nova Temporada)', logoText: 'HBO', color: 'from-purple-900 to-slate-900' },
-  { id: '8', name: 'Megapix', category: 'filmes', quality: 'FHD', currentProgram: 'Sessão Dupla de Ação', logoText: 'MPX', color: 'from-orange-500 to-amber-600' },
-  { id: '9', name: 'Globo SP/RJ 4K', category: 'abertos', quality: '4K', currentProgram: 'Jornal Nacional / Novela das 9', logoText: 'GLB', color: 'from-sky-500 to-blue-700' },
-  { id: '10', name: 'SBT HD', category: 'abertos', quality: 'FHD', currentProgram: 'Programação Ao Vivo', logoText: 'SBT', color: 'from-blue-500 to-cyan-600' },
-  { id: '11', name: 'Record TV HD', category: 'abertos', quality: 'FHD', currentProgram: 'Jornal da Record', logoText: 'REC', color: 'from-blue-700 to-indigo-900' },
-  { id: '12', name: 'Band HD', category: 'abertos', quality: 'FHD', currentProgram: 'Fórmula 1 & Esportes', logoText: 'BND', color: 'from-emerald-500 to-teal-700' },
-  { id: '13', name: 'Cartoon Network', category: 'infantil', quality: 'FHD', currentProgram: 'O Incrível Mundo de Gumball', logoText: 'CN', color: 'from-slate-900 to-black' },
-  { id: '14', name: 'Discovery Kids', category: 'infantil', quality: 'FHD', currentProgram: 'Peppa Pig & Patrulha Canina', logoText: 'DK', color: 'from-yellow-400 to-amber-500' },
-  { id: '15', name: 'GloboNews', category: 'noticias', quality: 'FHD', currentProgram: 'Edição das 18h - Cobertura Ao Vivo', logoText: 'GNews', color: 'from-red-600 to-red-900' },
-  { id: '16', name: 'CNN Brasil', category: 'noticias', quality: 'FHD', currentProgram: 'CNN 360 Graus', logoText: 'CNN', color: 'from-red-700 to-red-950' },
-  { id: '17', name: 'Discovery Channel', category: 'variedades', quality: '4K', currentProgram: 'Sobrevivência & Aventura', logoText: 'DISC', color: 'from-cyan-600 to-blue-800' },
-  { id: '18', name: 'History Channel', category: 'variedades', quality: 'FHD', currentProgram: 'Trato Feito & Documentários', logoText: 'HIST', color: 'from-amber-700 to-yellow-900' }
-];
-
-export const STREAMING_PLATFORMS: StreamingPlatform[] = [
+export const INSPECTION_POINTS: InspectionPoint[] = [
   {
-    name: 'Catálogo Netflix',
-    description: 'Todas as temporadas originais, sucessos mundiais e filmes em 4K direto no UniTV',
-    badgeColor: 'bg-red-600 text-white',
-    popularTitles: ['Stranger Things', 'Wandinha', 'Round 6', 'La Casa de Papel']
+    id: 'display',
+    code: '01',
+    title: 'Painel e Iluminação sem Manchas',
+    description:
+      'Avaliamos uniformidade de brilho, contraste e cores sólidas em tela cheia para garantir zero dead pixels, listras ou sombras no backlight.',
   },
   {
-    name: 'Max (HBO)',
-    description: 'Produções HBO, Warner Bros, Universo DC e cinema de ponta',
-    badgeColor: 'bg-indigo-700 text-white',
-    popularTitles: ['House of the Dragon', 'The Last of Us', 'Succession', 'Batman']
+    id: 'ports',
+    code: '02',
+    title: 'Entradas HDMI, USB e Áudio',
+    description:
+      'Todas as portas HDMI (incluindo ARC), USB, antena digital, saída óptica e placa de rede cabeadas são testadas individualmente com carga real.',
   },
   {
-    name: 'Disney+ & Star+',
-    description: 'Marvel, Star Wars, Pixar, Disney e esportes ao vivo ESPN',
-    badgeColor: 'bg-blue-600 text-white',
-    popularTitles: ['Loki', 'The Mandalorian', 'Divertida Mente 2', 'Deadpool']
+    id: 'wireless',
+    code: '03',
+    title: 'Placa Wi-Fi, Bluetooth e Sistema',
+    description:
+      'Verificamos recepção de sinal Wi-Fi 2.4/5GHz, emparelhamento Bluetooth, velocidade dos menus e restauração limpa de fábrica.',
   },
   {
-    name: 'Prime Video',
-    description: 'Séries premiadas, estreias semanais e produções Amazon Originals',
-    badgeColor: 'bg-sky-500 text-white',
-    popularTitles: ['The Boys', 'Os Anéis de Poder', 'Reacher', 'Fallout']
+    id: 'power-thermal',
+    code: '04',
+    title: 'Fonte Interna e Teste Térmico',
+    description:
+      'Cada televisor passa por ciclo contínuo de funcionamento em bancada para validar estabilidade da fonte e evitar desligamentos espontâneos.',
   },
   {
-    name: 'Globoplay + Telecine',
-    description: 'Novelas, realities, jornalismo e todos os filmes Telecine',
-    badgeColor: 'bg-amber-600 text-white',
-    popularTitles: ['Novelas Completas', 'Séries Nacionais', 'Globoplay Originais', 'Ao Vivo']
+    id: 'audio-chassis',
+    code: '05',
+    title: 'Alto-Falantes, Carcaça e Acessórios',
+    description:
+      'Testamos grave e agudo sem distorção, higienizamos carcaça e entradas, e conferimos pés originais, parafusos VESA e controle remoto.',
   },
   {
-    name: 'Apple TV+ & Paramount+',
-    description: 'Superproduções com alta fidelidade de áudio e imagem 4K',
-    badgeColor: 'bg-zinc-800 text-white',
-    popularTitles: ['Ted Lasso', 'Severance', 'Yellowstone', 'Tulsa King']
+    id: 'warranty',
+    code: '06',
+    title: 'Garantia Escrita de 90 Dias',
+    description:
+      'Você leva ou recebe sua TV acompanhada de recibo detalhado e garantia de 90 dias no hardware, além de poder testar tudo ligado na hora.',
   },
-  {
-    name: 'Crunchyroll',
-    description: 'O maior catálogo de animes do mundo dublados e legendados em HD',
-    badgeColor: 'bg-orange-500 text-white',
-    popularTitles: ['One Piece', 'Jujutsu Kaisen', 'Solo Leveling', 'Demon Slayer']
-  }
-];
-
-export const DEVICE_GUIDES: DeviceGuide[] = [
-  {
-    id: 'tv-box',
-    name: 'TV Box & Fire TV Stick',
-    iconName: 'Box',
-    tag: 'Fire Stick, Mi Box, Chromecast, TX9, MXQ',
-    apps: ['UniTV Oficial (TV)', 'Downloader'],
-    instructions: [
-      'No seu TV Box ou Fire Stick, solicite o link oficial do app UniTV diretamente no nosso WhatsApp.',
-      'Instale o aplicativo UniTV em menos de 2 minutos com nosso passo a passo guiado.',
-      'Abra o UniTV na sua TV e aproveite seu teste grátis liberado na hora!',
-      'Navegação rápida pelo controle remoto com canais, filmes e séries organizados.'
-    ]
-  },
-  {
-    id: 'smart-tv',
-    name: 'Smart TVs (Android / Google TV)',
-    iconName: 'Tv',
-    tag: 'TCL, Philips, Philco, Sony, Samsung & LG',
-    apps: ['UniTV Smart TV', 'Downloader', 'Smarters / IBO'],
-    instructions: [
-      'Em Smart TVs com sistema Android ou Google TV, você instala o aplicativo oficial UniTV diretamente.',
-      'Para TVs Samsung ou LG, nossa equipe orienta a melhor opção compatível ou conexão via Fire Stick/TV Box.',
-      'Chame no WhatsApp para receber o acesso e solicitar seu teste grátis.',
-      'Suporte completo passo a passo pelo WhatsApp para deixar tudo funcionando.'
-    ]
-  },
-  {
-    id: 'mobile',
-    name: 'Celular & Tablet Android',
-    iconName: 'Smartphone',
-    tag: 'Smartphones e Tablets Android',
-    apps: ['UniTV Mobile App'],
-    instructions: [
-      'Peça o link seguro do aplicativo UniTV Mobile no nosso WhatsApp.',
-      'Baixe e instale no seu celular ou tablet Android em poucos segundos.',
-      'Entre com seu acesso e assista futebol ao vivo, filmes e séries onde estiver (Wi-Fi ou 4G/5G).',
-      'Solicite seu teste grátis sem compromisso!'
-    ]
-  },
-  {
-    id: 'pc',
-    name: 'Computador & Notebook',
-    iconName: 'Laptop',
-    tag: 'Windows, Mac & Emuladores',
-    apps: ['UniTV para PC', 'Web Player'],
-    instructions: [
-      'Solicite no nosso WhatsApp as instruções para assistir no seu computador ou notebook.',
-      'Instale de forma rápida e faça login com a sua conta UniTV.',
-      'Assista em tela cheia com alta definição e zero travamentos.',
-      'Atendimento imediato para tirar qualquer dúvida.'
-    ]
-  }
 ];
 
 export const TESTIMONIALS: Testimonial[] = [
@@ -232,11 +281,12 @@ export const TESTIMONIALS: Testimonial[] = [
     city: 'Joinville',
     state: 'SC',
     rating: 5,
-    date: 'Há 1 dia',
+    date: 'Há 2 dias',
     avatar: '/assets/avatars/avatar-1.jpg?v=2',
-    topicTag: 'Futebol Sem Travar',
-    comment: 'Quarta-feira passada teve jogo decisivo da Libertadores e rodou liso demais na minha TV Box! Antes minha lista antiga travava no meio do lance, aqui na Leandro TV+ o Premiere e a ESPN ficam em 4K sem atraso.',
-    plan: 'UniTV Anual'
+    topicTag: 'Compra presencial testada',
+    comment:
+      'Fui buscar uma Samsung 55" 4K seminova para a sala e já estava tudo ligado na bancada para eu testar HDMI e imagem antes de pagar. Tela zerada, economia grande em relação à loja.',
+    purchasedModel: 'Samsung QLED 55" 4K',
   },
   {
     id: '2',
@@ -244,141 +294,101 @@ export const TESTIMONIALS: Testimonial[] = [
     city: 'Blumenau',
     state: 'SC',
     rating: 5,
-    date: 'Há 2 dias',
+    date: 'Há 4 dias',
     avatar: '/assets/avatars/avatar-2.jpg',
-    topicTag: 'Novelas Completas',
-    comment: 'Assinei principalmente por causa das novelas! Tem tanto as novelas atuais quanto as antigas da Globo e Globoplay completas, além dos canais abertos ao vivo em Full HD. Minha mãe assiste o dia inteiro na sala.',
-    plan: 'UniTV Trimestral'
+    topicTag: 'Estado de nova',
+    comment:
+      'Precisava de uma TV de 32 polegadas para o quarto da minha mãe e fiquei surpresa com a limpeza e conservação. Veio com controle original, pezinho firme e recibo com garantia.',
+    purchasedModel: 'Philips 32" Smart LED',
   },
   {
     id: '3',
     name: 'Lucas Gabriel Oliveira',
-    city: 'Curitiba',
-    state: 'PR',
+    city: 'Itajaí',
+    state: 'SC',
     rating: 5,
-    date: 'Há 3 dias',
+    date: 'Há 6 dias',
     avatar: '/assets/avatars/avatar-3.jpg?v=2',
-    topicTag: 'Animes & Crunchyroll',
-    comment: 'Pra quem curte anime o aplicativo UniTV é absurdo! Tem One Piece, Solo Leveling, Jujutsu Kaisen e Demon Slayer tudo atualizado, dublado e legendado em alta definição. Cancelei todas as outras assinaturas.',
-    plan: 'UniTV Semestral'
+    topicTag: 'Vídeo antes de fechar',
+    comment:
+      'Chamei no WhatsApp, o Leandro mandou vídeo mostrando a LG de 50 polegadas ligada na hora, testando cor branca, preta e as entradas HDMI do meu PlayStation. Chegou certinha no mesmo dia.',
+    purchasedModel: 'LG 50" 4K UHD',
   },
   {
     id: '4',
     name: 'Fernanda Cristina Rocha',
-    city: 'Florianópolis',
+    city: 'Jaraguá do Sul',
     state: 'SC',
     rating: 5,
-    date: 'Há 4 dias',
+    date: 'Há 1 semana',
     avatar: '/assets/avatars/avatar-4.jpg',
-    topicTag: '+100.000 Conteúdos',
-    comment: 'Fiquei impressionada com a quantidade de conteúdos! São mais de 100 mil opções entre filmes recém-saídos do cinema, séries da Netflix, Max e Disney+ e canais ao vivo. Nunca falta o que assistir em casa.',
-    plan: 'UniTV Anual'
+    topicTag: 'Economia real',
+    comment:
+      'Quase gastei quase três mil numa TV nova de entrada e acabei pegando uma seminova 4K aqui por um preço muito mais justo. Tem 4 meses na minha parede e nunca deu um problema sequer.',
+    purchasedModel: 'Samsung Crystal 55" 4K',
   },
   {
     id: '5',
     name: 'Rodrigo Alencar',
-    city: 'São José dos Campos',
-    state: 'SP',
+    city: 'Navegantes',
+    state: 'SC',
     rating: 5,
-    date: 'Há 5 dias',
+    date: 'Há 2 semanas',
     avatar: '/assets/avatars/avatar-5.jpg',
-    topicTag: 'Estabilidade de Sinal',
-    comment: 'O que mais me ganhou foi a estabilidade. Mesmo usando no Wi-Fi na TV do quarto com internet normal, os canais abrem em menos de 1 segundo e não ficam carregando. Já estou no quinto mês sem dor de cabeça.',
-    plan: 'UniTV Anual'
+    topicTag: 'Atendimento transparente',
+    comment:
+      'O diferencial é a honestidade: mostram foto real do aparelho, falam tudo que foi conferido na revisão e ainda entregam termo de garantia de 90 dias. Recomendo muito.',
+    purchasedModel: 'TCL 43" Full HD',
   },
   {
     id: '6',
     name: 'Patrícia Martins',
-    city: 'Porto Alegre',
-    state: 'RS',
-    rating: 5,
-    date: 'Há 6 dias',
-    avatar: '/assets/avatars/avatar-6.jpg',
-    topicTag: 'Desenhos & Área Kids',
-    comment: 'Meus dois filhos amaram! Tem todos os canais infantis 24h como Discovery Kids e Cartoon, além das animações da Disney e Pixar dubladas. E o bloqueio por senha nos canais adultos dá total tranquilidade.',
-    plan: 'UniTV Trimestral'
-  },
-  {
-    id: '7',
-    name: 'Rafael Almeida',
-    city: 'Belo Horizonte',
-    state: 'MG',
-    rating: 5,
-    date: 'Há 1 semana',
-    avatar: '/assets/avatars/avatar-7.jpg',
-    topicTag: 'Fácil de Instalar',
-    comment: 'Eu sou leigo pra tecnologia, mas chamei no WhatsApp e o atendimento me mandou o passo a passo certinho. Em menos de 3 minutos já estava rodando no meu Fire Stick e na Smart TV TCL da sala.',
-    plan: 'UniTV Semestral'
-  },
-  {
-    id: '8',
-    name: 'Camila Azevedo',
-    city: 'Campinas',
-    state: 'SP',
-    rating: 5,
-    date: 'Há 1 semana',
-    avatar: '/assets/avatars/avatar-8.jpg',
-    topicTag: 'Cinema em 4K',
-    comment: 'Todo fim de semana fazemos sessão de cinema em casa. Filmes que acabaram de sair do cinema já entram no catálogo do UniTV dublados em 4K UHD. A qualidade de imagem e som na TV grande é surreal!',
-    plan: 'UniTV Anual'
-  },
-  {
-    id: '9',
-    name: 'Marcelo Tavares',
-    city: 'Itajaí',
+    city: 'Balneário Camboriú',
     state: 'SC',
     rating: 5,
     date: 'Há 2 semanas',
-    avatar: '/assets/avatars/avatar-9.jpg',
-    topicTag: 'UFC & Esportes 60fps',
-    comment: 'Assisto todos os eventos do UFC no Combate, Fórmula 1 e jogos do Brasileirão todo fim de semana. Imagem limpa em 60fps e zero travamento mesmo sábado à noite em horário de pico.',
-    plan: 'UniTV Semestral'
+    avatar: '/assets/avatars/avatar-6.jpg',
+    topicTag: 'Ideal para apartamento',
+    comment:
+      'Compramos duas TVs usadas revisadas para mobiliar um apartamento alugado, uma de 50" e outra de 32". As duas estão funcionando perfeitamente e economizamos quase R$ 1.800 no conjunto.',
+    purchasedModel: 'TCL 50" 4K + 32" LED',
   },
-  {
-    id: '10',
-    name: 'Juliana Mendes',
-    city: 'Londrina',
-    state: 'PR',
-    rating: 5,
-    date: 'Há 2 semanas',
-    avatar: '/assets/avatars/avatar-10.jpg?v=2',
-    topicTag: 'Super Economia',
-    comment: 'Eu gastava mais de R$ 260 por mês somando TV por assinatura e 4 streamings diferentes. Solicitei o teste grátis no WhatsApp, vi que tinha tudo num lugar só e economizei muito. Recomendo de olhos fechados!',
-    plan: 'UniTV Trimestral'
-  }
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Como solicitar o teste grátis do UniTV?',
-    answer: 'É super simples e sem compromisso! Basta clicar em qualquer botão de "Solicitar Teste Grátis" aqui no site. Você será direcionado para o nosso WhatsApp com a mensagem pronta e nossa equipe libera na hora o seu teste gratuito no aplicativo UniTV.'
+    question: 'As TVs usadas têm garantia mesmo sendo seminovas?',
+    answer:
+      'Sim! Todas as TVs vendidas na Leandro TV passam por revisão completa de bancada antes de irem para o estoque e acompanham garantia escrita de 90 dias cobrindo placa principal, fonte, tela e sistema.',
   },
   {
-    question: 'Por que o aplicativo UniTV é o mais recomendado?',
-    answer: 'O UniTV é hoje a plataforma mais completa e estável do Brasil. Ele reúne todos os canais ao vivo em 4K/FHD, esportes, Premiere, além de um catálogo gigantesco de filmes e séries das principais plataformas de streaming em uma interface rápida, moderna e muito fácil de mexer pelo controle remoto ou celular.'
+    question: 'Posso testar a TV ligada antes de concluir a compra?',
+    answer:
+      'Com certeza. Se você retirar presencialmente, deixamos a TV ligada pronta para testar imagem em fundo claro/escuro, som, Wi-Fi e entradas HDMI. Para envios ou entregas na região, gravamos vídeo contínuo no WhatsApp mostrando o aparelho exato e o número de série em funcionamento.',
   },
   {
-    question: 'Em quais aparelhos o UniTV funciona?',
-    answer: 'O UniTV funciona perfeitamente em qualquer TV Box, Amazon Fire TV Stick, Google Chromecast, Smart TVs com sistema Android/Google TV, celulares e tablets Android, além de computadores.'
+    question: 'Quais itens acompanham a TV?',
+    answer:
+      'Todas as unidades saem completas para uso: cabo de força, controle remoto funcional (original ou compatível dedicado, sempre informado no anúncio), base/pés de apoio e nosso termo de garantia de 90 dias.',
   },
   {
-    question: 'A transmissão trava durante jogos de futebol?',
-    answer: 'Não! O sistema conta com servidores CDN de alta velocidade e tecnologia anti-travamento, garantindo imagem fluida mesmo em finais de campeonato e horários de pico.'
+    question: 'As TVs possuem riscos na tela, manchas ou marcas de uso graves?',
+    answer:
+      'Não trabalhamos com telas trincadas, com listras ou manchas de umidade. Quando alguma moldura traseira tem pequeno detalhe estético normal de uso, informamos com fotos em close e transparência total antes da reserva.',
   },
   {
-    question: 'Qual a velocidade de internet necessária?',
-    answer: 'Com uma conexão básica a partir de 15 Mbps você já assiste com tranquilidade. Para canais em 4K Ultra HD, recomendamos internet a partir de 25 a 30 Mbps.'
+    question: 'Quais são as formas de pagamento aceitas?',
+    answer:
+      'Aceitamos pagamento via Pix à vista, dinheiro na retirada e cartão de crédito (com opção de parcelamento conforme simulação combinada diretamente no WhatsApp).',
   },
   {
-    question: 'Como recebo minha recarga ou ativação após assinar?',
-    answer: 'A liberação é imediata pelo WhatsApp! Assim que você escolhe seu plano e confirma via Pix ou cartão, enviamos seu código de recarga ou dados de acesso na hora.'
+    question: 'Vocês fazem entrega ou apenas retirada?',
+    answer:
+      'Trabalhamos com retirada agendada e também realizamos entrega na região de Joinville e cidades próximas (consulte taxa e disponibilidade para o seu bairro pelo WhatsApp).',
   },
   {
-    question: 'Possui controle parental para bloquear conteúdo adulto?',
-    answer: 'Sim! O aplicativo UniTV possui área protegida por senha para que apenas adultos com o PIN tenham acesso, garantindo total segurança para toda a família.'
+    question: 'Como sei se a TV escolhida serve no meu suporte de parede?',
+    answer:
+      'Cada anúncio informa a polegada e compatibilidade VESA. Basta nos chamar no WhatsApp com a medida do seu painel ou modelo do seu suporte de parede que confirmamos a furação na hora.',
   },
-  {
-    question: 'Tem contrato de fidelidade ou multa?',
-    answer: 'Nenhuma! Você não fica preso a contratos. Você solicita seu teste grátis e depois escolhe o plano que preferir (Mensal, Trimestral, Semestral ou Anual) com total liberdade.'
-  }
 ];

@@ -1,10 +1,10 @@
 import React from 'react';
+import { Tv } from 'lucide-react';
 
 interface LogoProps {
   className?: string;
   variant?: 'light' | 'dark';
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-  layout?: 'horizontal' | 'stacked';
+  size?: 'sm' | 'md' | 'lg';
   showSubtitle?: boolean;
 }
 
@@ -12,125 +12,59 @@ export const Logo: React.FC<LogoProps> = ({
   className = '',
   variant = 'light',
   size = 'md',
-  layout = 'horizontal',
-  showSubtitle = true,
+  showSubtitle = false,
 }) => {
-  const logoFallbackSrc = '/assets/aistudio/Logo_Premium_LeandroTV___1__61939e8e.png';
-  const logoWebpSrc = '/assets/aistudio/logo-leandrotv.webp';
-
-  if (layout === 'stacked') {
-    const stackedDimensions = {
-      sm: 'w-28 h-28',
-      md: 'w-36 h-36 sm:w-40 sm:h-40',
-      lg: 'w-52 h-52 sm:w-60 sm:h-60',
-      xl: 'w-64 h-64 sm:w-72 sm:h-72',
-    };
-
-    return (
-      <div
-        id="leandro-tv-logo-stacked"
-        className={`inline-flex flex-col items-center justify-center select-none ${className}`}
-      >
-        <div
-          className={`relative flex items-center justify-center overflow-hidden rounded-3xl ${
-            variant === 'dark'
-              ? 'bg-white p-3 shadow-md ring-1 ring-white/20'
-              : ''
-          } ${stackedDimensions[size]}`}
-        >
-          <picture className="w-full h-full flex items-center justify-center">
-            <source srcSet={logoWebpSrc} type="image/webp" />
-            <img
-              src={logoFallbackSrc}
-              alt="LeandroTV+ | TV Online Premium"
-              width={160}
-              height={160}
-              decoding="async"
-              className={`w-full h-full object-contain ${
-                variant === 'light' ? 'mix-blend-multiply' : ''
-              }`}
-            />
-          </picture>
-        </div>
-      </div>
-    );
-  }
+  const isLight = variant === 'light';
 
   const iconBoxSizes = {
-    sm: 'w-9 h-9',
-    md: 'w-11 h-11',
-    lg: 'w-14 h-14',
-    xl: 'w-16 h-16',
+    sm: 'w-8 h-8 rounded-lg',
+    md: 'w-10 h-10 rounded-xl',
+    lg: 'w-12 h-12 rounded-xl',
+  };
+
+  const iconSizes = {
+    sm: 'w-4 h-4',
+    md: 'w-5 h-5',
+    lg: 'w-6 h-6',
   };
 
   const textSizes = {
     sm: 'text-lg',
-    md: 'text-2xl',
-    lg: 'text-3xl',
-    xl: 'text-4xl',
+    md: 'text-xl',
+    lg: 'text-2xl',
   };
-
-  const subSizes = {
-    sm: 'text-[8px] tracking-[0.22em]',
-    md: 'text-[9.5px] tracking-[0.25em]',
-    lg: 'text-[11px] tracking-[0.28em]',
-    xl: 'text-[13px] tracking-[0.3em]',
-  };
-
-  const isLightBg = variant === 'light';
 
   return (
     <div
       id="leandro-tv-logo"
-      className={`inline-flex items-center gap-2.5 sm:gap-3 select-none ${className}`}
+      className={`inline-flex items-center gap-2.5 select-none ${className}`}
     >
       <div
-        className={`relative flex items-center justify-center shrink-0 overflow-hidden rounded-xl p-1 ${
-          !isLightBg
-            ? 'bg-white shadow-sm ring-1 ring-white/20'
-            : ''
-        } ${iconBoxSizes[size]}`}
+        className={`flex items-center justify-center shrink-0 ${iconBoxSizes[size]} ${
+          isLight
+            ? 'bg-slate-950 text-white'
+            : 'bg-white text-slate-950'
+        }`}
       >
-        <picture className="w-full h-full flex items-center justify-center">
-          <source srcSet="/assets/aistudio/play-icon.webp" type="image/webp" />
-          <img
-            src="/assets/aistudio/play-icon.png"
-            alt="LeandroTV+ Ícone"
-            width={44}
-            height={44}
-            loading="lazy"
-            decoding="async"
-            className={`w-full h-full object-contain ${
-              isLightBg ? 'mix-blend-multiply' : ''
-            }`}
-          />
-        </picture>
+        <Tv className={iconSizes[size]} aria-hidden="true" />
       </div>
 
-      <div className="flex flex-col items-center justify-center text-center">
-        <div
-          className={`font-black leading-none flex items-baseline justify-center tracking-tight whitespace-nowrap ${textSizes[size]}`}
+      <div className="flex flex-col leading-none">
+        <span
+          className={`font-black tracking-tight whitespace-nowrap ${textSizes[size]} ${
+            isLight ? 'text-slate-950' : 'text-white'
+          }`}
         >
-          <span className="bg-gradient-to-r from-[#FF9900] via-[#FF1E56] via-50% to-[#6E28D9] bg-clip-text text-transparent font-extrabold">
-            Leandro
-          </span>
-          <span className="bg-gradient-to-r from-[#5B21B6] via-[#0066FF] to-[#00C2FF] bg-clip-text text-transparent font-black">
-            TV+
-          </span>
-        </div>
-
+          Leandro<span className="text-emerald-600">TV</span>
+        </span>
         {showSubtitle && (
-          <div className="w-full flex items-center justify-center gap-1.5 mt-1">
-            <span className="h-[1.5px] w-4 sm:w-5 rounded-full bg-gradient-to-r from-[#FF9900] via-[#FF1E56] to-[#9333EA]" />
-            <span
-              className={`font-bold uppercase whitespace-nowrap ${subSizes[size]} ${
-                isLightBg ? 'text-[#2E1065]' : 'text-slate-200'
-              }`}
-            >
-              TV ONLINE PREMIUM
-            </span>
-            <span className="h-[1.5px] w-4 sm:w-5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#00C2FF]" />
-          </div>
+          <span
+            className={`text-[10px] font-semibold tracking-wider uppercase mt-1 whitespace-nowrap ${
+              isLight ? 'text-slate-500' : 'text-slate-400'
+            }`}
+          >
+            TVs Usadas e Seminovas
+          </span>
         )}
       </div>
     </div>

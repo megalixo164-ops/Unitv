@@ -1,4 +1,4 @@
-# robots.txt — Leandro TV+
+# robots.txt — Leandro TV
 # Gerado automaticamente a partir da configuração SEO do projeto.
 User-agent: *
 Allow: /

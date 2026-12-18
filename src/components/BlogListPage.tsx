@@ -23,9 +23,9 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
   const blogIndexWhatsappUrl = buildBlogWhatsappUrl();
 
   useSeo({
-    title: 'Blog Leandro TV+ | Guias sobre UNITV, IPTV e Compatibilidade',
+    title: 'Blog Leandro TV | Guias Para Comprar TV Usada e Seminova',
     description:
-      'Artigos informativos sobre como funciona o UNITV, compatibilidade de aplicativos IPTV em Smart TVs e TV Box, dúvidas frequentes e boas práticas de streaming.',
+      'Dicas práticas para testar TV usada antes de comprar, comparar painéis LED, 4K e QLED e escolher a polegada certa com garantia de 90 dias.',
     canonicalPath: '/blog',
     ogType: 'website',
     ogImage: featuredPost?.coverImageJpg,
@@ -62,7 +62,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
             <a
               href="/"
               onClick={(e) => handleLinkClick(e, '/')}
-              className="hover:text-pink-600 transition-colors"
+              className="hover:text-emerald-700 transition-colors"
             >
               Início
             </a>
@@ -74,14 +74,14 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl min-w-0">
-              <p className="text-xs font-extrabold uppercase tracking-widest bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] bg-clip-text text-transparent mb-2.5">
-                Guias e Orientações
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2.5">
+                Guias de Compra e Conservação
               </p>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12] mb-4 text-balance break-words">
-                Blog Leandro TV+
+                Blog Leandro TV
               </h1>
               <p className="text-sm sm:text-lg text-slate-600 leading-relaxed">
-                Conteúdo informativo para tirar dúvidas sobre o aplicativo UNITV, verificar compatibilidade de dispositivos IPTV e melhorar a estabilidade do streaming em casa.
+                Orientações práticas para avaliar uma televisão usada antes da compra, comparar telas LED, 4K e QLED e escolher o tamanho certo para a sua casa.
               </p>
             </div>
 
@@ -90,10 +90,10 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                 href={blogIndexWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all sm:whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all sm:whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Chamar no WhatsApp</span>
+                <span>Consultar TVs no WhatsApp</span>
               </a>
             </div>
           </div>
@@ -126,7 +126,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
 
               <div className="lg:col-span-5 min-w-0 flex flex-col justify-center">
                 <p className="text-xs font-semibold text-slate-600 mb-3 flex flex-wrap items-center gap-y-1">
-                  <span className="font-bold text-pink-700">
+                  <span className="font-bold text-emerald-700">
                     {featuredPost.category}
                   </span>
                   <span className="mx-2 text-slate-300" aria-hidden="true">
@@ -145,7 +145,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                   <a
                     href={`/blog/${featuredPost.slug}`}
                     onClick={(e) => handleLinkClick(e, `/blog/${featuredPost.slug}`)}
-                    className="hover:text-pink-600 transition-colors"
+                    className="hover:text-emerald-700 transition-colors"
                   >
                     {featuredPost.title}
                   </a>
@@ -159,7 +159,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                   <a
                     href={`/blog/${featuredPost.slug}`}
                     onClick={(e) => handleLinkClick(e, `/blog/${featuredPost.slug}`)}
-                    className="inline-flex items-center gap-1.5 text-sm font-extrabold text-slate-900 hover:text-pink-600 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-950 hover:text-emerald-700 transition-colors"
                   >
                     <span>Ler artigo completo</span>
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -169,7 +169,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                     href={buildBlogWhatsappUrl(featuredPost.title)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors whitespace-nowrap"
                   >
                     <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Falar no WhatsApp</span>
@@ -205,7 +205,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                   </a>
 
                   <p className="text-xs font-semibold text-slate-500 mb-2">
-                    <span className="font-bold text-purple-700">
+                    <span className="font-bold text-emerald-700">
                       {post.category}
                     </span>
                     <span className="mx-2 text-slate-300" aria-hidden="true">
@@ -224,7 +224,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                     <a
                       href={`/blog/${post.slug}`}
                       onClick={(e) => handleLinkClick(e, `/blog/${post.slug}`)}
-                      className="hover:text-pink-600 transition-colors"
+                      className="hover:text-emerald-700 transition-colors"
                     >
                       {post.title}
                     </a>
@@ -238,7 +238,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                     <a
                       href={`/blog/${post.slug}`}
                       onClick={(e) => handleLinkClick(e, `/blog/${post.slug}`)}
-                      className="inline-flex items-center gap-1.5 text-sm font-extrabold text-slate-900 hover:text-pink-600 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-950 hover:text-emerald-700 transition-colors"
                     >
                       <span>Ler artigo</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -248,7 +248,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
                       href={buildBlogWhatsappUrl(post.title)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors whitespace-nowrap"
                     >
                       <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>WhatsApp</span>
@@ -259,14 +259,14 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
             </div>
           )}
 
-          {/* Bottom WhatsApp Support & Free Trial Banner */}
-          <div className="mt-14 rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+          {/* Bottom Consultation Banner */}
+          <div className="mt-14 rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
             <div className="max-w-xl min-w-0">
               <h2 className="text-lg sm:text-xl font-extrabold text-slate-950 mb-1.5">
-                Quer solicitar seu teste grátis ou tirar uma dúvida agora?
+                Procurando uma TV usada revisada com garantia de 90 dias?
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Fale diretamente com o atendimento da Leandro TV+ pelo WhatsApp (47) 99273-3349 para receber orientações de instalação e acesso de teste.
+                Fale direto com a equipe da Leandro TV pelo WhatsApp (47) 99273-3349 para receber fotos, valores e vídeos das unidades disponíveis hoje.
               </p>
             </div>
 
@@ -274,30 +274,29 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({ onNavigate }) => {
               href={blogIndexWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all shrink-0 text-center sm:whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 shadow-xs active:scale-98 transition-all shrink-0 text-center sm:whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Solicitar Teste Grátis</span>
+              <span>Consultar TVs Disponíveis</span>
             </a>
           </div>
 
-          {/* Back to Home footer navigation */}
           <div className="mt-10 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <a
               href="/"
               onClick={(e) => handleLinkClick(e, '/')}
-              className="inline-flex items-center gap-2 text-sm font-bold text-slate-700 hover:text-pink-600 transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-bold text-slate-700 hover:text-emerald-700 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Voltar para a página inicial</span>
             </a>
 
             <a
-              href="/#planos"
-              onClick={(e) => handleLinkClick(e, '/#planos')}
-              className="text-sm font-bold text-slate-900 hover:text-pink-600 underline underline-offset-4 decoration-slate-300 hover:decoration-pink-500 transition-colors"
+              href="/#catalogo"
+              onClick={(e) => handleLinkClick(e, '/#catalogo')}
+              className="text-sm font-bold text-slate-900 hover:text-emerald-700 underline underline-offset-4 decoration-slate-300 hover:decoration-emerald-600 transition-colors"
             >
-              Conferir planos e recargas UNITV
+              Conferir TVs usadas à venda
             </a>
           </div>
         </div>

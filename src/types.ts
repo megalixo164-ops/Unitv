@@ -1,40 +1,31 @@
-export interface Plan {
+export type TvSizeCategory = 'todas' | 'compactas' | 'grandes' | '4k-qled';
+
+export interface UsedTvProduct {
   id: string;
-  name: string;
-  period: string;
+  title: string;
+  brand: string;
+  inches: number;
+  category: Exclude<TvSizeCategory, 'todas'>;
+  resolution: string;
+  panelType: string;
+  smartSystem: string;
+  conditionGrade: string;
+  warranty: string;
   price: number;
-  originalPrice?: number;
-  perMonthPrice: number;
-  popular?: boolean;
-  bestValue?: boolean;
-  screens: number;
-  features: string[];
+  referenceNewPrice?: number;
+  availabilityLabel: string;
+  imageSrc: string;
+  imageAlt: string;
+  highlights: string[];
+  connectivity: string[];
+  includedItems: string[];
 }
 
-export interface ChannelItem {
+export interface InspectionPoint {
   id: string;
-  name: string;
-  category: 'esportes' | 'filmes' | 'abertos' | 'infantil' | 'noticias' | 'variedades';
-  quality: '4K' | 'FHD' | 'HD';
-  currentProgram?: string;
-  logoText: string;
-  color: string;
-}
-
-export interface StreamingPlatform {
-  name: string;
+  code: string;
+  title: string;
   description: string;
-  badgeColor: string;
-  popularTitles: string[];
-}
-
-export interface DeviceGuide {
-  id: string;
-  name: string;
-  iconName: string;
-  tag: string;
-  apps: string[];
-  instructions: string[];
 }
 
 export interface Testimonial {
@@ -47,7 +38,7 @@ export interface Testimonial {
   avatar: string;
   topicTag?: string;
   comment: string;
-  plan: string;
+  purchasedModel: string;
 }
 
 export interface FaqItem {

@@ -12,9 +12,9 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   onNavigate,
 }) => {
   useSeo({
-    title: 'Página não encontrada (404) | Leandro TV+',
+    title: 'Página não encontrada (404) | Leandro TV',
     description:
-      'A página solicitada não foi encontrada na Leandro TV+. Volte para a página inicial ou acesse os artigos do blog.',
+      'A página solicitada não foi encontrada na Leandro TV. Volte para conferir as TVs usadas e seminovas disponíveis ou acesse o blog.',
     canonicalPath: currentPath || '/',
     robots: 'noindex, follow',
     ogType: 'website',
@@ -41,24 +41,24 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   return (
     <section className="py-20 sm:py-28 bg-white w-full min-w-0 overflow-x-clip">
       <div className="max-w-xl mx-auto px-4 sm:px-6 text-center">
-        <p className="text-xs font-extrabold uppercase tracking-widest bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] bg-clip-text text-transparent mb-3">
+        <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-3">
           Erro 404
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mb-4 text-balance">
           Página não encontrada
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-8">
-          O endereço acessado pode ter sido movido, removido ou digitado incorretamente. Use os links abaixo para continuar navegando.
+          O endereço acessado pode ter sido movido, removido ou digitado incorretamente. Use os links abaixo para ver as TVs disponíveis ou ler nossos guias.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] hover:opacity-95 transition-opacity"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-slate-950 hover:bg-slate-800 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Voltar ao início</span>
+            <span>Ver TVs Disponíveis</span>
           </a>
 
           <a

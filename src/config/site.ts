@@ -32,15 +32,15 @@ export function toAbsoluteUrl(pathOrUrl: string): string {
 }
 
 export const SITE_CONFIG = {
-  brandName: 'Leandro TV+',
+  brandName: 'Leandro TV',
   locale: 'pt_BR',
   language: 'pt-BR',
-  defaultTitle: 'Leandro TV+ | Planos e Recarga UniTV, Canais 4K e Suporte',
+  defaultTitle: 'Leandro TV | TVs Usadas e Seminovas Revisadas com Garantia',
   defaultDescription:
-    'Confira planos e recarga UniTV na Leandro TV+. Veja compatibilidade para Smart TV, TV Box e celular, tire dúvidas e solicite seu teste grátis pelo WhatsApp.',
+    'Compre Smart TVs usadas e seminovas de 32" a 55" revisadas em bancada na Leandro TV. Imagem testada sem defeitos, garantia de 90 dias e atendimento rápido no WhatsApp.',
   defaultOgImage: '/assets/aistudio/og-cover.jpg',
-  defaultOgImageAlt: 'Leandro TV+ — Aplicativo UniTV exibido em Smart TV moderna em 4K',
-  logoPath: '/assets/aistudio/Logo_Premium_LeandroTV___1__61939e8e.png',
+  defaultOgImageAlt: 'Leandro TV — Smart TV seminova 4K revisada e testada em sala moderna',
+  logoPath: '/favicon-192x192.png',
   phoneDisplay: '(47) 99273-3349',
   phoneE164: '+55-47-99273-3349',
   whatsappUrl: 'https://wa.me/5547992733349',

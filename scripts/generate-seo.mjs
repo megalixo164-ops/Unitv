@@ -12,70 +12,97 @@ const DEFAULT_FALLBACK_SITE_URL =
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const BRAND = {
-  name: 'Leandro TV+',
+  name: 'Leandro TV',
   locale: 'pt_BR',
   language: 'pt-BR',
-  homeTitle: 'Leandro TV+ | Planos e Recarga UniTV, Canais 4K e Suporte',
+  homeTitle: 'Leandro TV | TVs Usadas e Seminovas Revisadas com Garantia',
   homeDescription:
-    'Confira planos e recarga UniTV na Leandro TV+. Veja compatibilidade para Smart TV, TV Box e celular, tire dúvidas e solicite seu teste grátis pelo WhatsApp.',
-  blogTitle: 'Blog Leandro TV+ | Guias sobre UNITV, IPTV e Compatibilidade',
+    'Compre Smart TVs usadas e seminovas de 32" a 55" revisadas em bancada na Leandro TV. Imagem testada sem defeitos, garantia de 90 dias e atendimento rápido no WhatsApp.',
+  blogTitle: 'Blog Leandro TV | Guias Para Comprar TV Usada e Seminova',
   blogDescription:
-    'Artigos informativos sobre como funciona o UNITV, compatibilidade de aplicativos IPTV em Smart TVs e TV Box, dúvidas frequentes e boas práticas de streaming.',
+    'Dicas práticas para testar TV usada antes de comprar, comparar painéis LED, 4K e QLED e escolher a polegada certa com garantia de 90 dias.',
   defaultOgImage: '/assets/aistudio/og-cover.jpg',
   defaultOgImageAlt:
-    'Leandro TV+ — Aplicativo UniTV exibido em Smart TV moderna em 4K',
-  logoPath: '/assets/aistudio/Logo_Premium_LeandroTV___1__61939e8e.png',
+    'Leandro TV — Smart TV seminova 4K revisada e testada em sala moderna',
+  logoPath: '/favicon-192x192.png',
   phoneE164: '+55-47-99273-3349',
   whatsappUrl: 'https://wa.me/5547992733349',
 };
 
-const HOME_PLANS = [
-  { name: 'UniTV Mensal', period: 'por mês', price: '29.90' },
-  { name: 'UniTV Trimestral', period: 'a cada 3 meses', price: '79.90' },
-  { name: 'UniTV Semestral', period: 'a cada 6 meses', price: '159.90' },
-  { name: 'UniTV Anual', period: 'por 1 ano completo', price: '289.90' },
+const HOME_PRODUCTS = [
+  {
+    name: 'Smart TV Samsung QLED 55" 4K UHD',
+    brand: 'Samsung',
+    description: 'Smart TV Samsung QLED 55" 4K UHD seminova revisada com 90 dias de garantia.',
+    price: '2190.00',
+  },
+  {
+    name: 'Smart TV LG 50" 4K UHD HDR10',
+    brand: 'LG',
+    description: 'Smart TV LG 50" 4K UHD seminova revisada em bancada com 90 dias de garantia.',
+    price: '1690.00',
+  },
+  {
+    name: 'Smart TV TCL 50" 4K Google TV HDR',
+    brand: 'TCL',
+    description: 'Smart TV TCL 50" 4K Google TV seminova revisada com 90 dias de garantia.',
+    price: '1580.00',
+  },
+  {
+    name: 'Smart TV TCL 43" Full HD Borda Fina',
+    brand: 'TCL',
+    description: 'Smart TV TCL 43" Full HD usada revisada com controle remoto e garantia de 90 dias.',
+    price: '1120.00',
+  },
+  {
+    name: 'Smart TV Philips 32" LED HD Compacta',
+    brand: 'Philips',
+    description: 'Smart TV Philips 32" LED compacta revisada para quarto ou escritório com garantia.',
+    price: '790.00',
+  },
+  {
+    name: 'Smart TV Samsung 55" Crystal UHD 4K',
+    brand: 'Samsung',
+    description: 'Smart TV Samsung 55" Crystal UHD 4K seminova testada em bancada com 90 dias de garantia.',
+    price: '1890.00',
+  },
 ];
 
 const HOME_FAQ = [
   {
-    question: 'Como solicitar o teste grátis do UniTV?',
+    question: 'As TVs usadas têm garantia mesmo sendo seminovas?',
     answer:
-      'É super simples e sem compromisso! Basta clicar em qualquer botão de "Solicitar Teste Grátis" aqui no site. Você será direcionado para o nosso WhatsApp com a mensagem pronta e nossa equipe libera na hora o seu teste gratuito no aplicativo UniTV.',
+      'Sim! Todas as TVs vendidas na Leandro TV passam por revisão completa de bancada antes de irem para o estoque e acompanham garantia escrita de 90 dias cobrindo placa principal, fonte, tela e sistema.',
   },
   {
-    question: 'Por que o aplicativo UniTV é o mais recomendado?',
+    question: 'Posso testar a TV ligada antes de concluir a compra?',
     answer:
-      'O UniTV é hoje a plataforma mais completa e estável do Brasil. Ele reúne todos os canais ao vivo em 4K/FHD, esportes, Premiere, além de um catálogo gigantesco de filmes e séries das principais plataformas de streaming em uma interface rápida, moderna e muito fácil de mexer pelo controle remoto ou celular.',
+      'Com certeza. Se você retirar presencialmente, deixamos a TV ligada pronta para testar imagem em fundo claro/escuro, som, Wi-Fi e entradas HDMI. Para envios ou entregas na região, gravamos vídeo contínuo no WhatsApp mostrando o aparelho exato e o número de série em funcionamento.',
   },
   {
-    question: 'Em quais aparelhos o UniTV funciona?',
+    question: 'Quais itens acompanham a TV?',
     answer:
-      'O UniTV funciona perfeitamente em qualquer TV Box, Amazon Fire TV Stick, Google Chromecast, Smart TVs com sistema Android/Google TV, celulares e tablets Android, além de computadores.',
+      'Todas as unidades saem completas para uso: cabo de força, controle remoto funcional (original ou compatível dedicado, sempre informado no anúncio), base/pés de apoio e nosso termo de garantia de 90 dias.',
   },
   {
-    question: 'A transmissão trava durante jogos de futebol?',
+    question: 'As TVs possuem riscos na tela, manchas ou marcas de uso graves?',
     answer:
-      'Não! O sistema conta com servidores CDN de alta velocidade e tecnologia anti-travamento, garantindo imagem fluida mesmo em finais de campeonato e horários de pico.',
+      'Não trabalhamos com telas trincadas, com listras ou manchas de umidade. Quando alguma moldura traseira tem pequeno detalhe estético normal de uso, informamos com fotos em close e transparência total antes da reserva.',
   },
   {
-    question: 'Qual a velocidade de internet necessária?',
+    question: 'Quais são as formas de pagamento aceitas?',
     answer:
-      'Com uma conexão básica a partir de 15 Mbps você já assiste com tranquilidade. Para canais em 4K Ultra HD, recomendamos internet a partir de 25 a 30 Mbps.',
+      'Aceitamos pagamento via Pix à vista, dinheiro na retirada e cartão de crédito (com opção de parcelamento conforme simulação combinada diretamente no WhatsApp).',
   },
   {
-    question: 'Como recebo minha recarga ou ativação após assinar?',
+    question: 'Vocês fazem entrega ou apenas retirada?',
     answer:
-      'A liberação é imediata pelo WhatsApp! Assim que você escolhe seu plano e confirma via Pix ou cartão, enviamos seu código de recarga ou dados de acesso na hora.',
+      'Trabalhamos com retirada agendada e também realizamos entrega na região de Joinville e cidades próximas (consulte taxa e disponibilidade para o seu bairro pelo WhatsApp).',
   },
   {
-    question: 'Possui controle parental para bloquear conteúdo adulto?',
+    question: 'Como sei se a TV escolhida serve no meu suporte de parede?',
     answer:
-      'Sim! O aplicativo UniTV possui área protegida por senha para que apenas adultos com o PIN tenham acesso, garantindo total segurança para toda a família.',
-  },
-  {
-    question: 'Tem contrato de fidelidade ou multa?',
-    answer:
-      'Nenhuma! Você não fica preso a contratos. Você solicita seu teste grátis e depois escolhe o plano que preferir (Mensal, Trimestral, Semestral ou Anual) com total liberdade.',
+      'Cada anúncio informa a polegada e compatibilidade VESA. Basta nos chamar no WhatsApp com a medida do seu painel ou modelo do seu suporte de parede que confirmamos a furação na hora.',
   },
 ];
 
@@ -276,7 +303,7 @@ export function buildSitemapXml(baseUrl) {
 
 export function buildRobotsTxt(baseUrl) {
   return [
-    '# robots.txt — Leandro TV+',
+    '# robots.txt — Leandro TV',
     '# Gerado automaticamente a partir da configuração SEO do projeto.',
     'User-agent: *',
     'Allow: /',
@@ -299,18 +326,22 @@ export function buildHomeJsonLdScripts(baseUrl) {
   const schemas = [
     {
       '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': `${baseUrl}/#organization`,
+      '@type': 'Store',
+      '@id': `${baseUrl}/#store`,
       name: BRAND.name,
       url: `${baseUrl}/`,
       logo: {
         '@type': 'ImageObject',
         url: toAbsoluteUrl(baseUrl, BRAND.logoPath),
       },
+      image: toAbsoluteUrl(baseUrl, BRAND.defaultOgImage),
+      telephone: BRAND.phoneE164,
+      priceRange: 'R$ 790 - R$ 2.190',
+      areaServed: 'BR',
       contactPoint: [
         {
           '@type': 'ContactPoint',
-          contactType: 'customer support',
+          contactType: 'sales and support',
           telephone: BRAND.phoneE164,
           availableLanguage: ['Portuguese'],
           areaServed: 'BR',
@@ -325,7 +356,7 @@ export function buildHomeJsonLdScripts(baseUrl) {
       name: BRAND.name,
       url: `${baseUrl}/`,
       inLanguage: BRAND.language,
-      publisher: { '@id': `${baseUrl}/#organization` },
+      publisher: { '@id': `${baseUrl}/#store` },
     },
     {
       '@context': 'https://schema.org',
@@ -336,31 +367,32 @@ export function buildHomeJsonLdScripts(baseUrl) {
       description: BRAND.homeDescription,
       inLanguage: BRAND.language,
       isPartOf: { '@id': `${baseUrl}/#website` },
-      about: { '@id': `${baseUrl}/#service` },
+      about: { '@id': `${baseUrl}/#catalog` },
     },
     {
       '@context': 'https://schema.org',
-      '@type': 'Service',
-      '@id': `${baseUrl}/#service`,
-      name: 'Planos e Recarga UniTV — Leandro TV+',
-      description:
-        'Planos e recargas UniTV com suporte via WhatsApp e orientações de instalação para TV Box, Fire TV Stick, Smart TVs e dispositivos Android.',
-      serviceType: 'Planos e recargas de aplicativo de streaming UniTV',
-      areaServed: { '@type': 'Country', name: 'Brasil' },
-      provider: { '@id': `${baseUrl}/#organization` },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Planos UniTV (1 tela)',
-        itemListElement: HOME_PLANS.map((plan) => ({
+      '@type': 'OfferCatalog',
+      '@id': `${baseUrl}/#catalog`,
+      name: 'TVs Usadas e Seminovas Revisadas — Leandro TV',
+      itemListElement: HOME_PRODUCTS.map((tv) => ({
+        '@type': 'Product',
+        name: tv.name,
+        brand: {
+          '@type': 'Brand',
+          name: tv.brand,
+        },
+        description: tv.description,
+        itemCondition: 'https://schema.org/UsedCondition',
+        offers: {
           '@type': 'Offer',
-          name: plan.name,
-          description: `${plan.name} (${plan.period}) — acesso completo ao aplicativo UniTV.`,
           priceCurrency: 'BRL',
-          price: plan.price,
-          url: `${baseUrl}/#planos`,
+          price: tv.price,
+          itemCondition: 'https://schema.org/UsedCondition',
           availability: 'https://schema.org/InStock',
-        })),
-      },
+          url: `${baseUrl}/#catalogo`,
+          seller: { '@id': `${baseUrl}/#store` },
+        },
+      })),
     },
     {
       '@context': 'https://schema.org',
@@ -583,13 +615,11 @@ function replaceMetaInHtml(html, options) {
     `<meta name="twitter:image:alt" content="${escapeHtmlAttr(options.ogImageAlt)}" />`
   );
 
-  // Swap Home hero LCP image preload so blog/404 pages don't waste bandwidth preloading the Home hero
   out = out.replace(
     /\s*<!-- Preload ONLY the responsive LCP image[\s\S]*?<link[\s\S]*?rel="preload"[\s\S]*?as="image"[\s\S]*?\/>/i,
     options.imagePreloadHtml ? `\n${options.imagePreloadHtml}` : ''
   );
 
-  // Remove previously injected static JSON-LD scripts and replace with route-specific ones
   out = out.replace(
     /\s*<script type="application\/ld\+json" data-seo-jsonld="static-\d+">[\s\S]*?<\/script>/g,
     ''
@@ -606,9 +636,6 @@ function replaceMetaInHtml(html, options) {
   return out;
 }
 
-/**
- * @param {{ includeDist?: boolean; siteUrl?: string }} [options]
- */
 export function generateSeoArtifacts({ includeDist = true, siteUrl = '' } = {}) {
   const baseUrl = resolveSiteUrl(siteUrl);
   const sitemapXml = buildSitemapXml(baseUrl);
@@ -634,14 +661,12 @@ export function generateSeoArtifacts({ includeDist = true, siteUrl = '' } = {}) 
       .filter((p) => p.status === 'published' && !p.redirectTo)
       .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
 
-    // Clean previously pre-rendered blog HTML directory inside dist so unpublished/deleted articles vanish
     const distBlogDir = path.join(distDir, 'blog');
     if (fs.existsSync(distBlogDir)) {
       fs.rmSync(distBlogDir, { recursive: true, force: true });
     }
     fs.mkdirSync(distBlogDir, { recursive: true });
 
-    // 1. Pre-render /blog/index.html
     const featured = publishedPosts[0];
     const blogIndexHtml = replaceMetaInHtml(baseHtml, {
       title: BRAND.blogTitle,
@@ -653,18 +678,17 @@ export function generateSeoArtifacts({ includeDist = true, siteUrl = '' } = {}) 
         baseUrl,
         featured ? featured.coverImageJpg : BRAND.defaultOgImage
       ),
-      ogImageWidth: featured ? (featured.coverImageWidth || 748) : 1200,
-      ogImageHeight: featured ? (featured.coverImageHeight || 396) : 630,
+      ogImageWidth: featured ? (featured.coverImageWidth || 960) : 1200,
+      ogImageHeight: featured ? (featured.coverImageHeight || 540) : 630,
       ogImageAlt: featured ? featured.coverImageAlt : BRAND.defaultOgImageAlt,
       imagePreloadHtml: featured
-        ? `    <link rel="preload" as="image" href="${escapeHtmlAttr(featured.coverImageWebp480)}" imagesrcset="${escapeHtmlAttr(featured.coverImageWebp480)} 480w, ${escapeHtmlAttr(featured.coverImageWebp960)} ${featured.coverImageWidth || 748}w" imagesizes="(max-width: 1024px) 94vw, 660px" type="image/webp" fetchpriority="high" />`
+        ? `    <link rel="preload" as="image" href="${escapeHtmlAttr(featured.coverImageWebp480)}" imagesrcset="${escapeHtmlAttr(featured.coverImageWebp480)} 480w, ${escapeHtmlAttr(featured.coverImageWebp960)} ${featured.coverImageWidth || 960}w" imagesizes="(max-width: 1024px) 94vw, 660px" type="image/webp" fetchpriority="high" />`
         : '',
       jsonLdHtml: buildBlogIndexJsonLdScripts(baseUrl, publishedPosts),
     });
     fs.writeFileSync(path.join(distBlogDir, 'index.html'), blogIndexHtml, 'utf8');
     generatedRoutes.push('/blog');
 
-    // 2. Pre-render each published article /blog/<slug>/index.html
     for (const post of posts) {
       const slug = sanitizeSlug(post.slug);
       if (!slug || slug.includes('/') || post.status !== 'published') {
@@ -712,10 +736,10 @@ export function generateSeoArtifacts({ includeDist = true, siteUrl = '' } = {}) 
         canonicalUrl: toAbsoluteUrl(baseUrl, `/blog/${slug}`),
         ogType: 'article',
         ogImageUrl: toAbsoluteUrl(baseUrl, post.coverImageJpg),
-        ogImageWidth: post.coverImageWidth || 752,
-        ogImageHeight: post.coverImageHeight || 396,
+        ogImageWidth: post.coverImageWidth || 960,
+        ogImageHeight: post.coverImageHeight || 540,
         ogImageAlt: post.coverImageAlt,
-        imagePreloadHtml: `    <link rel="preload" as="image" href="${escapeHtmlAttr(post.coverImageWebp480)}" imagesrcset="${escapeHtmlAttr(post.coverImageWebp480)} 480w, ${escapeHtmlAttr(post.coverImageWebp960)} ${post.coverImageWidth || 752}w" imagesizes="(max-width: 768px) 94vw, 720px" type="image/webp" fetchpriority="high" />`,
+        imagePreloadHtml: `    <link rel="preload" as="image" href="${escapeHtmlAttr(post.coverImageWebp480)}" imagesrcset="${escapeHtmlAttr(post.coverImageWebp480)} 480w, ${escapeHtmlAttr(post.coverImageWebp960)} ${post.coverImageWidth || 960}w" imagesizes="(max-width: 768px) 94vw, 720px" type="image/webp" fetchpriority="high" />`,
         extraMetaHtml: articleMetaLines,
         jsonLdHtml: buildBlogPostJsonLdScripts(baseUrl, post),
       });
@@ -723,11 +747,10 @@ export function generateSeoArtifacts({ includeDist = true, siteUrl = '' } = {}) 
       generatedRoutes.push(`/blog/${slug}`);
     }
 
-    // 3. Pre-render /404.html with noindex, follow
     const notFoundHtml = replaceMetaInHtml(baseHtml, {
       title: `Página não encontrada (404) | ${BRAND.name}`,
       description:
-        'A página solicitada não foi encontrada na Leandro TV+. Volte para a página inicial ou acesse os artigos do blog.',
+        'A página solicitada não foi encontrada na Leandro TV. Volte para conferir as TVs usadas e seminovas disponíveis ou acesse o blog.',
       robots: 'noindex, follow',
       canonicalUrl: `${baseUrl}/`,
       ogType: 'website',
@@ -747,7 +770,6 @@ export function generateSeoArtifacts({ includeDist = true, siteUrl = '' } = {}) 
   };
 }
 
-// Allow running directly via `node scripts/generate-seo.mjs`
 const isDirectExecution =
   process.argv[1] && path.resolve(process.argv[1]) === __filename;
 

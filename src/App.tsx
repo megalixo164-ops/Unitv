@@ -7,21 +7,15 @@ import {
 } from './components/ScrollytellingShowcase';
 import { Pricing } from './components/Pricing';
 import { ContentCatalog } from './components/ContentCatalog';
-import { Features } from './components/Features';
 import { DevicesGuide } from './components/DevicesGuide';
 import { Faq } from './components/Faq';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import {
-  WHATSAPP_TRIAL_URL,
-  UNITV_LOGO_SRC,
-  buildBlogWhatsappUrl,
-} from './data/mockData';
+import { WHATSAPP_STORE_URL, buildBlogWhatsappUrl } from './data/mockData';
 import { SITE_CONFIG } from './config/site';
 import { buildHomeJsonLd, useSeo } from './utils/seo';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, ShieldCheck } from 'lucide-react';
 
-// Code-split motion/react (Testimonials) and blog data/views out of the critical Home entry bundle
 const Testimonials = lazy(() =>
   import('./components/Testimonials').then((m) => ({ default: m.Testimonials }))
 );
@@ -58,37 +52,27 @@ const HomeLandingView: React.FC<{
 
   return (
     <>
-      {/* Hero Section with Official Logo, Compact UniTV Badge & Direct Trial WhatsApp CTA */}
       <Hero whatsappUrl={whatsappUrl} />
 
-      {/* Pricing Plans (UniTV Mensal, Trimestral, Semestral, Anual) */}
       <ScrollReveal>
         <Pricing whatsappUrl={whatsappUrl} />
       </ScrollReveal>
 
-      {/* Streaming Platforms Catalog Included in UniTV */}
       <ScrollReveal>
         <ContentCatalog whatsappUrl={whatsappUrl} />
       </ScrollReveal>
 
-      {/* Why Choose Leandro TV+ & UniTV */}
-      <ScrollReveal>
-        <Features />
-      </ScrollReveal>
-
-      {/* Supported Devices and Quick UniTV Installation Guide */}
       <ScrollReveal>
         <DevicesGuide whatsappUrl={whatsappUrl} />
       </ScrollReveal>
 
-      {/* Customer Testimonials and Social Proof Rating (lazy-loaded with zero-CLS placeholder) */}
       <ScrollReveal>
         <Suspense
           fallback={
             <section
               id="depoimentos"
               aria-hidden="true"
-              className="py-10 sm:py-14 bg-slate-50 border-b border-slate-200 min-h-[520px]"
+              className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200 min-h-[420px]"
             />
           }
         >
@@ -96,30 +80,21 @@ const HomeLandingView: React.FC<{
         </Suspense>
       </ScrollReveal>
 
-      {/* High-Impact Pre-Footer Conversion Banner */}
+      {/* Pre-Footer Direct Consultation Banner */}
       <ScrollReveal>
-        <section className="py-12 sm:py-16 bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#7928CA] text-white overflow-x-clip">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-xl bg-white/95 text-slate-900 text-xs font-extrabold mb-4 max-w-full">
-              <img
-                src={UNITV_LOGO_SRC}
-                alt="Logo do aplicativo UniTV"
-                width={18}
-                height={18}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-4.5 h-4.5 object-contain shrink-0"
-              />
-              <span>APP OFICIAL UNITV · SOLICITAR TESTE GRÁTIS</span>
-            </div>
+        <section className="py-12 sm:py-16 bg-slate-950 text-white overflow-x-clip">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p className="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-400 mb-3">
+              <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Revisão Técnica · 90 Dias de Garantia</span>
+            </p>
 
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 sm:mb-4 text-white text-balance">
-              Solicite Agora Seu Teste Grátis no WhatsApp!
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 text-white text-balance">
+              Quer Reservar Sua TV Seminova ou Receber Vídeo de Teste Agora?
             </h2>
 
-            <p className="text-sm sm:text-lg text-white/90 max-w-2xl mx-auto mb-6 sm:mb-8 font-medium">
-              Sem fidelidade e sem precisar cadastrar cartão. Clique no botão abaixo e receba seu acesso imediato pelo WhatsApp.
+            <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-7">
+              Fale direto com a Leandro TV pelo WhatsApp (47) 99273-3349, confira as unidades em estoque hoje e agende retirada ou entrega.
             </p>
 
             <div className="flex justify-center">
@@ -127,17 +102,16 @@ const HomeLandingView: React.FC<{
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-sm sm:text-base text-slate-950 bg-white hover:bg-slate-100 shadow-lg active:scale-98 transition-transform flex items-center justify-center gap-2.5 text-center sm:whitespace-nowrap"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-sm sm:text-base text-slate-950 bg-white hover:bg-slate-100 active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 sm:whitespace-nowrap"
               >
-                <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0" />
-                <span>SOLICITAR TESTE GRÁTIS</span>
+                <MessageCircle className="w-5 h-5 text-emerald-700 shrink-0" aria-hidden="true" />
+                <span>Consultar Estoque no WhatsApp</span>
               </a>
             </div>
           </div>
         </section>
       </ScrollReveal>
 
-      {/* Frequently Asked Questions (Accordion) */}
       <ScrollReveal>
         <Faq onNavigate={onNavigate} whatsappUrl={whatsappUrl} />
       </ScrollReveal>
@@ -152,7 +126,6 @@ export default function App() {
   });
   const [blogOriginSubject, setBlogOriginSubject] = useState<string | null>(null);
 
-  // Canonicalize trailing slashes and /index.html in the address bar without duplicate history entries
   useEffect(() => {
     const raw = window.location.pathname;
     const normalized = normalizePathname(raw);
@@ -211,9 +184,8 @@ export default function App() {
       ? buildBlogWhatsappUrl()
       : blogOriginSubject
         ? buildBlogWhatsappUrl(blogOriginSubject)
-        : WHATSAPP_TRIAL_URL;
+        : WHATSAPP_STORE_URL;
 
-  // Resolve active route
   let content: React.ReactNode;
   if (pathname === '/') {
     content = (
@@ -239,18 +211,15 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full bg-white text-slate-900 flex flex-col antialiased selection:bg-pink-600 selection:text-white overflow-x-clip">
-      {/* Top Scroll Progress Bar */}
+    <div className="min-h-screen w-full max-w-full bg-white text-slate-900 flex flex-col antialiased selection:bg-slate-900 selection:text-white overflow-x-clip">
       <ScrollProgressBar />
 
-      {/* Sticky Navigation Bar */}
       <Navbar
         currentPath={pathname}
         onNavigate={navigate}
         whatsappUrl={activeWhatsappUrl}
       />
 
-      {/* Main Content Area */}
       <main className="flex-1 w-full min-w-0">
         {pathname === '/' ? (
           content
@@ -258,7 +227,7 @@ export default function App() {
           <Suspense
             fallback={
               <div className="min-h-[60vh] flex items-center justify-center bg-white">
-                <div className="w-7 h-7 rounded-full border-2 border-slate-200 border-t-pink-600 animate-spin" />
+                <div className="w-7 h-7 rounded-full border-2 border-slate-200 border-t-emerald-700 animate-spin" />
               </div>
             }
           >
@@ -267,10 +236,8 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer with Payment & Trust Badges */}
       <Footer onNavigate={navigate} whatsappUrl={activeWhatsappUrl} />
 
-      {/* Floating WhatsApp Contact Button */}
       <WhatsAppButton whatsappUrl={activeWhatsappUrl} />
     </div>
   );

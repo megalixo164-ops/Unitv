@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { SITE_CONFIG, getSiteUrl, toAbsoluteUrl } from '../config/site';
-import { FAQ_ITEMS, PLANS_1_SCREEN } from '../data/mockData';
+import { FAQ_ITEMS, USED_TV_CATALOG } from '../data/mockData';
 import type { BlogPost } from '../data/blogPosts';
 
 export interface SeoConfig {
@@ -61,7 +61,6 @@ export function useSeo(config: SeoConfig) {
     upsertMeta('name', 'description', config.description);
     upsertMeta('name', 'robots', robots);
 
-    // Open Graph
     upsertMeta('property', 'og:site_name', SITE_CONFIG.brandName);
     upsertMeta('property', 'og:locale', SITE_CONFIG.locale);
     upsertMeta('property', 'og:type', ogType);
@@ -87,14 +86,12 @@ export function useSeo(config: SeoConfig) {
       removeMeta('property', 'article:section');
     }
 
-    // Twitter Cards
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', config.title);
     upsertMeta('name', 'twitter:description', config.description);
     upsertMeta('name', 'twitter:image', ogImageUrl);
     upsertMeta('name', 'twitter:image:alt', ogImageAlt);
 
-    // Replace existing structured data scripts managed by static build or runtime
     document.head
       .querySelectorAll(`script[type="application/ld+json"][${DYNAMIC_LD_ATTR}]`)
       .forEach((node) => node.remove());
@@ -126,18 +123,22 @@ export function buildOrganizationSchema(): Record<string, unknown> {
   const siteUrl = getSiteUrl();
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${siteUrl}/#organization`,
+    '@type': 'Store',
+    '@id': `${siteUrl}/#store`,
     name: SITE_CONFIG.brandName,
     url: `${siteUrl}/`,
     logo: {
       '@type': 'ImageObject',
       url: toAbsoluteUrl(SITE_CONFIG.logoPath),
     },
+    image: toAbsoluteUrl(SITE_CONFIG.defaultOgImage),
+    telephone: SITE_CONFIG.phoneE164,
+    priceRange: 'R$ 790 - R$ 2.190',
+    areaServed: 'BR',
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        contactType: 'customer support',
+        contactType: 'sales and support',
         telephone: SITE_CONFIG.phoneE164,
         availableLanguage: ['Portuguese'],
         areaServed: 'BR',
@@ -149,7 +150,7 @@ export function buildOrganizationSchema(): Record<string, unknown> {
 
 export function buildHomeJsonLd(): Record<string, unknown>[] {
   const siteUrl = getSiteUrl();
-  const organization = buildOrganizationSchema();
+  const store = buildOrganizationSchema();
 
   const website: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -159,7 +160,7 @@ export function buildHomeJsonLd(): Record<string, unknown>[] {
     url: `${siteUrl}/`,
     inLanguage: SITE_CONFIG.language,
     publisher: {
-      '@id': `${siteUrl}/#organization`,
+      '@id': `${siteUrl}/#store`,
     },
   };
 
@@ -175,38 +176,36 @@ export function buildHomeJsonLd(): Record<string, unknown>[] {
       '@id': `${siteUrl}/#website`,
     },
     about: {
-      '@id': `${siteUrl}/#service`,
+      '@id': `${siteUrl}/#catalog`,
     },
   };
 
-  const service: Record<string, unknown> = {
+  const offerCatalog: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `${siteUrl}/#service`,
-    name: 'Planos e Recarga UniTV — Leandro TV+',
-    description:
-      'Planos e recargas UniTV com suporte via WhatsApp e orientações de instalação para TV Box, Fire TV Stick, Smart TVs e dispositivos Android.',
-    serviceType: 'Planos e recargas de aplicativo de streaming UniTV',
-    areaServed: {
-      '@type': 'Country',
-      name: 'Brasil',
-    },
-    provider: {
-      '@id': `${siteUrl}/#organization`,
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Planos UniTV (1 tela)',
-      itemListElement: PLANS_1_SCREEN.map((plan) => ({
+    '@type': 'OfferCatalog',
+    '@id': `${siteUrl}/#catalog`,
+    name: 'TVs Usadas e Seminovas Revisadas — Leandro TV',
+    itemListElement: USED_TV_CATALOG.map((tv) => ({
+      '@type': 'Product',
+      name: tv.title,
+      brand: {
+        '@type': 'Brand',
+        name: tv.brand,
+      },
+      description: `${tv.title} (${tv.inches}", ${tv.resolution}) revisada em bancada com ${tv.warranty}.`,
+      itemCondition: 'https://schema.org/UsedCondition',
+      offers: {
         '@type': 'Offer',
-        name: plan.name,
-        description: `${plan.name} (${plan.period}) — acesso completo ao aplicativo UniTV.`,
         priceCurrency: 'BRL',
-        price: plan.price.toFixed(2),
-        url: `${siteUrl}/#planos`,
+        price: tv.price.toFixed(2),
+        itemCondition: 'https://schema.org/UsedCondition',
         availability: 'https://schema.org/InStock',
-      })),
-    },
+        url: `${siteUrl}/#catalogo`,
+        seller: {
+          '@id': `${siteUrl}/#store`,
+        },
+      },
+    })),
   };
 
   const faqPage: Record<string, unknown> = {
@@ -222,7 +221,7 @@ export function buildHomeJsonLd(): Record<string, unknown>[] {
     })),
   };
 
-  return [organization, website, webpage, service, faqPage];
+  return [store, website, webpage, offerCatalog, faqPage];
 }
 
 export function buildBreadcrumbSchema(
@@ -250,7 +249,7 @@ export function buildBlogIndexJsonLd(posts: BlogPost[]): Record<string, unknown>
     '@id': `${blogUrl}#blog`,
     name: `Blog ${SITE_CONFIG.brandName}`,
     description:
-      'Guias práticos e informativos sobre UniTV, compatibilidade de aplicativos IPTV, escolha consciente de planos e boas práticas de streaming.',
+      'Guias práticos para comprar TVs usadas e seminovas com segurança, comparar painéis LED, 4K e QLED e testar conexões.',
     url: blogUrl,
     inLanguage: SITE_CONFIG.language,
     publisher: {

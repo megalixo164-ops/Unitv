@@ -1,1229 +1,202 @@
 [
   {
-    "slug": "como-funciona-unitv",
+    "slug": "como-testar-tv-usada-antes-de-comprar",
     "status": "published",
     "noindex": false,
     "redirectTo": null,
-    "title": "UNITV: conheça o serviço, seus recursos e como funciona",
-    "seoTitle": "UNITV: como funciona, recursos e o que conferir | Blog Leandro TV+",
-    "metaDescription": "Entenda como funciona o aplicativo UNITV, quais recursos costumam estar disponíveis, o que verificar antes de contratar uma recarga e onde buscar suporte.",
-    "excerpt": "Um guia direto e informativo para entender como o aplicativo UNITV funciona, quais critérios conferir antes de escolher um plano e como acionar suporte quando precisar.",
-    "category": "Guia UNITV",
-    "publishedAt": "2026-12-08",
-    "updatedAt": null,
+    "title": "Como testar uma TV usada antes de comprar: checklist completo de bancada",
+    "seoTitle": "Como testar TV usada antes de comprar: guia completo | Leandro TV",
+    "metaDescription": "Aprenda o que observar ao comprar uma TV usada: teste de tela uniforme, dead pixels, portas HDMI, fonte interna, Wi-Fi e garantia de 90 dias.",
+    "excerpt": "Veja o passo a passo prático para avaliar tela, entradas HDMI, som, placa Wi-Fi e estrutura física antes de fechar negócio em uma televisão usada ou seminova.",
+    "category": "Guia de Compra",
+    "publishedAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
     "readingTimeMinutes": 6,
-    "coverImageWebp480": "/assets/blog/como-funciona-unitv-480.webp?v=2",
-    "coverImageWebp960": "/assets/blog/como-funciona-unitv-960.webp?v=2",
-    "coverImageJpg": "/assets/aistudio/01_UNITV_conheca_o_servico_fe0c2faa.png",
-    "coverImageWidth": 748,
-    "coverImageHeight": 396,
-    "coverImageAlt": "Banner LeandroTV+: UniTV — conheça o serviço, seus recursos e como funciona, com Smart TV em sala moderna",
-    "intro": "O UNITV é um aplicativo de entretenimento via internet usado para assistir a transmissões ao vivo e conteúdos sob demanda em uma única interface. Em vez de depender de antena parabólica ou cabeamento dedicado de TV por assinatura, o acesso acontece por meio da conexão de banda larga ou dados móveis em aparelhos compatíveis. Antes de contratar uma recarga UNITV ou iniciar um plano, vale entender como o aplicativo opera, o que ele realmente exige do seu equipamento e quais pontos conferir com atenção.",
+    "coverImageWebp480": "/assets/blog/como-testar-tv-usada-antes-de-comprar-480.webp",
+    "coverImageWebp960": "/assets/blog/como-testar-tv-usada-antes-de-comprar-960.webp",
+    "coverImageJpg": "/assets/blog/como-testar-tv-usada-antes-de-comprar.jpg",
+    "coverImageWidth": 960,
+    "coverImageHeight": 540,
+    "coverImageAlt": "Técnico testando painel, calibração de imagem e entradas HDMI de uma TV usada na bancada",
+    "intro": "Comprar uma TV usada ou seminova permite economizar centenas de reais e até subir para uma polegada maior pagando menos. Para acertar na escolha sem dor de cabeça, o segredo está em saber exatamente o que testar no painel, nas portas de conexão e na estabilidade elétrica do aparelho.",
     "sections": [
       {
-        "id": "o-que-e-unitv",
-        "heading": "O que é o aplicativo UNITV e como ele funciona na prática",
+        "id": "teste-de-tela-e-iluminacao",
+        "heading": "1. Avalie a uniformidade da tela e o barramento de LEDs",
         "paragraphs": [
-          "Na prática, o UNITV funciona como um reprodutor integrado que organiza programação ao vivo, filmes e séries em menus pensados tanto para controle remoto quanto para telas sensíveis ao toque. O usuário instala o aplicativo em um dispositivo compatível, faz login com uma conta ativa ou código de recarga e navega pelas categorias disponíveis.",
-          "Como toda solução baseada em streaming via protocolo de internet (IPTV), o carregamento dos vídeos depende diretamente de três fatores: a estabilidade da sua rede, a capacidade de processamento do aparelho e a disponibilidade do serviço no momento da reprodução. Quando esses três itens estão bem alinhados, a troca de canais e o avanço de episódios tendem a ocorrer de maneira ágil."
-        ]
-      },
-      {
-        "id": "recursos-principais",
-        "heading": "Principais recursos encontrados no dia a dia",
-        "paragraphs": [
-          "Os recursos podem variar conforme a versão instalada do aplicativo e o sistema operacional do aparelho. Entre as funções comumente presentes na experiência do UNITV estão:"
+          "O painel é o componente mais caro de qualquer televisor. Antes de pagar, peça para ligar a TV e exibir imagens claras (fundo branco uniforme) e cenas escuras.",
+          "Fundo branco revela imediatamente manchas amareladas, pontos roxos causados por lentes de LED soltas ou sujeira interna no difusor. Já o fundo escuro ajuda a identificar vazamentos de luz severos ou pixels queimados (dead pixels)."
         ],
         "bullets": [
-          "Organização por categorias: separação entre programação ao vivo, filmes, séries, esportes e conteúdo infantil para facilitar a busca.",
-          "Guia de programação (EPG): exibição do que está no ar e dos horários seguintes nos canais que oferecem essa informação.",
-          "Seleção de qualidade de vídeo: ajuste entre resoluções como HD, Full HD e 4K nos conteúdos disponíveis nesse formato, conforme a velocidade da internet e o suporte da tela.",
-          "Opções de áudio e legenda: possibilidade de alternar entre faixas dubladas e legendadas quando disponibilizadas pelo título.",
-          "Controle parental por senha: bloqueio de categorias específicas por meio de PIN para proteger o acesso de crianças e adolescentes."
-        ],
-        "subsections": [
-          {
-            "heading": "Por que a versão do aplicativo faz diferença",
-            "paragraphs": [
-              "O aplicativo possui adaptações específicas para telas grandes (como TV Box e Smart TVs com Android/Google TV) e para dispositivos móveis (celulares e tablets Android). Instalar a versão adequada ao seu equipamento evita problemas de navegação pelo controle remoto, menus cortados ou fechamentos inesperados."
-            ]
-          }
+          "Observe os quatro cantos da tela para verificar se o brilho está equilibrado.",
+          "Confira se não existem listras verticais ou horizontais finas, mesmo que discretas.",
+          "Passe os olhos de lado com a TV desligada para descartar riscos fundos na película antirreflexo."
         ]
       },
       {
-        "id": "o-que-conferir-antes",
-        "heading": "O que conferir antes de contratar um plano ou recarga UNITV",
+        "id": "entradas-hdmi-usb-e-audio",
+        "heading": "2. Teste todas as portas HDMI, USB e saída de som",
         "paragraphs": [
-          "Antes de adquirir qualquer período de acesso — seja mensal, trimestral, semestral ou anual —, é recomendável fazer uma checagem objetiva para evitar frustrações depois do pagamento:"
+          "Não basta apenas ligar a televisão na tomada e ver a imagem inicial. Muitas placas principais apresentam defeito apenas em uma entrada HDMI específica devido a descarga elétrica ou mau contato físico.",
+          "Na revisão profissional da Leandro TV, testamos todas as portas HDMI (incluindo HDMI ARC), portas USB com leitura de pendrive e saída de áudio digital e dos alto-falantes internos em volume médio e alto para descartar chiados."
         ],
-        "bullets": [
-          "Compatibilidade real do dispositivo: confirme o sistema operacional da sua TV ou aparelho. TVs com sistemas proprietários fechados, como Samsung (Tizen), LG (webOS) e Roku, podem exigir orientações específicas ou uso de um dispositivo externo compatível.",
-          "Condições do plano e quantidade de telas: verifique a duração exata da recarga, o valor total cobrado, a política de renovação e quantos acessos simultâneos estão incluídos.",
-          "Período de teste prévio: quando disponível, utilize um teste gratuito para avaliar a interface, a qualidade da imagem e o comportamento do sinal na sua própria internet, inclusive em horários de maior uso.",
-          "Transparência sobre conteúdo e uso responsável: confirme sempre as informações oficiais sobre o funcionamento do serviço, regras de utilização e regularidade da oferta."
+        "note": "Se você pretende conectar videogame, notebook ou soundbar, leve seu aparelho ou solicite vídeo demonstrando o reconhecimento imediato nas portas HDMI."
+      },
+      {
+        "id": "wifi-controle-e-garantia",
+        "heading": "3. Verifique Wi-Fi, base original e prazo de garantia",
+        "paragraphs": [
+          "Em TVs seminovas, vale conferir também a conexão sem fio em redes 2.4 GHz e 5 GHz, o funcionamento de todos os botões do controle remoto e se os pés originais estão intactos caso não use suporte de parede.",
+          "Acima de tudo, priorize lojas ou especialistas que oferecem garantia escrita de 90 dias após revisão técnica, em vez de compras sem procedência."
         ],
-        "note": "Antes de optar por ciclos mais longos, testar o aplicativo na mesma rede Wi-Fi ou cabo de rede que você usa no dia a dia ajuda a confirmar se o aparelho responde bem.",
+        "ctaLabel": "Consultar TVs testadas no WhatsApp",
         "links": [
           {
-            "label": "Como verificar a compatibilidade de aplicativos IPTV com seu dispositivo",
-            "href": "/blog/compatibilidade-aplicativos-iptv"
-          },
-          {
-            "label": "Conferir os planos UNITV disponíveis na página inicial",
-            "href": "/#planos"
-          }
-        ]
-      },
-      {
-        "id": "recarga-e-renovacao",
-        "heading": "Como funcionam os planos e recargas sem fidelidade",
-        "paragraphs": [
-          "No modelo de recarga pré-paga, o usuário escolhe o período que prefere utilizar — geralmente 30, 90, 180 ou 365 dias — sem ficar preso a contratos de longa duração ou multas de cancelamento. Ao final do ciclo contratado, basta decidir se deseja fazer uma nova recarga para manter o acesso ativo.",
-          "Na Leandro TV+, os períodos apresentados na página principal são Mensal, Trimestral, Semestral e Anual para 1 tela, com orientações de ativação via WhatsApp. Sempre confirme o valor atualizado e os detalhes da conta antes de concluir qualquer pagamento."
-        ]
-      },
-      {
-        "id": "onde-buscar-suporte",
-        "heading": "Onde buscar informações e suporte técnico",
-        "paragraphs": [
-          "Caso encontre dificuldades na instalação, no login, na digitação do código de recarga ou na configuração de idioma e controle parental, o caminho mais seguro é recorrer ao suporte do canal onde você contratou o serviço e consultar as orientações oficiais do aplicativo.",
-          "Evite baixar arquivos de instalação de sites desconhecidos, fóruns sem moderação ou links encurtados enviados por terceiros. Manter apenas fontes confiáveis protege seus dados e reduz o risco de instalar versões desatualizadas ou adulteradas."
-        ],
-        "links": [
-          {
-            "label": "Ler as dúvidas frequentes sobre UNITV para novos usuários",
-            "href": "/blog/duvidas-frequentes-unitv"
-          },
-          {
-            "label": "Ver as perguntas frequentes e canal de contato",
-            "href": "/#faq"
+            "label": "Vale a pena comprar TV seminova com garantia?",
+            "href": "/blog/vantagens-comprar-tv-seminova-com-garantia"
           }
         ]
       }
     ],
-    "relatedSlugs": [
-      "compatibilidade-aplicativos-iptv",
-      "duvidas-frequentes-unitv",
-      "como-escolher-servico-iptv"
-    ]
-  },
-  {
-    "slug": "compatibilidade-aplicativos-iptv",
-    "status": "published",
-    "noindex": false,
-    "redirectTo": null,
-    "title": "Como verificar a compatibilidade de aplicativos IPTV com seu dispositivo",
-    "seoTitle": "Compatibilidade de aplicativos IPTV: Smart TV, TV Box e celular",
-    "metaDescription": "Aprenda a verificar se sua Smart TV, TV Box, Fire Stick, celular ou computador é compatível com aplicativos IPTV antes de instalar ou contratar um plano.",
-    "excerpt": "Descubra como identificar o sistema operacional da sua Smart TV, TV Box ou celular e quais requisitos conferir antes de instalar um aplicativo de IPTV.",
-    "category": "Compatibilidade",
-    "publishedAt": "2026-12-08",
-    "updatedAt": null,
-    "readingTimeMinutes": 6,
-    "coverImageWebp480": "/assets/blog/compatibilidade-aplicativos-iptv-480.webp?v=2",
-    "coverImageWebp960": "/assets/blog/compatibilidade-aplicativos-iptv-960.webp?v=2",
-    "coverImageJpg": "/assets/aistudio/02_compatibilidade_IPTV_7142fe6f.png",
-    "coverImageWidth": 752,
-    "coverImageHeight": 396,
-    "coverImageAlt": "Banner LeandroTV+: Como verificar a compatibilidade de aplicativos IPTV com seu dispositivo, com Smart TV, TV Box e celular",
-    "intro": "Para saber se um aplicativo IPTV funciona no seu aparelho, o primeiro passo é identificar o sistema operacional, a versão instalada e o espaço livre de armazenamento. Nem toda Smart TV ou celular utiliza a mesma loja de aplicativos, e confirmar essas informações antes de contratar evita incompatibilidades e compras desnecessárias de acessórios.",
-    "sections": [
+    "faqSchema": [
       {
-        "id": "smart-tvs",
-        "heading": "Smart TVs: entenda a diferença entre os sistemas",
-        "paragraphs": [
-          "Muita gente acredita que basta a televisão ter acesso à internet para rodar qualquer aplicativo, mas cada fabricante adota um sistema operacional diferente. Você pode conferir qual é o da sua TV acessando o menu de Configurações e entrando na opção Sobre a TV, Sistema ou Suporte."
-        ],
-        "subsections": [
-          {
-            "heading": "Android TV e Google TV",
-            "paragraphs": [
-              "Presentes em diversos modelos de marcas como TCL, Philips, Philco, Sony e outros fabricantes. Esses sistemas costumam oferecer ampla compatibilidade com aplicativos de streaming e IPTV voltados para televisão, além de suporte prático à navegação por controle remoto."
-            ]
-          },
-          {
-            "heading": "Samsung (Tizen), LG (webOS) e Roku TV",
-            "paragraphs": [
-              "São sistemas operacionais proprietários, com lojas oficiais próprias e políticas mais restritas para instalação de aplicativos externos. Antes de contratar um serviço, verifique diretamente na loja da sua TV se o aplicativo desejado está disponível ou confirme com o suporte quais alternativas compatíveis existem para aquele modelo e ano de fabricação."
-            ]
-          }
-        ]
+        "question": "Qual é o defeito mais caro em uma TV usada?",
+        "answer": "Problemas no display (tela trincada, com listras ou manchas no cristal líquido) costumam inviabilizar o conserto, por isso o teste visual em fundo branco e colorido antes da compra é indispensável."
       },
       {
-        "id": "tv-box-e-sticks",
-        "heading": "TV Box, Fire TV Stick e Chromecast",
-        "paragraphs": [
-          "Dispositivos de streaming conectados via porta HDMI são alternativas comuns para quem tem uma TV mais antiga ou um televisor com sistema fechado. Ainda assim, vale conferir especificações básicas:"
-        ],
-        "bullets": [
-          "Sistema e versão: aparelhos com versões muito antigas de Android podem deixar de receber suporte das atualizações recentes dos aplicativos.",
-          "Memória RAM e armazenamento: equipamentos com pouco espaço livre costumam apresentar lentidão para carregar capas, guias de programação e atualizações.",
-          "Saída de vídeo e resolução: para assistir em Full HD ou 4K, tanto o dispositivo quanto a porta HDMI e a própria televisão precisam suportar a resolução escolhida.",
-          "Conexão de rede: verifique se o aparelho possui Wi-Fi dual band (2,4 GHz e 5 GHz) ou entrada para cabo Ethernet (RJ45), que oferece maior estabilidade."
-        ]
-      },
-      {
-        "id": "celulares-e-tablets",
-        "heading": "Celulares, tablets e computadores",
-        "paragraphs": [
-          "No uso móvel, a compatibilidade também varia conforme o sistema do aparelho. Dispositivos Android costumam contar com versões dedicadas de aplicativos IPTV, enquanto aparelhos iOS/iPadOS (iPhone e iPad) dependem estritamente dos aplicativos disponíveis na App Store e das diretrizes da Apple.",
-          "Em computadores e notebooks (Windows ou macOS), o acesso pode depender de um reprodutor web oficial ou de um aplicativo compatível indicado pelo provedor do serviço. Confirme sempre se a versão suporta o seu navegador e sistema operacional atualizados."
-        ]
-      },
-      {
-        "id": "checklist-requisitos",
-        "heading": "Checklist rápido antes de instalar qualquer aplicativo",
-        "paragraphs": [
-          "Use esta lista simples para checar seu aparelho em poucos minutos:"
-        ],
-        "bullets": [
-          "Anote a marca, o modelo exato e o ano aproximado da TV ou TV Box.",
-          "Confira nas configurações o nome e o número da versão do sistema operacional.",
-          "Verifique se há armazenamento interno livre suficiente para o aplicativo e cache temporário.",
-          "Atualize o sistema do aparelho caso exista uma atualização oficial pendente do fabricante.",
-          "Consulte a velocidade e a estabilidade da internet no cômodo onde a TV está instalada."
-        ],
-        "note": "Nunca baixe arquivos APK ou instaladores sem confirmar a procedência na documentação oficial do aplicativo ou diretamente com o suporte do serviço contratado.",
-        "links": [
-          {
-            "label": "Ver o passo a passo de dispositivos e suporte na página inicial",
-            "href": "/#aparelhos"
-          },
-          {
-            "label": "Boas práticas para melhorar a experiência com aplicativos de streaming",
-            "href": "/blog/dicas-experiencia-streaming"
-          }
-        ]
-      },
-      {
-        "id": "informacoes-oficiais",
-        "heading": "A importância de consultar as informações oficiais do aplicativo",
-        "paragraphs": [
-          "Os requisitos técnicos mudam ao longo do tempo porque desenvolvedores atualizam codecs de vídeo, recursos de segurança e compatibilidade com novos televisores. Por isso, um procedimento que funcionava anos atrás pode não ser mais válido para o seu aparelho atual.",
-          "Sempre consulte as instruções oficiais do aplicativo ou peça orientação ao suporte técnico informando o modelo do seu dispositivo antes de realizar qualquer instalação ou recarga."
-        ],
-        "links": [
-          {
-            "label": "UNITV: conheça o serviço, seus recursos e como funciona",
-            "href": "/blog/como-funciona-unitv"
-          },
-          {
-            "label": "O que avaliar antes de contratar um serviço IPTV",
-            "href": "/blog/como-escolher-servico-iptv"
-          }
-        ]
+        "question": "Posso testar a TV ligada antes de levar na Leandro TV?",
+        "answer": "Sim. Todas as unidades ficam disponíveis para teste completo na retirada ou são enviadas em vídeo real ao vivo pelo WhatsApp antes do fechamento."
       }
     ],
     "relatedSlugs": [
-      "como-funciona-unitv",
-      "dicas-experiencia-streaming",
-      "duvidas-frequentes-unitv"
+      "vantagens-comprar-tv-seminova-com-garantia",
+      "diferenca-led-4k-qled-na-tv-usada"
     ]
   },
   {
-    "slug": "como-escolher-servico-iptv",
+    "slug": "vantagens-comprar-tv-seminova-com-garantia",
     "status": "published",
     "noindex": false,
     "redirectTo": null,
-    "title": "O que avaliar antes de contratar um serviço IPTV",
-    "seoTitle": "O que avaliar antes de contratar um serviço IPTV | Guia Completo",
-    "metaDescription": "Saiba como avaliar planos, compatibilidade, suporte, segurança digital e autorização de distribuição de conteúdo antes de contratar qualquer serviço IPTV.",
-    "excerpt": "Critérios essenciais para comparar serviços IPTV com segurança: transparência de planos, suporte real, compatibilidade, proteção de dados e regularidade do conteúdo.",
-    "category": "Guia de Escolha",
-    "publishedAt": "2026-12-08",
-    "updatedAt": null,
-    "readingTimeMinutes": 6,
-    "coverImageWebp480": "/assets/blog/como-escolher-servico-iptv-480.webp?v=2",
-    "coverImageWebp960": "/assets/blog/como-escolher-servico-iptv-960.webp?v=2",
-    "coverImageJpg": "/assets/aistudio/03_o_que_avaliar_antes_de_contratar_8c4cb7c3.png",
-    "coverImageWidth": 748,
-    "coverImageHeight": 326,
-    "coverImageAlt": "Banner LeandroTV+: O que avaliar antes de contratar um serviço IPTV, com checklist de transparência, suporte, compatibilidade e segurança",
-    "intro": "Escolher um serviço de IPTV exige ir muito além do preço anunciado. Antes de contratar, o consumidor deve avaliar seis pilares fundamentais: clareza dos planos, compatibilidade com seus aparelhos, qualidade do suporte técnico, estabilidade real durante testes, segurança digital e autorização para distribuição dos conteúdos oferecidos.",
-    "sections": [
-      {
-        "id": "autorizacao-e-conformidade",
-        "heading": "Autorização de distribuição de conteúdo e conformidade legal",
-        "paragraphs": [
-          "Um ponto frequentemente ignorado na hora da pesquisa é a regularidade dos direitos de transmissão. A tecnologia IPTV, por si só, é apenas um método de entrega de vídeo pela internet — o mesmo princípio utilizado por diversas operadoras e plataformas de streaming.",
-          "Porém, cada serviço é responsável por possuir autorização para distribuir os canais, filmes, séries e eventos esportivos que anuncia. Antes de assinar qualquer plataforma, pesquise sobre o fornecedor, verifique os termos de uso e prefira soluções transparentes quanto à origem e à autorização do conteúdo, em conformidade com a legislação brasileira e as regras de direitos autorais."
-        ]
-      },
-      {
-        "id": "planos-e-condicoes",
-        "heading": "Transparência de planos, preços e condições comerciais",
-        "paragraphs": [
-          "Desconfie de ofertas vagas ou que escondem o valor real até o momento do pagamento. Uma oferta clara deve informar, desde o início:"
-        ],
-        "bullets": [
-          "Valor exato de cada período (mensal, trimestral, semestral ou anual) e se existe diferença entre o primeiro pagamento e a renovação.",
-          "Quantidade de telas ou dispositivos simultâneos permitidos na mesma conta.",
-          "Existência ou ausência de fidelidade, renovação automática ou taxas extras.",
-          "Formas de pagamento aceitas e prazo previsto para liberação do acesso após a confirmação.",
-          "Política de cancelamento, reembolso ou suporte em caso de indisponibilidade prolongada."
-        ]
-      },
-      {
-        "id": "suporte-e-atendimento",
-        "heading": "Qualidade do suporte e canais de atendimento",
-        "paragraphs": [
-          "Mesmo em aplicativos bem desenvolvidos, dúvidas acontecem: troca de aparelho, redefinição de senha, atualização do aplicativo ou ajustes de áudio e legenda. Antes de fechar um plano mais longo, observe como o atendimento responde às suas perguntas iniciais.",
-          "Verifique se há um canal ativo de comunicação, se as respostas são claras e objetivas e se existem horários informados de suporte. Atendimento que só aparece para vender e não explica requisitos técnicos básicos costuma ser um sinal de alerta."
-        ]
-      },
-      {
-        "id": "compatibilidade-e-teste",
-        "heading": "Compatibilidade técnica e teste na sua própria rede",
-        "paragraphs": [
-          "A experiência de uso varia muito de uma casa para outra. Um serviço pode abrir rapidamente em uma rede cabeada e apresentar oscilações em um televisor distante do roteador. Por isso, confirmar se o aplicativo tem suporte oficial para o seu aparelho e avaliar o funcionamento em um teste prévio faz toda a diferença.",
-          "Durante a avaliação, observe o tempo de carregamento dos menus, a facilidade de uso com o controle remoto, a sincronia entre áudio e vídeo e a estabilidade da reprodução nos horários em que você realmente costuma assistir TV."
-        ],
-        "links": [
-          {
-            "label": "Como verificar a compatibilidade de aplicativos IPTV com seu dispositivo",
-            "href": "/blog/compatibilidade-aplicativos-iptv"
-          }
-        ]
-      },
-      {
-        "id": "seguranca-digital",
-        "heading": "Segurança digital e proteção dos seus dados",
-        "paragraphs": [
-          "Ao instalar qualquer aplicativo de vídeo ou realizar uma assinatura online, adote cuidados simples de privacidade e segurança:"
-        ],
-        "bullets": [
-          "Evite fornecer senhas pessoais que você já usa em e-mails, redes sociais ou aplicativos bancários.",
-          "Verifique o destinatário e os dados da cobrança antes de confirmar transferências via Pix ou cartão.",
-          "Não conceda permissões desnecessárias ao aplicativo no celular, como acesso a contatos, SMS ou localização, quando não houver justificativa técnica.",
-          "Baixe instaladores apenas a partir de lojas oficiais ou canais confiáveis indicados diretamente pela documentação do serviço."
-        ],
-        "note": "Começar por um plano de menor duração permite validar suporte, estabilidade e praticidade no dia a dia antes de assumir um período maior.",
-        "links": [
-          {
-            "label": "UNITV: conheça o serviço, seus recursos e como funciona",
-            "href": "/blog/como-funciona-unitv"
-          },
-          {
-            "label": "Consultar os planos apresentados na Leandro TV+",
-            "href": "/#planos"
-          }
-        ]
-      }
-    ],
-    "relatedSlugs": [
-      "como-funciona-unitv",
-      "compatibilidade-aplicativos-iptv",
-      "dicas-experiencia-streaming"
-    ]
-  },
-  {
-    "slug": "duvidas-frequentes-unitv",
-    "status": "published",
-    "noindex": false,
-    "redirectTo": null,
-    "title": "Dúvidas frequentes sobre UNITV: orientações para novos usuários",
-    "seoTitle": "Dúvidas frequentes sobre UNITV: guia para novos usuários",
-    "metaDescription": "Respostas objetivas às principais dúvidas de quem está conhecendo o UNITV: acesso, compatibilidade, planos, internet recomendada e suporte oficial.",
-    "excerpt": "Respostas claras e sem rodeios sobre acesso, aparelhos compatíveis, velocidade de internet, recargas e onde obter orientação ao começar a usar o UNITV.",
-    "category": "Perguntas Frequentes",
-    "publishedAt": "2026-12-08",
-    "updatedAt": null,
+    "title": "Vale a pena comprar TV seminova com garantia em vez de uma nova básica?",
+    "seoTitle": "Vale a pena comprar TV seminova com garantia? Compare | Leandro TV",
+    "metaDescription": "Entenda quando escolher uma Smart TV usada ou seminova revisada vale mais a pena do que comprar um modelo novo de entrada, e como economizar com segurança.",
+    "excerpt": "Compare custo-benefício, qualidade de painel e durabilidade entre TVs seminovas revisadas de linhas intermediárias e modelos novos de entrada.",
+    "category": "Custo-Benefício",
+    "publishedAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
     "readingTimeMinutes": 5,
-    "coverImageWebp480": "/assets/blog/duvidas-frequentes-unitv-480.webp?v=2",
-    "coverImageWebp960": "/assets/blog/duvidas-frequentes-unitv-960.webp?v=2",
-    "coverImageJpg": "/assets/aistudio/04_duvidas_frequentes_UNITV_f7b27c57.png",
-    "coverImageWidth": 752,
-    "coverImageHeight": 328,
-    "coverImageAlt": "Banner LeandroTV+: Dúvidas frequentes sobre UniTV — orientações para novos usuários",
-    "intro": "Quem está começando a usar o UNITV geralmente tem as mesmas perguntas sobre acesso, aparelhos compatíveis, renovação de planos e suporte técnico. Reunimos abaixo as dúvidas mais comuns com respostas diretas e orientações seguras para novos usuários.",
+    "coverImageWebp480": "/assets/blog/vantagens-comprar-tv-seminova-com-garantia-480.webp",
+    "coverImageWebp960": "/assets/blog/vantagens-comprar-tv-seminova-com-garantia-960.webp",
+    "coverImageJpg": "/assets/blog/vantagens-comprar-tv-seminova-com-garantia.jpg",
+    "coverImageWidth": 960,
+    "coverImageHeight": 540,
+    "coverImageAlt": "Smart TV seminova 4K revisada instalada em sala moderna acima de rack de madeira",
+    "intro": "Ao pesquisar uma televisão para a sala, quarto ou imóvel alugado, muita gente compara uma TV nova básica com uma seminova de categoria superior pelo mesmo orçamento. Entender essa diferença ajuda você a levar mais tela e mais durabilidade gastando menos.",
     "sections": [
       {
-        "id": "acesso-e-teste",
-        "heading": "Acesso, conta e teste inicial",
+        "id": "mais-polegadas-pelo-mesmo-orcamento",
+        "heading": "Mais polegadas e melhor acabamento pelo mesmo valor",
         "paragraphs": [
-          "Entender como funciona o primeiro contato ajuda a evitar erros de cadastro ou instalação de versões incorretas."
-        ],
-        "subsections": [
-          {
-            "heading": "Como funciona o acesso ao aplicativo UNITV?",
-            "paragraphs": [
-              "Após instalar a versão compatível com o seu dispositivo, o acesso é liberado por meio de login e senha ou código de recarga vinculado ao período contratado. Para evitar falhas, siga sempre o procedimento fornecido pelo suporte ou pela documentação oficial do aplicativo."
-            ]
-          },
-          {
-            "heading": "É possível testar antes de contratar um plano?",
-            "paragraphs": [
-              "Na Leandro TV+, você pode solicitar informações sobre o teste gratuito diretamente pelo WhatsApp antes de escolher um plano. O teste é útil para verificar na prática a compatibilidade do seu aparelho, a facilidade de navegação e a estabilidade na sua internet."
-            ]
-          },
-          {
-            "heading": "Esqueci minha senha ou troquei de aparelho. O que devo fazer?",
-            "paragraphs": [
-              "Não compartilhe seus dados em grupos públicos nem tente ferramentas de terceiros para recuperar contas. Utilize a opção de recuperação disponível no próprio aplicativo, quando existente, ou acione o canal de suporte onde a recarga foi adquirida informando os dados básicos da sua contratação."
-            ]
-          }
+          "Com o preço de uma TV nova de 32 ou 43 polegadas de linha de entrada, frequentemente é possível adquirir uma TV seminova de 50 polegadas 4K de marcas consolidadas como Samsung, LG ou TCL.",
+          "Além do tamanho maior, séries intermediárias seminovas costumam trazer moldura mais fina, melhor qualidade de áudio e mais entradas HDMI."
         ]
       },
       {
-        "id": "compatibilidade-duvidas",
-        "heading": "Dispositivos e compatibilidade",
+        "id": "economia-para-casa-e-negocios",
+        "heading": "Economia prática para quartos, escritórios e apartamentos",
         "paragraphs": [
-          "A instalação depende do sistema operacional de cada equipamento. Em caso de dúvida sobre o modelo exato da TV, consulte o menu de configurações do aparelho."
+          "Quem está mobiliando apartamento, quarto de hóspedes, clínica ou sala de espera busca um aparelho confiável e limpo sem comprometer o orçamento.",
+          "Uma TV revisada com controle original e garantia de 90 dias entrega exatamente essa tranquilidade imediata, com economia que varia de 30% a 45% sobre o valor de vitrine."
         ],
-        "subsections": [
-          {
-            "heading": "Em quais aparelhos o UNITV costuma ser utilizado?",
-            "paragraphs": [
-              "O uso mais comum ocorre em TV Box Android, Amazon Fire TV Stick, Chromecast com Google TV, Smart TVs com Android TV ou Google TV, celulares e tablets Android. Para computadores ou televisores com outros sistemas, confirme a compatibilidade atual antes de instalar."
-            ]
-          },
-          {
-            "heading": "Funciona diretamente em Smart TV Samsung, LG ou Roku?",
-            "paragraphs": [
-              "Esses televisores utilizam sistemas operacionais fechados (Tizen, webOS e Roku OS), diferentes do Android TV. Por isso, a disponibilidade direta na loja varia conforme o modelo e o aplicativo. Confirme sempre com o suporte a opção compatível recomendada para a sua TV ou se é preferível utilizar um dispositivo externo conectado ao HDMI."
-            ]
-          }
+        "bullets": [
+          "Economia média de R$ 400 a R$ 1.000 dependendo da polegada.",
+          "Aparelho já conferido em bancada contra falhas ocultas de fonte e LED.",
+          "Retirada rápida sem esperar semanas por frete de transportadora."
         ],
+        "ctaLabel": "Ver opções disponíveis no WhatsApp",
         "links": [
           {
-            "label": "Guia completo de compatibilidade de aplicativos IPTV",
-            "href": "/blog/compatibilidade-aplicativos-iptv"
-          }
-        ]
-      },
-      {
-        "id": "planos-e-recargas",
-        "heading": "Planos, recargas e fidelidade",
-        "paragraphs": [
-          "Os detalhes de preço e vigência devem ser sempre conferidos no momento da contratação, pois condições comerciais podem ser atualizadas ao longo do tempo."
-        ],
-        "subsections": [
-          {
-            "heading": "Qual a diferença entre os planos mensal, trimestral, semestral e anual?",
-            "paragraphs": [
-              "A diferença está no prazo de vigência do acesso e no custo proporcional por mês. Na Leandro TV+, todos os planos listados dão acesso para 1 tela durante o período escolhido (30, 90, 180 ou 365 dias), sem contrato de fidelidade."
-            ]
+            "label": "Como testar uma TV usada antes de comprar",
+            "href": "/blog/como-testar-tv-usada-antes-de-comprar"
           },
           {
-            "heading": "O que acontece quando o prazo da recarga termina?",
-            "paragraphs": [
-              "No modelo pré-pago sem fidelidade, o acesso fica suspenso ao término do período contratado até que o usuário opte por fazer uma nova recarga. Não há multa caso você decida não renovar."
-            ]
-          }
-        ],
-        "links": [
-          {
-            "label": "Ver os valores atuais dos planos UNITV",
-            "href": "/#planos"
-          }
-        ]
-      },
-      {
-        "id": "internet-e-suporte",
-        "heading": "Conexão de internet, controle parental e suporte",
-        "paragraphs": [
-          "Boa parte das dúvidas após o primeiro acesso está ligada à rede doméstica ou a ajustes simples dentro do menu do aplicativo."
-        ],
-        "subsections": [
-          {
-            "heading": "Qual velocidade de internet é recomendada?",
-            "paragraphs": [
-              "Como referência geral, uma conexão estável a partir de 15 Mbps atende resoluções padrão e HD, enquanto transmissões em 4K costumam exigir a partir de 25 a 30 Mbps dedicados ao aparelho. Mais importante que a velocidade máxima é a estabilidade da rede, principalmente quando vários celulares e computadores estão conectados ao mesmo tempo."
-            ]
-          },
-          {
-            "heading": "Existe bloqueio para conteúdo adulto?",
-            "paragraphs": [
-              "Sim, o aplicativo oferece controle parental protegido por senha (PIN) para restringir o acesso a categorias específicas. Consulte as configurações do próprio app ou peça orientação ao suporte para definir e guardar o seu código com segurança."
-            ]
-          },
-          {
-            "heading": "Onde pedir ajuda se o aplicativo apresentar erro?",
-            "paragraphs": [
-              "Antes de desinstalar tudo, teste reiniciar o roteador e o aparelho de TV e confira se o aplicativo está na versão mais recente. Persistindo a dúvida, procure o atendimento oficial pelo WhatsApp informado no site ou a documentação oficial do aplicativo."
-            ]
-          }
-        ],
-        "links": [
-          {
-            "label": "Boas práticas para melhorar a experiência com aplicativos de streaming",
-            "href": "/blog/dicas-experiencia-streaming"
-          },
-          {
-            "label": "Ir para a seção de perguntas frequentes da página inicial",
-            "href": "/#faq"
+            "label": "LED, 4K UHD ou QLED: qual escolher na hora de comprar usada?",
+            "href": "/blog/diferenca-led-4k-qled-na-tv-usada"
           }
         ]
       }
     ],
     "faqSchema": [
       {
-        "question": "Como funciona o acesso ao aplicativo UNITV?",
-        "answer": "Após instalar a versão compatível com o seu dispositivo, o acesso é liberado por meio de login e senha ou código de recarga vinculado ao período contratado. Siga sempre o procedimento fornecido pelo suporte ou pela documentação oficial do aplicativo."
-      },
-      {
-        "question": "Em quais aparelhos o UNITV costuma ser utilizado?",
-        "answer": "O uso mais comum ocorre em TV Box Android, Amazon Fire TV Stick, Chromecast com Google TV, Smart TVs com Android TV ou Google TV, celulares e tablets Android. Para computadores ou TVs com sistemas fechados, confirme a compatibilidade atual antes de instalar."
-      },
-      {
-        "question": "Funciona diretamente em Smart TV Samsung, LG ou Roku?",
-        "answer": "Esses televisores utilizam sistemas operacionais fechados (Tizen, webOS e Roku OS), diferentes do Android TV. Confirme com o suporte a opção compatível recomendada para o modelo da sua TV ou o uso de um dispositivo externo via HDMI."
-      },
-      {
-        "question": "O que acontece quando o prazo da recarga UNITV termina?",
-        "answer": "No modelo pré-pago sem fidelidade, o acesso fica suspenso ao término do período contratado até que o usuário opte por realizar uma nova recarga, sem multa caso decida não renovar."
-      },
-      {
-        "question": "Qual velocidade de internet é recomendada?",
-        "answer": "Como referência geral, uma conexão estável a partir de 15 Mbps atende resoluções padrão e HD, enquanto transmissões em 4K costumam exigir a partir de 25 a 30 Mbps, priorizando sempre a estabilidade da rede doméstica."
+        "question": "Qual o prazo de garantia das TVs seminovas da Leandro TV?",
+        "answer": "Todas as TVs usadas e seminovas saem da loja com garantia escrita de 90 dias após revisão técnica completa de bancada."
       }
     ],
     "relatedSlugs": [
-      "como-funciona-unitv",
-      "compatibilidade-aplicativos-iptv",
-      "dicas-experiencia-streaming"
+      "como-testar-tv-usada-antes-de-comprar",
+      "diferenca-led-4k-qled-na-tv-usada"
     ]
   },
   {
-    "slug": "dicas-experiencia-streaming",
+    "slug": "diferenca-led-4k-qled-na-tv-usada",
     "status": "published",
     "noindex": false,
     "redirectTo": null,
-    "title": "Boas práticas para melhorar a experiência com aplicativos de streaming",
-    "seoTitle": "Como melhorar a experiência com aplicativos de streaming e IPTV",
-    "metaDescription": "Dicas práticas para melhorar a estabilidade de aplicativos de streaming e IPTV: ajuste de Wi-Fi, cabo de rede, atualizações, cache e segurança básica.",
-    "excerpt": "Ajustes simples na sua rede Wi-Fi, no aparelho e na manutenção do aplicativo que ajudam a reduzir travamentos e deixar a reprodução de vídeo mais estável.",
-    "category": "Boas Práticas",
-    "publishedAt": "2026-12-08",
-    "updatedAt": null,
+    "title": "LED, Full HD, 4K UHD ou QLED: qual TV usada escolher para cada ambiente",
+    "seoTitle": "TV usada LED, 4K UHD ou QLED: qual escolher | Leandro TV",
+    "metaDescription": "Compare painéis LED, Full HD, 4K UHD e QLED ao comprar sua televisão usada ou seminova e acerte na polegada ideal para sala, quarto ou console.",
+    "excerpt": "Descubra as diferenças reais de imagem, contraste e distância ideal entre TVs de 32, 43, 50 e 55 polegadas antes de reservar a sua.",
+    "category": "Comparativo Técnico",
+    "publishedAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
     "readingTimeMinutes": 5,
-    "coverImageWebp480": "/assets/blog/dicas-experiencia-streaming-480.webp?v=2",
-    "coverImageWebp960": "/assets/blog/dicas-experiencia-streaming-960.webp?v=2",
-    "coverImageJpg": "/assets/aistudio/05_boas_praticas_streaming_618953a9.png",
-    "coverImageWidth": 748,
-    "coverImageHeight": 269,
-    "coverImageAlt": "Banner LeandroTV+: Boas práticas para melhorar a experiência com aplicativos de streaming, com Smart TV e ícone de Wi-Fi",
-    "intro": "A maioria das pausas para carregamento (buffering) em aplicativos de streaming e IPTV não vem da falta de velocidade contratada, mas de instabilidade no Wi-Fi, interferências na rede doméstica ou aplicativos desatualizados. Com alguns cuidados simples no roteador e no dispositivo, é possível melhorar a fluidez da imagem e do som sem trocar de plano de internet.",
-    "sections": [
-      {
-        "id": "cabo-ou-wifi",
-        "heading": "Priorize o cabo de rede ou configure bem o Wi-Fi",
-        "paragraphs": [
-          "Sempre que a Smart TV ou o TV Box estiver próximo ao roteador, conectar via cabo Ethernet (RJ45) tende a oferecer a conexão mais estável, pois elimina quedas causadas por paredes, móveis e redes vizinhas.",
-          "Quando o cabo não for viável, preste atenção às duas faixas mais comuns de Wi-Fi:"
-        ],
-        "bullets": [
-          "Rede 5 GHz: oferece maior velocidade e menos interferência, sendo indicada quando o aparelho está no mesmo cômodo ou bem próximo ao roteador.",
-          "Rede 2,4 GHz: tem alcance maior atravessando paredes, mas sofre mais interferência de outros equipamentos e redes de apartamentos vizinhos.",
-          "Posicionamento do roteador: evite deixá-lo dentro de gavetas, atrás da televisão ou perto de micro-ondas e telefones sem fio. Um local elevado e central costuma distribuir melhor o sinal."
-        ]
-      },
-      {
-        "id": "estabilidade-e-uso-simultaneo",
-        "heading": "Observe o uso simultâneo da rede nos horários de pico",
-        "paragraphs": [
-          "Mesmo em conexões rápidas, downloads pesados de jogos, backups automáticos na nuvem e várias transmissões em 4K rodando ao mesmo tempo disputam banda e aumentam a latência. Se notar engasgos durante um evento ao vivo, pause downloads grandes em outros dispositivos ou reduza temporariamente a resolução de vídeo para Full HD ou HD."
-        ],
-        "subsections": [
-          {
-            "heading": "Reinicialização periódica ajuda?",
-            "paragraphs": [
-              "Reiniciar o modem, o roteador e a TV Box ocasionalmente (desligando da tomada por cerca de 30 segundos) limpa sessões travadas e libera memória temporária. É um teste rápido e seguro antes de alterar configurações avançadas."
-            ]
-          }
-        ]
-      },
-      {
-        "id": "atualizacao-e-armazenamento",
-        "heading": "Mantenha o aplicativo e o aparelho atualizados",
-        "paragraphs": [
-          "Atualizações de software corrigem falhas de reprodução, melhoram a compatibilidade com codecs de vídeo e aplicam correções de segurança. Sempre verifique:"
-        ],
-        "bullets": [
-          "Se o sistema operacional da Smart TV, TV Box ou celular possui atualização oficial disponível.",
-          "Se o aplicativo de streaming está na versão mais recente indicada pelo canal oficial.",
-          "Se existe espaço interno livre suficiente no aparelho. Memória quase cheia prejudica o carregamento de capas, legendas e buffer temporário.",
-          "Feche aplicativos pesados em segundo plano e limpe o cache apenas quando perceber lentidão persistente (evitando apagar os dados de login sem anotá-los antes)."
-        ]
-      },
-      {
-        "id": "compatibilidade-de-imagem",
-        "heading": "Ajuste a resolução de acordo com a sua tela e conexão",
-        "paragraphs": [
-          "Selecionar 4K em uma televisão que exibe apenas HD ou em uma conexão com sinal fraco aumenta o consumo de dados sem trazer ganho real de qualidade. Ajustar a resolução para o padrão real da tela e da rede evita travamentos desnecessários e reduz o aquecimento de dispositivos mais simples."
-        ],
-        "links": [
-          {
-            "label": "Como verificar a compatibilidade de aplicativos IPTV com seu dispositivo",
-            "href": "/blog/compatibilidade-aplicativos-iptv"
-          }
-        ]
-      },
-      {
-        "id": "seguranca-basica",
-        "heading": "Cuidados básicos de segurança na rede e no aparelho",
-        "paragraphs": [
-          "Uma boa experiência de streaming também depende de manter seus dispositivos protegidos:"
-        ],
-        "bullets": [
-          "Altere a senha padrão do roteador Wi-Fi e utilize criptografia atual (como WPA2 ou WPA3).",
-          "Use senhas únicas para cada serviço e ative o controle parental caso crianças utilizem a mesma TV.",
-          "Evite instalar aplicativos desconhecidos que prometem acelerar a internet ou liberar funções extras; muitos apenas exibem anúncios ou consomem memória.",
-          "Em caso de dúvida técnica persistente, consulte o suporte do seu provedor de internet ou do serviço de streaming utilizado."
-        ],
-        "note": "Se apenas um aplicativo apresentar lentidão enquanto outros funcionam normalmente em alta definição, o problema pode ser local do app ou temporário do servidor — aguarde alguns minutos e consulte o suporte antes de redefinir seu aparelho de fábrica.",
-        "links": [
-          {
-            "label": "Dúvidas frequentes sobre UNITV: orientações para novos usuários",
-            "href": "/blog/duvidas-frequentes-unitv"
-          },
-          {
-            "label": "O que avaliar antes de contratar um serviço IPTV",
-            "href": "/blog/como-escolher-servico-iptv"
-          }
-        ]
-      }
-    ],
-    "relatedSlugs": [
-      "compatibilidade-aplicativos-iptv",
-      "duvidas-frequentes-unitv",
-      "como-funciona-unitv"
-    ]
-  },
-  {
-    "slug": "como-instalar-iptv",
-    "status": "published",
-    "noindex": false,
-    "redirectTo": null,
-    "title": "Como instalar IPTV: o passo a passo para qualquer aparelho",
-    "seoTitle": "Como Instalar IPTV: Passo a Passo para Smart TV, TV Box e Celular",
-    "metaDescription": "Aprenda como instalar IPTV na Smart TV, TV Box, Android, iPhone e computador. Confira o passo a passo e solicite seu teste pelo WhatsApp!",
-    "excerpt": "Guia completo com o passo a passo para instalar e configurar IPTV em Smart TV, TV Box, Android TV, celular Android, iPhone, iPad e computador.",
-    "category": "Tutoriais e Instalação",
-    "publishedAt": "2026-12-09",
-    "updatedAt": null,
-    "readingTimeMinutes": 6,
-    "coverImageWebp480": "/assets/blog/como-instalar-iptv-480.webp",
-    "coverImageWebp960": "/assets/blog/como-instalar-iptv-960.webp",
-    "coverImageJpg": "/assets/aistudio/Como_Instalar_IPTV_em_Qualquer_Aparelho_ab540ca4.png",
+    "coverImageWebp480": "/assets/blog/diferenca-led-4k-qled-na-tv-usada-480.webp",
+    "coverImageWebp960": "/assets/blog/diferenca-led-4k-qled-na-tv-usada-960.webp",
+    "coverImageJpg": "/assets/blog/diferenca-led-4k-qled-na-tv-usada.jpg",
     "coverImageWidth": 960,
     "coverImageHeight": 540,
-    "coverImageAlt": "Como instalar IPTV na Smart TV, TV Box, celular e computador - Guia completo.",
-    "intro": "Você quer assistir a filmes, séries, canais e outros conteúdos pela sua televisão, mas ainda não sabe como instalar IPTV? Não se preocupe! Neste guia, vamos explicar como funciona a instalação, quais aparelhos são compatíveis e como começar a utilizar um serviço de IPTV. Atualmente, existem diferentes maneiras de assistir a conteúdos pela internet, seja em uma Smart TV, TV Box, celular ou computador — e o processo pode variar de acordo com o aparelho e o aplicativo utilizado.",
+    "coverImageAlt": "Smart TV QLED 55 polegadas 4K seminova em destaque sobre pedestal de estúdio",
+    "intro": "Na hora de escolher uma TV seminova, não basta olhar apenas o preço. A combinação entre polegada, resolução e tecnologia de painel faz toda a diferença entre uma imagem cansativa em quartos pequenos e um cinema equilibrado na sala.",
     "sections": [
       {
-        "id": "o-que-e-iptv-e-como-funciona",
-        "heading": "O que é IPTV e como funciona?",
+        "id": "tamanhos-ideais-por-ambiente",
+        "heading": "Qual polegada combina com a distância do seu sofá ou cama",
         "paragraphs": [
-          "IPTV é uma tecnologia que permite transmitir conteúdos de televisão por meio de uma conexão com a internet.",
-          "Diferentemente da televisão tradicional, que utiliza antenas ou sistemas específicos de transmissão, o IPTV utiliza a rede de internet para entregar os conteúdos em dispositivos compatíveis.",
-          "Para utilizar esse tipo de serviço, normalmente você precisa de:"
+          "Medir a distância entre o painel e o ponto onde você assiste evita comprar uma tela pequena demais para a sala ou exagerada para um quarto estreito."
         ],
         "bullets": [
-          "Uma conexão estável com a internet.",
-          "Um aparelho compatível.",
-          "Um aplicativo ou plataforma de reprodução.",
-          "Um serviço com autorização para distribuir os conteúdos."
+          "32 polegadas (HD ou Full HD): ideal para cozinhas, recepções e quartos com distância de 1,3 m a 1,8 m.",
+          "43 polegadas (Full HD ou 4K): tamanho versátil para quartos maiores, home offices e salas compactas entre 1,8 m e 2,3 m.",
+          "50 e 55 polegadas (4K UHD ou QLED): perfeitas para salas de estar entre 2,2 m e 3,2 m com excelente imersão."
         ]
       },
       {
-        "id": "aparelhos-compativeis-com-iptv",
-        "heading": "Quais aparelhos são compatíveis com IPTV?",
+        "id": "led-4k-vs-qled",
+        "heading": "Diferença prática entre LED comum, Crystal 4K e QLED",
         "paragraphs": [
-          "Uma das vantagens dessa tecnologia é a possibilidade de utilização em diferentes dispositivos. Veja alguns exemplos e o passo a passo geral para instalar e configurar:"
+          "As TVs LED tradicionais em HD ou Full HD atendem muito bem quem busca praticidade e economia para TV aberta ou quartos.",
+          "Já os modelos 4K UHD entregam quatro vezes mais definição do que o Full HD, com textos e contornos mais nítidos acima de 43 polegadas. As linhas QLED adicionam camada de pontos quânticos, alcançando brilho mais alto e cores mais vivas mesmo em salas bem iluminadas durante o dia."
         ],
-        "subsections": [
-          {
-            "heading": "1. Smart TV",
-            "paragraphs": [
-              "As Smart TVs permitem utilizar aplicativos compatíveis diretamente na televisão, sem necessariamente precisar de outro equipamento.",
-              "O procedimento geral é: 1) Conecte sua Smart TV à internet; 2) Acesse a loja oficial de aplicativos da televisão; 3) Procure um aplicativo de reprodução compatível; 4) Instale o aplicativo; 5) Siga as orientações do fornecedor para configurar o serviço.",
-              "A disponibilidade dos aplicativos depende da marca e do sistema operacional da televisão."
-            ]
-          },
-          {
-            "heading": "2. TV Box e Android TV",
-            "paragraphs": [
-              "As TV Boxes e os aparelhos Android TV são alternativas para televisores que precisam de recursos adicionais de conectividade e aplicativos.",
-              "Passo a passo: 1) Conecte o aparelho à televisão; 2) Configure a conexão com a internet; 3) Acesse a loja de aplicativos oficial; 4) Procure um reprodutor compatível; 5) Instale e siga as instruções de configuração."
-            ]
-          },
-          {
-            "heading": "3. Celular Android",
-            "paragraphs": [
-              "Também é possível utilizar aplicativos compatíveis em smartphones Android.",
-              "Para começar: 1) Abra a Google Play Store; 2) Pesquise um aplicativo de reprodução compatível; 3) Confira as informações e permissões do aplicativo; 4) Instale o aplicativo; 5) Utilize as informações fornecidas pelo serviço contratado para realizar a configuração."
-            ]
-          },
-          {
-            "heading": "4. iPhone e iPad",
-            "paragraphs": [
-              "Usuários de dispositivos Apple também podem encontrar aplicativos compatíveis.",
-              "O procedimento é simples: 1) Abra a App Store; 2) Pesquise aplicativos de reprodução compatíveis; 3) Confira a compatibilidade com sua versão do iOS; 4) Instale o aplicativo escolhido; 5) Siga as orientações de configuração do serviço."
-            ]
-          },
-          {
-            "heading": "5. Computador e notebook",
-            "paragraphs": [
-              "Em computadores, a utilização depende da plataforma e do reprodutor compatível. Verifique se o serviço escolhido oferece suporte para Windows, macOS ou reprodução pelo navegador."
-            ]
-          }
-        ],
+        "note": "Ainda em dúvida entre dois tamanhos? Envie a largura do seu rack ou painel no WhatsApp da Leandro TV e ajudamos a escolher o encaixe certo.",
+        "ctaLabel": "Tirar dúvida de modelo no WhatsApp",
         "links": [
           {
-            "label": "Como verificar a compatibilidade de aplicativos IPTV com seu dispositivo",
-            "href": "/blog/compatibilidade-aplicativos-iptv"
-          }
-        ]
-      },
-      {
-        "id": "qual-internet-necessaria-para-iptv",
-        "heading": "Qual internet é necessária para assistir IPTV?",
-        "paragraphs": [
-          "Uma boa conexão é importante para proporcionar uma experiência mais estável. Alguns fatores que influenciam a reprodução são:"
-        ],
-        "bullets": [
-          "Velocidade da internet.",
-          "Estabilidade da conexão.",
-          "Qualidade do sinal Wi-Fi.",
-          "Capacidade do aparelho.",
-          "Qualidade e disponibilidade da transmissão."
-        ],
-        "note": "Sempre que possível, utilize uma conexão estável (cabo de rede ou Wi-Fi 5 GHz próximo ao roteador) e mantenha seu dispositivo atualizado.",
-        "links": [
-          {
-            "label": "Boas práticas para melhorar a experiência com aplicativos de streaming",
-            "href": "/blog/dicas-experiencia-streaming"
-          }
-        ]
-      },
-      {
-        "id": "iptv-nao-funciona-o-que-conferir",
-        "heading": "IPTV não funciona? Veja o que conferir",
-        "paragraphs": [
-          "Se estiver enfrentando problemas durante a reprodução, confira alguns pontos essenciais:"
-        ],
-        "bullets": [
-          "1. Verifique a internet: teste se outros aplicativos estão funcionando normalmente.",
-          "2. Reinicie o aparelho: desligue e ligue novamente sua televisão ou dispositivo.",
-          "3. Atualize o aplicativo: confira se existe uma versão mais recente disponível.",
-          "4. Confira a configuração: verifique se as informações fornecidas pelo serviço estão corretas.",
-          "5. Procure suporte: caso o problema continue, entre em contato com o fornecedor."
-        ]
-      },
-      {
-        "id": "como-testar-iptv-antes-de-contratar",
-        "heading": "Como testar IPTV antes de contratar?",
-        "paragraphs": [
-          "Antes de escolher um serviço, é interessante conhecer seu funcionamento e verificar a compatibilidade com seu aparelho.",
-          "O teste, quando disponibilizado pelo fornecedor, permite conhecer a plataforma e avaliar a experiência de utilização antes de tomar uma decisão.",
-          "Na LeandroTV+, você pode entrar em contato pelo WhatsApp para consultar a disponibilidade de um teste e receber orientações."
-        ],
-        "subsections": [
-          {
-            "heading": "Como solicitar seu teste?",
-            "paragraphs": [
-              "1) Clique no botão de WhatsApp; 2) Informe qual aparelho você utiliza; 3) Solicite informações sobre o teste disponível; 4) Confira as condições e orientações de utilização."
-            ]
-          }
-        ],
-        "note": "Quer conhecer o serviço? Solicite seu teste pelo WhatsApp e descubra as opções disponíveis para seu aparelho."
-      },
-      {
-        "id": "perguntas-frequentes-instalacao-iptv",
-        "heading": "Perguntas frequentes sobre instalação de IPTV",
-        "paragraphs": [
-          "Tire as dúvidas mais comuns antes de instalar ou configurar o aplicativo no seu dispositivo:"
-        ],
-        "subsections": [
-          {
-            "heading": "Como instalar IPTV na Smart TV?",
-            "paragraphs": [
-              "Acesse a loja oficial de aplicativos da televisão, procure um reprodutor compatível, instale e siga as instruções de configuração do serviço."
-            ]
-          },
-          {
-            "heading": "Posso instalar IPTV em qualquer televisão?",
-            "paragraphs": [
-              "Não necessariamente. Televisores sem sistema Smart podem precisar de um dispositivo externo compatível, como uma TV Box."
-            ]
-          },
-          {
-            "heading": "IPTV funciona no celular?",
-            "paragraphs": [
-              "Sim. Existem aplicativos compatíveis com Android e iOS, dependendo do serviço utilizado."
-            ]
-          },
-          {
-            "heading": "Preciso de internet para utilizar IPTV?",
-            "paragraphs": [
-              "Sim. A tecnologia depende de uma conexão com a internet para transmitir os conteúdos."
-            ]
-          },
-          {
-            "heading": "É possível testar IPTV gratuitamente?",
-            "paragraphs": [
-              "Alguns fornecedores disponibilizam períodos de teste, conforme suas condições comerciais. Consulte a disponibilidade pelo WhatsApp."
-            ]
-          },
-          {
-            "heading": "Qual é o melhor aparelho para utilizar IPTV?",
-            "paragraphs": [
-              "Depende das suas necessidades. Smart TVs, dispositivos Android TV, TV Boxes e smartphones podem ser utilizados quando possuem compatibilidade com o serviço."
-            ]
-          }
-        ]
-      },
-      {
-        "id": "conclusao",
-        "heading": "Conclusão",
-        "paragraphs": [
-          "Instalar IPTV pode ser um processo simples quando você utiliza um aparelho compatível e segue as orientações corretas de configuração.",
-          "Seja na Smart TV, TV Box, celular ou computador, o primeiro passo é verificar a compatibilidade do dispositivo e escolher uma plataforma adequada. Quer saber mais e solicitar seu teste? Entre em contato com o LeandroTV+ pelo WhatsApp e consulte as opções disponíveis!"
-        ],
-        "links": [
-          {
-            "label": "O que avaliar antes de contratar um serviço IPTV",
-            "href": "/blog/como-escolher-servico-iptv"
-          },
-          {
-            "label": "Conferir os planos disponíveis na página inicial",
-            "href": "/#planos"
+            "label": "Checklist completo de como testar uma TV usada antes de comprar",
+            "href": "/blog/como-testar-tv-usada-antes-de-comprar"
           }
         ]
       }
     ],
     "faqSchema": [
       {
-        "question": "Como instalar IPTV na Smart TV?",
-        "answer": "Acesse a loja oficial de aplicativos da televisão, procure um reprodutor compatível, instale e siga as instruções de configuração do serviço."
-      },
-      {
-        "question": "Posso instalar IPTV em qualquer televisão?",
-        "answer": "Não necessariamente. Televisores sem sistema Smart podem precisar de um dispositivo externo compatível, como uma TV Box."
-      },
-      {
-        "question": "IPTV funciona no celular?",
-        "answer": "Sim. Existem aplicativos compatíveis com Android e iOS, dependendo do serviço utilizado."
-      },
-      {
-        "question": "Preciso de internet para utilizar IPTV?",
-        "answer": "Sim. A tecnologia depende de uma conexão com a internet para transmitir os conteúdos."
-      },
-      {
-        "question": "É possível testar IPTV gratuitamente?",
-        "answer": "Alguns fornecedores disponibilizam períodos de teste, conforme suas condições comerciais. Consulte a disponibilidade pelo WhatsApp."
-      },
-      {
-        "question": "Qual é o melhor aparelho para utilizar IPTV?",
-        "answer": "Depende das suas necessidades. Smart TVs, dispositivos Android TV, TV Boxes e smartphones podem ser utilizados quando possuem compatibilidade com o serviço."
+        "question": "Vale a pena pagar um pouco mais por uma TV seminova 4K acima de 43 polegadas?",
+        "answer": "Sim. A partir de 43 e 50 polegadas a diferença de nitidez da resolução 4K UHD sobre o HD tradicional é bem visível na distância normal de sala."
       }
     ],
     "relatedSlugs": [
-      "compatibilidade-aplicativos-iptv",
-      "como-escolher-servico-iptv",
-      "duvidas-frequentes-unitv"
-    ]
-  },
-  {
-    "slug": "quanto-custa-assinatura-iptv-2026",
-    "status": "published",
-    "noindex": false,
-    "redirectTo": null,
-    "title": "Quanto custa uma assinatura de IPTV em 2026? Preços, planos e o que avaliar",
-    "seoTitle": "Quanto Custa uma Assinatura de IPTV em 2026? Preços e Planos",
-    "metaDescription": "Descubra quanto custa uma assinatura de IPTV em 2026: faixas de preço mensal, trimestral, semestral e anual, o que muda no valor e como escolher com segurança.",
-    "excerpt": "Guia completo e atualizado de preços em 2026: veja quanto custa uma assinatura de IPTV por mês ou ano, compare períodos e entenda o que influencia o valor.",
-    "category": "Preços e Planos 2026",
-    "publishedAt": "2026-12-10",
-    "updatedAt": null,
-    "readingTimeMinutes": 7,
-    "coverImageWebp480": "/assets/blog/quanto-custa-assinatura-iptv-2026-480.webp",
-    "coverImageWebp960": "/assets/blog/quanto-custa-assinatura-iptv-2026-960.webp",
-    "coverImageJpg": "/assets/aistudio/Quanto_Custa_o_IPTV_em_2026__21b88fd3.png",
-    "coverImageWidth": 960,
-    "coverImageHeight": 540,
-    "coverImageAlt": "Banner LeandroTV+: Quanto custa uma assinatura de IPTV em 2026? Entenda os preços e o que avaliar antes de assinar",
-    "intro": "Em 2026, uma assinatura de IPTV no Brasil custa em média entre R$ 24 e R$ 45 por mês no plano individual, variando conforme a duração contratada (mensal, trimestral, semestral ou anual), a qualidade de imagem (HD, Full HD ou 4K), a infraestrutura de servidores e a quantidade de telas simultâneas. Nos planos UniTV da Leandro TV+, por exemplo, os valores começam em R$ 29,90 no plano mensal e chegam a cerca de R$ 24,15 por mês no ciclo anual.",
-    "sections": [
-      {
-        "id": "quanto-custa-iptv-2026-resumo",
-        "heading": "Quanto custa uma assinatura de IPTV em 2026 na prática?",
-        "paragraphs": [
-          "Quem pesquisa quanto custa uma assinatura de IPTV em 2026 encontra valores diferentes porque cada provedor trabalha com um formato de entrega, suporte e período de recarga. Em serviços estruturados para 1 tela simultânea, a faixa de mercado mais comum em 2026 fica entre R$ 24,15 e R$ 45,00 por mês.",
-          "Planos trimestrais, semestrais e anuais costumam oferecer desconto progressivo sobre a mensalidade avulsa. Na tabela atual da Leandro TV+ com o aplicativo oficial UniTV (1 tela, sem fidelidade), os valores praticados são:"
-        ],
-        "bullets": [
-          "Plano Mensal (30 dias): R$ 29,90 — ideal para conhecer a plataforma no dia a dia sem compromisso de longo prazo.",
-          "Plano Trimestral (90 dias): R$ 79,90 (equivalente a R$ 26,63 por mês) — economia imediata de R$ 9,80 em relação a três recargas mensais avulsas.",
-          "Plano Semestral (180 dias): R$ 159,90 (equivalente a R$ 26,65 por mês) — praticidade para 6 meses contínuos de acesso com suporte prioritário.",
-          "Plano Anual (365 dias): R$ 289,90 (equivalente a R$ 24,15 por mês) — maior desconto do ano, com economia total de R$ 68,90 comparado ao pagamento mês a mês."
-        ],
-        "note": "Os valores podem variar conforme promoções vigentes, quantidade de telas simultâneas e tipo de aplicativo utilizado. Sempre confirme o preço final e as condições antes de concluir o pagamento.",
-        "ctaLabel": "Consultar Valores Atualizados no WhatsApp",
-        "links": [
-          {
-            "label": "Ver a tabela oficial de planos UniTV na página inicial",
-            "href": "/#planos"
-          }
-        ]
-      },
-      {
-        "id": "comparativo-mensal-trimestral-anual",
-        "heading": "Comparativo de custos em 2026: Mensal vs. Trimestral vs. Semestral vs. Anual",
-        "paragraphs": [
-          "Entender o custo efetivo por mês ajuda a decidir qual período faz mais sentido para o seu orçamento e para o seu perfil de uso. Em vez de olhar apenas para o valor total da recarga, compare quanto você paga por cada 30 dias de acesso.",
-          "Veja como a escolha do ciclo altera o valor mensal ao longo de 2026:"
-        ],
-        "subsections": [
-          {
-            "heading": "Quando escolher o plano mensal (R$ 29,90)",
-            "paragraphs": [
-              "O plano mensal é indicado para quem está assinando pela primeira vez, quer validar a estabilidade na própria internet durante 30 dias completos ou prefere pagar mês a mês sem desembolsar um valor maior de uma única vez."
-            ]
-          },
-          {
-            "heading": "Quando vale a pena o plano trimestral ou semestral (R$ 79,90 e R$ 159,90)",
-            "paragraphs": [
-              "Os ciclos intermediários reduzem o valor equivalente por mês para cerca de R$ 26,63–R$ 26,65 e evitam a necessidade de renovar a recarga todo mês. São opções equilibradas para quem já testou o aplicativo e quer comodidade por 3 a 6 meses."
-            ]
-          },
-          {
-            "heading": "Quando o plano anual compensa mais (R$ 289,90)",
-            "paragraphs": [
-              "Para quem já utiliza o serviço regularmente na TV da sala ou na TV Box e quer o menor custo mensal possível (R$ 24,15/mês), o plano anual entrega o maior desconto por período e mantém o acesso ativo o ano inteiro com uma única recarga."
-            ]
-          }
-        ]
-      },
-      {
-        "id": "o-que-influencia-preco-iptv",
-        "heading": "O que influencia o preço de uma assinatura de IPTV em 2026?",
-        "paragraphs": [
-          "Nem toda assinatura de IPTV entrega a mesma experiência técnica. Em 2026, seis fatores explicam por que existem serviços na faixa de R$ 25–R$ 35 por mês enquanto opções mais simples ou muito mais caras apresentam diferenças importantes:"
-        ],
-        "bullets": [
-          "Infraestrutura de servidores e CDN anti-travamento: manter servidores estáveis para jogos ao vivo, finais de campeonato e horários de pico exige investimento contínuo em banda e roteamento.",
-          "Qualidade real de transmissão (HD, Full HD e 4K UHD): fluxos com maior taxa de bits e áudio sincronizado consomem mais recursos de servidor do que transmissões comprimidas de baixa resolução.",
-          "Atualização do aplicativo e guia de programação (EPG): aplicativos dedicados como o UniTV exigem manutenção constante para Smart TVs, TV Box, Fire TV Stick e celulares.",
-          "Quantidade de telas simultâneas: assinaturas para 1 tela têm valor menor; acessos extras para usar na sala e no quarto ao mesmo tempo alteram o preço final.",
-          "Atendimento e suporte técnico humano: contar com suporte ágil pelo WhatsApp para orientar a instalação e resolver dúvidas tem impacto direto na qualidade do serviço.",
-          "Regularidade e autorização de distribuição: serviços sérios operam com transparência sobre direitos de exibição, suporte e condições de uso."
-        ],
-        "links": [
-          {
-            "label": "Comprar IPTV: o que você precisa saber antes de contratar um serviço",
-            "href": "/blog/comprar-iptv"
-          }
-        ]
-      },
-      {
-        "id": "iptv-gratis-ou-muito-barato-riscos",
-        "heading": "IPTV grátis ou barato demais: por que desconfiar?",
-        "paragraphs": [
-          "Ao pesquisar quanto custa IPTV em 2026, é comum encontrar anúncios de listas gratuitas ou planos por R$ 5 a R$ 10 que prometem milhares de canais sem qualquer garantia. Na prática, esse tipo de oferta costuma sair caro em dor de cabeça e segurança.",
-          "Listas abertas encontradas em fóruns costumam cair em poucos dias, travam justamente durante partidas ao vivo ou estreias e não contam com suporte caso o aplicativo pare de abrir. Além disso, arquivos APK modificados de fontes desconhecidas podem expor a rede doméstica e dados pessoais a riscos desnecessários."
-        ],
-        "note": "Antes de assinar qualquer plano — principalmente ciclos trimestrais ou anuais — peça um teste prévio na sua própria TV ou TV Box e confira a procedência do atendimento.",
-        "links": [
-          {
-            "label": "O que avaliar antes de contratar um serviço IPTV",
-            "href": "/blog/como-escolher-servico-iptv"
-          }
-        ]
-      },
-      {
-        "id": "iptv-vs-tv-assinatura-e-streamings",
-        "heading": "Comparação de custo: IPTV vs. TV por assinatura e múltiplos streamings em 2026",
-        "paragraphs": [
-          "Um dos motivos que explicam a alta procura por preços de IPTV em 2026 é a comparação com o orçamento tradicional de entretenimento. Somar um pacote completo de TV por assinatura tradicional com canais esportivos e três ou quatro plataformas de streaming avulsas pode ultrapassar R$ 250 a R$ 350 mensais.",
-          "Por outro lado, ao avaliar alternativas via internet, o consumidor não deve olhar apenas para a economia financeira: é fundamental verificar a compatibilidade com seus aparelhos, a transparência das regras comerciais e se o serviço escolhido possui autorização adequada para distribuir os conteúdos que anuncia."
-        ],
-        "links": [
-          {
-            "label": "UNITV: conheça o serviço, seus recursos e como funciona",
-            "href": "/blog/como-funciona-unitv"
-          }
-        ]
-      },
-      {
-        "id": "como-testar-e-economizar-em-2026",
-        "heading": "Como testar antes de pagar e escolher o melhor custo-benefício",
-        "paragraphs": [
-          "Se você quer pagar um preço justo em 2026 sem correr risco de contratar algo incompatível com a sua televisão ou internet, siga uma sequência simples antes de fazer o Pix ou passar o cartão:"
-        ],
-        "bullets": [
-          "1. Confirme o sistema da sua TV ou aparelho: veja se você usa Smart TV Android/Google TV, TV Box, Fire TV Stick, Samsung (Tizen), LG (webOS) ou celular.",
-          "2. Solicite um teste gratuito pelo WhatsApp: avalie a fluidez dos canais, a qualidade da imagem na sua tela e o funcionamento do controle remoto.",
-          "3. Comece pelo plano que cabe no seu momento: escolha o Mensal (R$ 29,90) para testar por 30 dias ou já aproveite o Trimestral (R$ 79,90) ou Anual (R$ 289,90) para reduzir o custo mensal.",
-          "4. Confira a forma de renovação: dê preferência a modelos pré-pagos sem contrato de fidelidade nem multa de cancelamento."
-        ],
-        "ctaLabel": "Solicitar Teste Grátis e Ver Planos no WhatsApp",
-        "links": [
-          {
-            "label": "Como instalar IPTV: o passo a passo para qualquer aparelho",
-            "href": "/blog/como-instalar-iptv"
-          },
-          {
-            "label": "Como verificar a compatibilidade de aplicativos IPTV com seu dispositivo",
-            "href": "/blog/compatibilidade-aplicativos-iptv"
-          }
-        ]
-      },
-      {
-        "id": "perguntas-frequentes-preco-iptv-2026",
-        "heading": "Perguntas frequentes sobre quanto custa o IPTV em 2026",
-        "paragraphs": [
-          "Reunimos as respostas diretas para as dúvidas mais pesquisadas no Google sobre valores, planos, testes e renovação em 2026:"
-        ],
-        "subsections": [
-          {
-            "heading": "Qual é o preço médio de uma assinatura de IPTV em 2026?",
-            "paragraphs": [
-              "O preço médio para 1 tela em 2026 fica entre R$ 24 e R$ 45 por mês. Na Leandro TV+, o plano UniTV Mensal custa R$ 29,90, caindo para o equivalente a R$ 24,15 por mês no plano anual (R$ 289,90)."
-            ]
-          },
-          {
-            "heading": "Existe IPTV com teste grátis antes de assinar?",
-            "paragraphs": [
-              "Sim. Na Leandro TV+, você pode solicitar um teste gratuito diretamente pelo WhatsApp para avaliar o aplicativo no seu próprio aparelho e na sua internet antes de escolher um plano."
-            ]
-          },
-          {
-            "heading": "O plano anual de IPTV realmente sai mais barato?",
-            "paragraphs": [
-              "Sim. Enquanto 12 meses pagos individualmente a R$ 29,90 totalizariam R$ 358,80 no ano, o plano UniTV Anual sai por R$ 289,90 — uma economia direta de R$ 68,90 no período."
-            ]
-          },
-          {
-            "heading": "Assinatura de IPTV tem fidelidade ou multa para cancelar?",
-            "paragraphs": [
-              "Nos planos pré-pagos da Leandro TV+ não há contrato de fidelidade, cobrança automática surpresa nem multa caso você decida não renovar após o término do ciclo."
-            ]
-          },
-          {
-            "heading": "Preciso pagar taxa extra de instalação ou aparelho?",
-            "paragraphs": [
-              "Se você já possui uma Smart TV compatível, TV Box, Fire TV Stick, celular Android ou computador, não há taxa de instalação ou aluguel de equipamento — você paga apenas o valor do plano escolhido."
-            ]
-          },
-          {
-            "heading": "Quais formas de pagamento são aceitas na assinatura?",
-            "paragraphs": [
-              "Normalmente os planos podem ser pagos via Pix com liberação rápida ou cartão de crédito, de acordo com as condições informadas no atendimento pelo WhatsApp."
-            ]
-          }
-        ]
-      }
-    ],
-    "faqSchema": [
-      {
-        "question": "Quanto custa uma assinatura de IPTV em 2026?",
-        "answer": "Em 2026, uma assinatura de IPTV individual para 1 tela custa em média entre R$ 24 e R$ 45 por mês. Nos planos UniTV da Leandro TV+, os valores são R$ 29,90 (Mensal), R$ 79,90 (Trimestral), R$ 159,90 (Semestral) e R$ 289,90 (Anual, equivalente a R$ 24,15/mês)."
-      },
-      {
-        "question": "Qual o plano de IPTV mais barato em 2026?",
-        "answer": "Considerando o valor proporcional por mês, o plano anual oferece o menor custo mensal (R$ 289,90 por 365 dias, equivalente a R$ 24,15 por mês na Leandro TV+). Para quem prefere pagar menos na contratação inicial, o plano mensal custa R$ 29,90."
-      },
-      {
-        "question": "É possível fazer um teste grátis de IPTV antes de pagar?",
-        "answer": "Sim. Na Leandro TV+, você pode solicitar um teste gratuito pelo WhatsApp antes de contratar qualquer plano para verificar a compatibilidade do aparelho e a estabilidade na sua rede."
-      },
-      {
-        "question": "Assinatura de IPTV tem contrato de fidelidade ou multa?",
-        "answer": "Não nos planos pré-pagos da Leandro TV+. Ao final do período escolhido (30, 90, 180 ou 365 dias), você decide livremente se deseja renovar sem cobrança automática nem multa de cancelamento."
-      },
-      {
-        "question": "Por que alguns serviços de IPTV custam muito mais barato que outros?",
-        "answer": "Preços muito abaixo do mercado costumam indicar listas instáveis, servidores sobrecarregados, ausência de suporte técnico e riscos de segurança. Qualidade de servidor, atendimento e regularidade influenciam diretamente o valor."
-      },
-      {
-        "question": "Preciso pagar taxa de instalação para usar IPTV na Smart TV?",
-        "answer": "Não. Se sua Smart TV, TV Box, Fire TV Stick ou celular for compatível, não há taxa de instalação ou aluguel de receptor — o custo se resume ao valor do plano contratado."
-      }
-    ],
-    "relatedSlugs": [
-      "comprar-iptv",
-      "como-escolher-servico-iptv",
-      "como-instalar-iptv"
-    ]
-  },
-  {
-    "slug": "comprar-iptv",
-    "status": "published",
-    "noindex": false,
-    "redirectTo": null,
-    "title": "Comprar IPTV: o que você precisa saber antes de contratar um serviço",
-    "seoTitle": "Comprar IPTV: o que saber antes de contratar | Blog Leandro TV+",
-    "metaDescription": "Está pensando em comprar IPTV? Saiba o que avaliar antes de contratar, como verificar compatibilidade com Smart TV, TV Box e celular e fale pelo WhatsApp.",
-    "excerpt": "Guia prático para quem pesquisa comprar IPTV: o que observar antes de pagar, compatibilidade com aparelhos, critérios de escolha e atendimento no WhatsApp.",
-    "category": "Guias de Compra",
-    "publishedAt": "2026-12-10",
-    "updatedAt": null,
-    "readingTimeMinutes": 6,
-    "coverImageWebp480": "/assets/blog/comprar-iptv-480.webp?v=2",
-    "coverImageWebp960": "/assets/blog/comprar-iptv-960.webp?v=2",
-    "coverImageJpg": "/assets/aistudio/Guia_Seguro_para_Comprar_IPTV_331f2f8b.png",
-    "coverImageWidth": 960,
-    "coverImageHeight": 540,
-    "coverImageAlt": "Banner LeandroTV+: Comprar IPTV: como escolher com segurança? Veja o que conferir antes de contratar",
-    "intro": "Está pensando em comprar IPTV e quer saber como escolher uma opção adequada para assistir a filmes, séries, programas e outros conteúdos pela internet? Antes de contratar, é importante conhecer alguns detalhes sobre o serviço, verificar a compatibilidade com seus aparelhos e entender quais condições são oferecidas pelo fornecedor. Com tantas opções disponíveis na internet, pesquisar antes de comprar pode evitar problemas e ajudar você a tomar uma decisão mais consciente.",
-    "sections": [
-      {
-        "id": "o-que-e-iptv-e-como-funciona",
-        "heading": "O que é IPTV e como funciona?",
-        "paragraphs": [
-          "IPTV é uma tecnologia que permite transmitir conteúdos de televisão por meio de uma conexão com a internet.",
-          "Diferentemente dos sistemas tradicionais de televisão por antena ou cabo, a transmissão acontece utilizando a rede de dados. Dependendo do serviço contratado e dos direitos de distribuição disponíveis, podem existir opções de filmes, séries, programas e canais ao vivo.",
-          "Para utilizar esse tipo de tecnologia, geralmente é necessário ter:"
-        ],
-        "bullets": [
-          "Uma conexão com a internet.",
-          "Um aparelho compatível.",
-          "Um aplicativo ou plataforma de reprodução.",
-          "Um serviço com autorização para distribuir os conteúdos oferecidos."
-        ],
-        "ctaLabel": "Falar com Nossa Equipe pelo WhatsApp"
-      },
-      {
-        "id": "onde-comprar-iptv-com-mais-seguranca",
-        "heading": "Onde comprar IPTV com mais segurança?",
-        "paragraphs": [
-          "Quem pesquisa por comprar IPTV geralmente procura praticidade, variedade de conteúdos e um atendimento que possa ajudar durante a contratação. Mas antes de realizar qualquer pagamento, existem alguns pontos importantes que merecem atenção:"
-        ],
-        "subsections": [
-          {
-            "heading": "1. Verifique a procedência do serviço",
-            "paragraphs": [
-              "Procure informações sobre o fornecedor e confirme se ele possui autorização para disponibilizar os conteúdos oferecidos."
-            ]
-          },
-          {
-            "heading": "2. Confira os aparelhos compatíveis",
-            "paragraphs": [
-              "Antes de comprar, verifique se existe compatibilidade com seu equipamento, seja Smart TV, TV Box, Fire Stick, celular ou outro aparelho."
-            ]
-          },
-          {
-            "heading": "3. Conheça os planos e valores",
-            "paragraphs": [
-              "Confira o preço, a duração do plano, as condições de pagamento e possíveis cobranças adicionais."
-            ]
-          },
-          {
-            "heading": "4. Verifique se existe suporte ao cliente",
-            "paragraphs": [
-              "Um bom atendimento faz diferença principalmente na instalação, configuração e utilização do aplicativo."
-            ]
-          },
-          {
-            "heading": "5. Entenda as condições de utilização",
-            "paragraphs": [
-              "Antes de finalizar a compra, leia as condições do serviço, incluindo regras de renovação, cancelamento e eventuais limitações."
-            ]
-          },
-          {
-            "heading": "Quer saber mais sobre planos e condições?",
-            "paragraphs": [
-              "Nossa equipe pode ajudar você a esclarecer dúvidas sobre contratação, compatibilidade e funcionamento do aplicativo."
-            ]
-          }
-        ],
-        "ctaLabel": "Consultar Planos pelo WhatsApp",
-        "links": [
-          {
-            "label": "Conferir os planos disponíveis na página inicial",
-            "href": "/#planos"
-          }
-        ]
-      },
-      {
-        "id": "o-que-avaliar-antes-de-escolher-aplicativo-iptv",
-        "heading": "O que avaliar antes de escolher um aplicativo IPTV?",
-        "paragraphs": [
-          "Além do fornecedor, também é importante observar a experiência que o aplicativo oferece. Alguns critérios que merecem atenção são:"
-        ],
-        "bullets": [
-          "Facilidade de navegação.",
-          "Compatibilidade com seu aparelho.",
-          "Estabilidade da conexão.",
-          "Qualidade de reprodução.",
-          "Organização dos conteúdos.",
-          "Disponibilidade de atendimento.",
-          "Regularidade e autorização dos conteúdos distribuídos."
-        ],
-        "links": [
-          {
-            "label": "O que avaliar antes de contratar um serviço IPTV",
-            "href": "/blog/como-escolher-servico-iptv"
-          }
-        ]
-      },
-      {
-        "id": "iptv-funciona-smart-tv-box-celular",
-        "heading": "IPTV funciona em Smart TV, TV Box e celular?",
-        "paragraphs": [
-          "A compatibilidade depende do aplicativo e do sistema operacional do aparelho. Algumas plataformas funcionam em dispositivos Android, TV Box e celulares, enquanto outras possuem versões específicas para determinados sistemas de televisão.",
-          "Por isso, antes de comprar IPTV, confirme se o aplicativo é compatível com seu equipamento.",
-          "Não sabe se sua televisão é compatível? Envie o modelo da sua TV para nossa equipe e consulte as informações de compatibilidade."
-        ],
-        "ctaLabel": "Consultar Compatibilidade no WhatsApp",
-        "links": [
-          {
-            "label": "Como verificar a compatibilidade de aplicativos IPTV com seu dispositivo",
-            "href": "/blog/compatibilidade-aplicativos-iptv"
-          },
-          {
-            "label": "Como instalar IPTV: o passo a passo para qualquer aparelho",
-            "href": "/blog/como-instalar-iptv"
-          }
-        ]
-      },
-      {
-        "id": "vale-a-pena-comprar-iptv",
-        "heading": "Vale a pena comprar IPTV?",
-        "paragraphs": [
-          "A resposta depende das suas necessidades e, principalmente, da procedência do serviço escolhido.",
-          "Antes de contratar, compare as condições oferecidas, verifique os direitos de distribuição dos conteúdos e avalie se a plataforma atende aos aparelhos que você pretende utilizar.",
-          "Não escolha apenas pelo preço. Atendimento, transparência, compatibilidade e regularidade são aspectos importantes para uma boa experiência."
-        ]
-      },
-      {
-        "id": "como-conhecer-planos-e-atendimento",
-        "heading": "Como conhecer os planos e obter atendimento?",
-        "paragraphs": [
-          "Se você deseja conhecer melhor as opções disponíveis, tirar dúvidas sobre compatibilidade ou entender como funciona a contratação, entre em contato com nossa equipe.",
-          "No atendimento, você poderá solicitar informações sobre:"
-        ],
-        "bullets": [
-          "Planos e condições de contratação.",
-          "Aplicativos disponíveis.",
-          "Aparelhos compatíveis.",
-          "Processo de instalação e configuração.",
-          "Condições de suporte e renovação."
-        ],
-        "subsections": [
-          {
-            "heading": "Fale agora com nossa equipe!",
-            "paragraphs": [
-              "Tire suas dúvidas, conheça as condições disponíveis e receba orientação antes de contratar."
-            ]
-          }
-        ],
-        "note": "Comprar IPTV exige atenção. Pesquise, confira as informações e escolha uma opção que ofereça transparência e distribuição devidamente autorizada.",
-        "ctaLabel": "Quero Conhecer os Planos pelo WhatsApp",
-        "links": [
-          {
-            "label": "UNITV: conheça o serviço, seus recursos e como funciona",
-            "href": "/blog/como-funciona-unitv"
-          }
-        ]
-      }
-    ],
-    "relatedSlugs": [
-      "como-instalar-iptv",
-      "como-escolher-servico-iptv",
-      "compatibilidade-aplicativos-iptv"
+      "como-testar-tv-usada-antes-de-comprar",
+      "vantagens-comprar-tv-seminova-com-garantia"
     ]
   }
 ]

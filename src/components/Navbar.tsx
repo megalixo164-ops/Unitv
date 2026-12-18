@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { WHATSAPP_TRIAL_URL, UNITV_LOGO_SRC } from '../data/mockData';
-import { Menu, X, MessageCircle, Sparkles } from 'lucide-react';
+import { WHATSAPP_STORE_URL } from '../data/mockData';
+import { Menu, X, MessageCircle } from 'lucide-react';
 
 interface NavbarProps {
   currentPath?: string;
@@ -11,7 +11,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   currentPath = '/',
   onNavigate,
-  whatsappUrl = WHATSAPP_TRIAL_URL,
+  whatsappUrl = WHATSAPP_STORE_URL,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -24,9 +24,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { label: 'Início', href: isHome ? '#hero' : '/', target: '/' },
-    { label: 'Planos UniTV', href: isHome ? '#planos' : '/#planos', target: '/#planos' },
-    { label: 'Canais & Filmes', href: isHome ? '#catalogo' : '/#catalogo', target: '/#catalogo' },
-    { label: 'Aparelhos', href: isHome ? '#aparelhos' : '/#aparelhos', target: '/#aparelhos' },
+    { label: 'TVs à Venda', href: isHome ? '#catalogo' : '/#catalogo', target: '/#catalogo' },
+    { label: 'Garantia', href: isHome ? '#garantia' : '/#garantia', target: '/#garantia' },
+    { label: 'Como Comprar', href: isHome ? '#como-comprar' : '/#como-comprar', target: '/#como-comprar' },
     { label: 'Dúvidas', href: isHome ? '#faq' : '/#faq', target: '/#faq' },
     { label: 'Blog', href: '/blog', target: '/blog', isBlogLink: true },
   ];
@@ -53,31 +53,24 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       id="main-navbar"
-      className="sticky top-0 z-50 w-full bg-white/98 lg:bg-white/95 lg:backdrop-blur-xs border-b border-slate-200/80"
+      className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-xs border-b border-slate-200/90"
     >
-      {/* Top vibrant brand gradient accent line */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#FF9900] via-[#FF1E56] via-55% to-[#00A8FF]" />
-
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-6">
-        {/* Zone 1: Brand Text Only (LeandroTV) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4 sm:gap-8">
+        {/* Zone 1: Clean Single-Line Brand Title */}
         <a
           href={isHome ? '#hero' : '/'}
           onClick={(e) => handleLinkClick(e, '/')}
-          className="flex items-center shrink-0 min-w-0 focus:outline-hidden select-none"
-          aria-label="LeandroTV Início"
+          className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 rounded"
+          aria-label="Leandro TV Início"
         >
-          <span className="text-xl sm:text-2xl font-black tracking-tight leading-none whitespace-nowrap">
-            <span className="bg-gradient-to-r from-[#FF9900] via-[#FF1E56] via-50% to-[#6E28D9] bg-clip-text text-transparent font-extrabold">
-              Leandro
-            </span>
-            <span className="bg-gradient-to-r from-[#5B21B6] via-[#0066FF] to-[#00C2FF] bg-clip-text text-transparent font-black">
-              TV
-            </span>
-          </span>
+          Leandro<span className="text-emerald-700">TV</span>
         </a>
 
-        {/* Zone 2: Concise Single-Line Navigation Links */}
-        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-6 xl:gap-8">
+        {/* Zone 2: Single-Line Navigation Links */}
+        <nav
+          aria-label="Navegação principal"
+          className="hidden lg:flex items-center gap-6 xl:gap-8"
+        >
           {navLinks.map((link) => {
             const isActive = Boolean(link.isBlogLink && isBlog);
             return (
@@ -86,10 +79,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={link.href}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={(e) => handleLinkClick(e, link.target)}
-                className={`text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline underline-offset-8 decoration-2 decoration-pink-500 ${
+                className={`text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline underline-offset-8 decoration-2 decoration-emerald-600 ${
                   isActive
-                    ? 'text-pink-700 underline'
-                    : 'text-slate-700 hover:text-pink-700'
+                    ? 'text-emerald-700 underline'
+                    : 'text-slate-700 hover:text-slate-950'
                 }`}
               >
                 {link.label}
@@ -98,67 +91,51 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: 1 Primary Action Button (Direct WhatsApp Trial) */}
+        {/* Zone 3: Primary Action */}
         <div className="hidden sm:flex items-center shrink-0">
           <a
-            id="nav-free-trial-btn"
+            id="nav-whatsapp-cta"
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#7928CA] hover:opacity-95 shadow-sm active:scale-98 transition-all duration-150 whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-950 hover:bg-slate-800 transition-colors duration-150 whitespace-nowrap shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-100" />
-            <span>Solicitar Teste Grátis</span>
+            <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+            <span>Falar no WhatsApp</span>
           </a>
         </div>
 
-        {/* Mobile Quick Action + Menu Button */}
+        {/* Mobile Compact Action + Menu Toggle */}
         <div className="flex sm:hidden items-center gap-2 shrink-0">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] to-[#7928CA] shadow-xs whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white bg-slate-950 hover:bg-slate-800 whitespace-nowrap shrink-0"
           >
-            <span>Teste Grátis</span>
+            <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+            <span>WhatsApp</span>
           </a>
 
           <button
             id="mobile-menu-toggle"
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-slate-100 focus:outline-hidden"
+            className="p-2.5 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-slate-900"
             aria-label={mobileMenuOpen ? 'Fechar Menu' : 'Abrir Menu'}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Dropdown Navigation */}
       {mobileMenuOpen && (
         <div
           id="mobile-menu-dropdown"
-          className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-3 shadow-lg"
+          className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 space-y-3 shadow-md"
         >
-          {/* Compact UniTV badge inside mobile menu */}
-          <div className="flex items-center gap-2.5 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200/80">
-            <img
-              src={UNITV_LOGO_SRC}
-              alt="Logo do aplicativo UniTV"
-              width={28}
-              height={28}
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              className="w-7 h-7 object-contain shrink-0"
-            />
-            <span className="text-xs font-bold text-slate-700">
-              Revendedor Oficial UniTV · Teste Grátis
-            </span>
-          </div>
-
           <nav aria-label="Menu móvel" className="flex flex-col space-y-1">
             {navLinks.map((link) => {
               const isActive = Boolean(link.isBlogLink && isBlog);
@@ -168,10 +145,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => handleLinkClick(e, link.target)}
-                  className={`px-3 py-2.5 font-semibold rounded-xl text-sm transition-colors ${
+                  className={`px-3 py-3 font-semibold rounded-xl text-sm transition-colors ${
                     isActive
-                      ? 'bg-pink-50 text-pink-700'
-                      : 'text-slate-800 hover:bg-pink-50 hover:text-pink-700'
+                      ? 'bg-slate-100 text-emerald-700'
+                      : 'text-slate-800 hover:bg-slate-50 hover:text-slate-950'
                   }`}
                 >
                   {link.label}
@@ -182,15 +159,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="pt-3 border-t border-slate-100">
             <a
-              id="mobile-nav-trial-btn"
+              id="mobile-nav-whatsapp-btn"
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-3.5 rounded-xl font-extrabold text-sm text-white bg-gradient-to-r from-[#FF8A00] via-[#FF1E56] via-50% to-[#7928CA] shadow-sm flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-emerald-700 hover:bg-emerald-800 flex items-center justify-center gap-2"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>Solicitar Teste Grátis</span>
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Consultar TVs no WhatsApp</span>
             </a>
           </div>
         </div>
@@ -198,4 +175,3 @@ export const Navbar: React.FC<NavbarProps> = ({
     </header>
   );
 };
-
